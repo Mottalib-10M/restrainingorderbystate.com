@@ -92,6 +92,10 @@ describe('mini tools', () => {
     expect(out.head[1]).toMatch(/^Usually/);
     expect(out.note).toContain(usualHearingSource());
   });
+  it('a neighbor who stalks is covered by a combined stalking order (Ohio, Texas)', () => {
+    for (const c of ['OH', 'TX']) { const f = orderFor(st(c), 5); expect(f.route, c).toBe('other'); expect(f.name, c).toMatch(/stalk/i); }
+    expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).alert).toMatch(/needs stalking/);
+  });
   it('feeText never shows a negative fee', () => {
     for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(feeText(orderFor(s, r as 1))).not.toMatch(/-\$/);
   });

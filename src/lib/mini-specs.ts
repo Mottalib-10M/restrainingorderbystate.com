@@ -27,7 +27,8 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
       const s = byIdx(v.st); const f = orderFor(s, v.rel as Relation);
       return {
         head: [`Order to ask for in ${s.name}`, f.name],
-        alert: f.route === 'none' ? `${s.name} has no separate civil order for harassment by someone outside the family: report it to the police or ask the court clerk.` : undefined,
+        alert: f.route === 'none' ? `${s.name} has no separate civil order for harassment by someone outside the family: report it to the police or ask the court clerk.`
+          : v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? `For a neighbor, coworker or stranger, this order needs stalking: repeated following, contact or threats that make you afraid. A one-off dispute is not enough: report it to the police.` : undefined,
         rows: [
           ['Filing fee', feeText(f)],
           ['Temporary order', 'Possible the day you file, before the other person is told'],

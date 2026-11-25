@@ -74,7 +74,8 @@ export function orderFor(s: StateRow, rel: Relation): Fit {
   if (rel === 1 || rel === 3) return dv();
   if (rel === 2) { const o = find(s, ['dating']); return o ? other(o, true) : dv(); }
   if (rel === 4) { const o = find(s, ['stalking', 'sexual']) ?? find(s, ['harassment', 'peace']); return o ? other(o, true) : dv(); }
-  const o = find(s, ['harassment', 'peace']) ?? find(s, ['stalking']);
+  // A combined « stalking or sexual assault » order also covers a neighbor or stranger who stalks (Ohio, Texas…).
+  const o = find(s, ['harassment', 'peace']) ?? find(s, ['stalking']) ?? s.otherOrders.find((x) => /stalk/i.test(x.name));
   return o ? other(o, false) : { name: 'No separate civil harassment order', statute: '', url: s.selfHelpUrl, route: 'none', fee: null, feeNote: 'Ask the court clerk or the police: a criminal complaint may be the route', finalMaxYears: null, vawaFree: false };
 }
 

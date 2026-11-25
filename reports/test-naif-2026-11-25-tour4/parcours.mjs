@@ -34,11 +34,12 @@ for (const [chemin, sel] of [
   ['/en/how-to-get-a-restraining-order/', null],
   ['/en/civil-harassment-restraining-order/', '#calc-harassment-st'],
   ['/en/california-restraining-order/', '#calc-finder-st'],
+  ['/en/texas-protective-order/', '#calc-finder-st'],
   ['/en/temporary-restraining-order/', null],
 ]) {
   await go(chemin);
-  if (sel) parcours.push(`   état affiché par l'outil : ${await choix(sel).catch(() => '?')}`);
   await shot(chemin.replace(/^\/en\/|\/$/g, ''), chemin);
+  if (sel) parcours.push(`   état affiché par l'outil : ${await choix(sel).catch(() => '?')}`);
 }
 writeFileSync(join(out, 'parcours.txt'), parcours.join('\n') + '\n');
 await b.close();
