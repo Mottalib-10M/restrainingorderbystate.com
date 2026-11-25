@@ -24,8 +24,8 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
 const HR = hearingRange();
 const figures = [
   { v: '$0', l: `to file for domestic violence, dating violence, sexual assault or stalking (${FED.vawa.cite})` },
-  { v: `${HR.min} to ${HR.max} days`, l: `longest wait for the full hearing, in the ${HR.n} states whose law sets one (DC counted)` },
-  { v: String(noEndStates().length), l: 'states (DC counted) where a final order can have no end date' },
+  { v: `${HR.min} to ${HR.max} days`, l: `longest wait for the full hearing, in the ${HR.n} states whose law sets one (including DC)` },
+  { v: String(noEndStates().length), l: 'states (including DC) where a final order can have no end date' },
 ];
 const pageFor = (code: string) => PAGES.find((p) => p.group === 'states' && p.toolDefaults?.st !== undefined && STATES[p.toolDefaults.st - 1]?.code === code);
 const guides = PAGES.filter((p) => p.group === 'guides');

@@ -5,6 +5,7 @@ const HF = harassmentFees().sort((a, b) => a.s.name.localeCompare(b.s.name));
 const none = STATES.filter((s) => orderFor(s, 5).route === 'none');
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const CA = st('CA'); const caH = orderFor(CA, 5);
+const viaStalk = STATES.filter((s) => orderFor(s, 5).route === 'other' && !HF.some((x) => x.s === s));
 export default definePage({
   id: 'civil-harassment-restraining-order', group: 'guides', order: 6, slug: 'civil-harassment-restraining-order',
   nav: 'Civil harassment restraining order', card: 'Neighbors, coworkers, strangers: the order, fee and term by state.',
@@ -19,6 +20,7 @@ export default definePage({
 <p>Most statutes describe a pattern rather than a single act: repeated calls, messages, following, showing up at your home or work, damaging property, or threats, done on purpose and serving no legitimate purpose. One act of violence or a credible threat is usually enough on its own. A rude neighbor or a single argument is not. Write each incident with its date in the petition; the judge looks for the pattern.</p>
 <h2>Civil harassment orders by state</h2>
 ${h.table(['State', 'Order', 'Fee', 'Final order'], HF.map(({ s }) => { const f = orderFor(s, 5); return [s.name, f.name, feeText(f), termText(f.finalMaxYears)]; }), 'Orders for harassment by someone outside the family', ['l', 'l', 'r', 'l'])}
+${viaStalk.length ? `<p>Not in this list: ${list(viaStalk.map((s) => s.name))}. There, a neighbor, coworker or stranger is covered through the state’s stalking order, which needs repeated following, contact or threats that make you afraid. The tool at the top of this page shows that order for your state.</p>` : ''}
 <h2>When the fee is zero</h2>
 <p>If the conduct amounts to stalking or sexual assault, ${FED.vawa.cite} applies and the order is free, including service. Several states also waive the fee whenever the petition describes violence or a threat of violence. And anyone who cannot afford the fee can file a fee waiver request with the petition.</p>
 <p>The example below runs the same check for a stalking case, where the fee falls to zero.</p>

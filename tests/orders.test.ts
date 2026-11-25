@@ -84,11 +84,19 @@ describe('mini tools', () => {
     const u = usualHearing();
     expect(u.lo).toBeLessThan(u.hi);
     expect(u.inside).toBeGreaterThan(u.n / 2);
-    const ca = st('CA');
-    expect(ca.hearingWithinDays).toBeNull();
-    expect(hearingText(ca)).toBe(`Usually ${u.lo} to ${u.hi} days in most states; confirm with the court clerk`);
+    const ny = st('NY');
+    expect(ny.hearingWithinDays).toBeNull();
+    expect(hearingText(ny)).toBe(`Usually ${u.lo} to ${u.hi} days in most states; confirm with the court clerk`);
+    // An official court guide's usual wait comes before the national range (California, DV-500-INFO).
+    expect(hearingText(st('CA'))).toMatch(/^Usually about 3 weeks \(California Courts, form DV-500-INFO\); confirm/);
+    // Court days are said, and the timeline counts weekdays: Ohio, filed Tue Dec 1 2026 + 10 court days = Tue Dec 15.
+    expect(hearingText(st('OH'))).toBe('Within 10 court days (weekdays)');
+    expect(getSpec('timeline', 'en').run({ st: idx('OH'), m: 12, d: 1, y: 2026 }).head[1]).toBe('By December 15, 2026');
+    // One statute per result: the Ohio stalking order cites its own law only.
+    const oh = getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 });
+    expect(oh.note).toContain('2903.214'); expect(oh.note).not.toContain('3113.31');
     expect(hearingText(st('TX'))).toBe(`Within ${st('TX').hearingWithinDays} days`);
-    const out = getSpec('tro', 'en').run({ st: idx('CA') });
+    const out = getSpec('tro', 'en').run({ st: idx('NY') });
     expect(out.head[1]).toMatch(/^Usually/);
     expect(out.note).toContain(usualHearingSource());
   });

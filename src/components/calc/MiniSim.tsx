@@ -72,6 +72,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} help={i.help} />
     : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} />);
   const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)));
+  // Résultat du lecteur : tous ses champs sont à lui (saisis ou retenus), ou il a changé un champ non retenu.
+  // Un choix seulement retenu (État) ne retire pas la mention tant que les autres champs sont ceux de l'exemple.
+  const reel = visibles.every((i) => touched[i.id]) || visibles.some((i) => !i.remember && touched[i.id]);
   const fixes = spec.inputs.filter((i) => locked.includes(i.id));
   const avances = visibles.filter((i) => i.avance);
   const lien: [string, string] | undefined = out.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
@@ -96,7 +99,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           )}
         </form>
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
-          <MentionExemple lang={lang} touched={touched} modifiables={out.vide ? 0 : visibles.length} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
+          <MentionExemple lang={lang} touched={reel ? { x: true } : {}} modifiables={out.vide ? 0 : visibles.length} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
           <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
           <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>
           {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}

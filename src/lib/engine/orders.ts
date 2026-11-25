@@ -15,6 +15,10 @@ export interface StateRow {
   court: string; exParte: string;
   /** Longest wait, in days, between a temporary order and the full hearing, as the statute states it; null = not set by statute. */
   hearingWithinDays: number | null;
+  /** The hearing deadline counts court days (weekdays the court is open), not calendar days. */
+  hearingCourtDays?: boolean;
+  /** No statutory deadline read, but an official court guide gives the usual wait (days) and names itself. */
+  hearingUsualDays?: number; hearingUsualSource?: string;
   /** Longest first term of a final DV order, in years; 0 = no end date as the general rule; null = left to the judge. */
   finalMaxYears: number | null;
   finalNote: string; permanentPossible: boolean; renewal: string;
@@ -104,7 +108,8 @@ export function usualHearing() {
   return { lo, hi, inside: h.filter((x) => x >= lo && x <= hi).length, n: h.length };
 }
 export function hearingText(s: StateRow): string {
-  if (s.hearingWithinDays !== null) return `Within ${s.hearingWithinDays} days`;
+  if (s.hearingWithinDays !== null) return s.hearingCourtDays ? `Within ${s.hearingWithinDays} court days (weekdays)` : `Within ${s.hearingWithinDays} days`;
+  if (s.hearingUsualDays) return `Usually about ${Math.round(s.hearingUsualDays / 7)} weeks (${s.hearingUsualSource}); confirm the date with the court clerk`;
   const u = usualHearing();
   return `Usually ${u.lo} to ${u.hi} days in most states; confirm with the court clerk`;
 }
@@ -114,6 +119,12 @@ export function usualHearingSource(): string {
   return `Usual range: ${u.inside} of the ${u.n} state laws that set a hearing deadline allow ${u.lo} to ${u.hi} days`;
 }
 
+/** Date `n` weekdays after (year, month, day): court days, holidays not known here. */
+export function addWeekdays(year: number, month: number, day: number, n: number): { y: number; m: number; d: number } {
+  const d = new Date(Date.UTC(year, month - 1, day));
+  for (let k = 0; k < n;) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6 !== 0) k += 1; }
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+}
 /** End of an order granted on (year, month, day) for `years` years: the same calendar day, `years` later. */
 export function expiry(year: number, month: number, day: number, years: number): { y: number; m: number; d: number } {
   // 29 February in a non-leap year falls back to 28 February, never to 1 March.

@@ -324,7 +324,9 @@
     "violation",
     "violationStatute",
     "hearingWithinDays"
-   ]
+   ],
+   "hearingUsualDays": 21,
+   "hearingUsualSource": "California Courts, form DV-500-INFO"
   },
   {
    "code": "CO",
@@ -1661,7 +1663,8 @@
      "retrieved": "2026-11-25"
     }
    ],
-   "unread": []
+   "unread": [],
+   "hearingCourtDays": true
   },
   {
    "code": "MI",
@@ -2583,7 +2586,8 @@
      "retrieved": "2026-11-25"
     }
    ],
-   "unread": []
+   "unread": [],
+   "hearingCourtDays": true
   },
   {
    "code": "OK",
@@ -2771,7 +2775,8 @@
      "retrieved": "2026-11-25"
     }
    ],
-   "unread": []
+   "unread": [],
+   "hearingCourtDays": true
   },
   {
    "code": "RI",

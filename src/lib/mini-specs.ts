@@ -3,7 +3,7 @@
  *  Every figure and every rule comes from lib/engine/orders.ts; no date of the day (hydration, RECETTE §17.5). */
 import type { MiniSpec } from './mini-types';
 import {
-  STATES, byIdx, idx, orderFor, usualHearing, feeText, termText, hearingText, expiry, addDays, ymd, RETRIEVED, FED, HOTLINE, RELATIONS,
+  STATES, byIdx, idx, orderFor, usualHearing, addWeekdays, feeText, termText, hearingText, expiry, addDays, ymd, RETRIEVED, FED, HOTLINE, RELATIONS,
   otherOf, violationShort, type Relation, finalText, usualHearingSource } from './engine/orders';
 import { day } from './fmt';
 
@@ -11,11 +11,12 @@ const stateOpts = STATES.map((s, i) => ({ value: String(i + 1), label: s.name })
 /** Empty by default (0 = « Choose your state ») and remembered from page to page (testeurs naïfs du 2026-11-25). */
 export const STATE_KEY = 'robs-state';
 const stateIn = (label = 'Your state') => ({ id: 'st', label, def: 0, options: [{ value: '0', label: 'Choose your state' }, ...stateOpts], remember: STATE_KEY });
-const hearingSrc = (s: ReturnType<typeof byIdx>) => (s.hearingWithinDays === null ? ` ${usualHearingSource()}; ${s.name}'s own deadline was not read at an official source.` : '');
-const relIn = (def = 1) => ({ id: 'rel', label: 'The person you need protection from', def, options: RELATIONS.map((r) => ({ value: String(r.value), label: r.label })) });
+const hearingSrc = (s: ReturnType<typeof byIdx>) => (s.hearingWithinDays === null && !s.hearingUsualDays ? ` ${usualHearingSource()}; ${s.name}'s own deadline was not read at an official source.` : '');
+const relIn = (def = 1) => ({ id: 'rel', label: 'The person you need protection from', def, options: RELATIONS.map((r) => ({ value: String(r.value), label: r.label })), remember: 'robs-person' });
 const MONTH_OPTS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => ({ value: String(i + 1), label: m }));
 const YEAR_OPTS = Array.from({ length: 13 }, (_, i) => 2016 + i).map((y) => ({ value: String(y), label: String(y) }));
-const read = (s: ReturnType<typeof byIdx>) => `Law checked on ${day(RETRIEVED)}: ${s.dvStatute}.`;
+// One statute per result: the one behind the order shown (testeurs naïfs du 2026-11-25 : « 2903.214 puis 3113.31 »).
+const read = (s: ReturnType<typeof byIdx>, statute = s.dvStatute) => `Law checked on ${day(RETRIEVED)}: ${statute}.`;
 const danger = `In danger now: call 911. Hotline ${HOTLINE.phone}, ${HOTLINE.text}.`;
 
 const SPECS: Record<string, (lang: string) => MiniSpec> = {
@@ -26,7 +27,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, v.rel as Relation);
       return {
-        head: [`Order to ask for in ${s.name}`, f.name],
+        head: [`Order to ask for in ${s.name}${v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? ': its stalking order' : ''}`, f.name],
         alert: f.route === 'none' ? `${s.name} has no separate civil order for harassment by someone outside the family: report it to the police or ask the court clerk.`
           : v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? `For a neighbor, coworker or stranger, this order needs stalking: repeated following, contact or threats that make you afraid. A one-off dispute is not enough: report it to the police.` : undefined,
         rows: [
@@ -37,7 +38,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['Final order lasts', termText(f.finalMaxYears)],
           ['Where to file', f.route === 'dv' ? s.court : 'Your county court; the clerk tells you which division'],
         ],
-        note: `${f.route === 'other' ? `${f.statute}. ` : ''}${read(s)}${hearingSrc(s)} ${danger}`,
+        note: `${read(s, f.route === 'other' ? f.statute : s.dvStatute)}${f.route === 'dv' ? hearingSrc(s) : ''} ${danger}`,
       };
     },
   }),
@@ -56,7 +57,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['Lawyer', 'Not required: forms are free at the court'],
           ['Why it costs this', f.vawaFree ? `Federal grant law, ${FED.vawa.cite}` : f.feeNote || 'Court fee schedule'],
         ],
-        note: `${f.route === 'dv' ? s.dvFeeSource : f.statute}. ${read(s)}`,
+        note: `${f.route === 'dv' ? s.dvFeeSource : f.statute}. Law checked on ${day(RETRIEVED)}.`,
       };
     },
   }),
@@ -66,16 +67,17 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
     exemple: (v) => `Example for a petition filed on ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const d = Math.min(Math.max(Math.round(v.d) || 1, 1), 31);
-      const h = s.hearingWithinDays === null ? null : addDays(v.y, v.m, d, s.hearingWithinDays);
+      const h = s.hearingWithinDays === null ? null : s.hearingCourtDays ? addWeekdays(v.y, v.m, d, s.hearingWithinDays) : addDays(v.y, v.m, d, s.hearingWithinDays);
       const end = h && s.finalMaxYears ? expiry(h.y, h.m, h.d, s.finalMaxYears) : null;
       return {
-        head: [`Full hearing in ${s.name}`, h ? `By ${ymd(h)}` : `Usually by ${ymd(addDays(v.y, v.m, d, usualHearing().hi))}`],
+        head: [`Full hearing in ${s.name}`, h ? `By ${ymd(h)}` : s.hearingUsualDays ? `About ${ymd(addDays(v.y, v.m, d, s.hearingUsualDays))}` : `Usually by ${ymd(addDays(v.y, v.m, d, usualHearing().hi))}`],
         rows: [
           ['Temporary order', `Can start ${ymd(addDays(v.y, v.m, d, 0))}, the day you file`],
           ['Hearing deadline in the law', hearingText(s)],
           ['Final order lasts', finalText(s)],
           ['If granted at the latest hearing date, it ends', end ? ymd(end) : s.finalMaxYears === 0 ? 'No end date' : 'On the date the judge writes'],
           ...(h ? [] : [['Confirm the date', 'The court clerk gives the exact hearing date'] as [string, string]]),
+          ...(s.hearingCourtDays ? [['How days are counted', 'Weekdays only; a court holiday adds a day'] as [string, string]] : []),
         ],
         note: `Deadlines are the outer limits the law sets; many courts hear cases sooner. ${read(s)}${hearingSrc(s)}`,
       };
