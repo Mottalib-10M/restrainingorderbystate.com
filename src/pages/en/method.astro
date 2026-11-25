@@ -1,0 +1,47 @@
+---
+/** Method: what was read, how each rule is used, a worked example, the limits. Every figure from the engine. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { STATES, N_STATES, RETRIEVED, st, orderFor, feeText, termText, hearingText, usualHearingSource, withHearing, harassmentFees, FED, HOTLINE } from '../../lib/engine/orders';
+import { day } from '../../lib/fmt';
+import { table } from '../../lib/helpers';
+import { VALUE } from '../../content/home';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'en';
+const path = route('method', lang);
+const title = 'Protective Order Laws: How We Read 50 States and DC in 2026';
+const description = 'Protective order laws on this site, read in 2026: the statute of each state and DC, court pages, federal law, the date of each reading, and what we leave out.';
+const WA = st('WA');
+const ex = orderFor(WA, 5);
+const nHearing = withHearing().length;
+const nHarass = harassmentFees().length;
+const nFee = harassmentFees().filter((x) => x.o.fee !== null).length;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How we read the laws', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How we read the laws', path }])]} breadcrumbs={[{ label: 'How we read the laws' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>How we read the protective order laws</h1>
+    <p>{VALUE}</p>
+    <h2>What was read</h2>
+    <p>On {day(RETRIEVED)}, for each of the {N_STATES} jurisdictions: the statute that creates the main protective order, read on the legislature’s own site or the state’s official code publisher; the statute that punishes a violation; the self-help page of the state court system; and, where they exist, the statutes of the separate orders for harassment, stalking, sexual assault, dating violence, peace orders and workplace violence. Federal rules come from the United States Code on govinfo.gov: {FED.vawa.cite}, {FED.ffc.cite}, {FED.interstate.cite} and {FED.guns.cite}. The hotline details come from the {HOTLINE.name}’s own site.</p>
+    <h2>What each rule is used for</h2>
+    <ul>
+      <li><strong>Order name and court</strong>: the finder’s first line, and the facts table of each state page.</li>
+      <li><strong>Hearing deadline</strong>: the latest date the law allows for the full hearing. {nHearing} jurisdictions fix one. Where we could not read a state’s own deadline, the page gives the usual range instead ({usualHearingSource().toLowerCase()}) and asks you to confirm the date with the court clerk.</li>
+      <li><strong>Length of a final order</strong>: the cap in the statute, used to warn you when the length on your copy is longer than the first term.</li>
+      <li><strong>Fees</strong>: $0 for every abuse order under {FED.vawa.cite}. For the {nHarass} separate harassment or peace orders we read, the fee is shown only when the statute or the court’s fee schedule gives it ({nFee} cases); otherwise the page says the county sets it.</li>
+      <li><strong>Violation</strong>: the class of crime in the state’s criminal code, in short words, with a link to the text.</li>
+    </ul>
+    <h2>A worked example</h2>
+    <p>A reader in Washington picks “Neighbor, coworker or stranger (harassment)”. The finder looks for a harassment or peace order in the Washington data and finds the {ex.name} under {ex.statute}. It shows the fee ({feeText(ex)}), the length of a final order ({termText(ex.finalMaxYears).toLowerCase()}) and the hearing rule ({hearingText(WA).toLowerCase()}), each from the statute we read.</p>
+    <h2>All jurisdictions and their main statute</h2>
+    <Fragment set:html={table(['State', 'Main order', 'Statute'], [...STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => [s.name, s.dvOrder, `<a href="${s.dvStatuteUrl}" rel="nofollow noopener" target="_blank">${s.dvStatute}</a>`]), 'Statutes read for each jurisdiction', ['l', 'l', 'l'])} />
+    <h2>Limits</h2>
+    <ul>
+      <li>Statutes change. Each page shows the date we read them; a bill passed after that date is not on the site until we read the new text.</li>
+      <li>County rules, local forms and court hours are not covered. Some counties schedule hearings sooner than the law requires.</li>
+      <li>Tribal court orders, military protective orders and orders inside divorce cases are not covered.</li>
+      <li>Nothing here is legal advice, and nothing replaces the clerk, an advocate or a lawyer for a decision about your case.</li>
+    </ul>
+    <p>To report a rule that changed: <a href={route('contact', lang)}>contact</a>. Corrections policy: <a href={route('editorial', lang)}>editorial policy</a>.</p>
+  </article>
+</PageLayout>

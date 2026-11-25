@@ -1,0 +1,679 @@
+[
+  {
+    "code": "MD",
+    "name": "Maryland",
+    "dvOrder": "Protective Order (interim, temporary and final protective orders)",
+    "dvStatute": "Md. Code, Family Law §§ 4-501 to 4-516",
+    "dvStatuteUrl": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-506&enactments=false",
+    "otherOrders": [
+      {
+        "name": "Peace Order (interim, temporary and final peace orders)",
+        "statute": "Md. Code, Courts & Judicial Proceedings §§ 3-1501 to 3-1510",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1503&enactments=false",
+        "fee": 56,
+        "feeNote": "District Court cost schedule (DCA-109) lists 'Temporary Peace Order' at $56.00, which includes the MD Legal Services Corporation Fund surcharge and the Circuit Court Real Property Records Improvement Fund surcharge; a separate service-fee code applies. Protective (DV) order filings show no fee ($----). At the final hearing the judge may order either party to pay filing fees and costs (CJ § 3-1505(d)(1)(vi)). Peace orders are filed in District Court only; if courts are closed, with a District Court Commissioner (CJ § 3-1503.1). Petition must be filed within 30 days of the act (CJ § 3-1503(a)). Acts covered: serious bodily harm or fear of it, assault, false imprisonment, harassment, stalking, trespass, malicious destruction of property, misuse of telephone/electronic communication, revenge porn, visual surveillance. Not available if the parties qualify for a protective order (CJ § 3-1502(b)). Employers may petition for an employee for workplace acts. Interim peace order: temporary hearing on the 1st or 2nd day a District Court judge sits (CJ § 3-1503.1(d)). Temporary peace order: effective up to 7 days after service, extendable to 30 days for service or good cause (CJ § 3-1504(c)). Final hearing: no later than 7 days after the temporary order is served (CJ § 3-1505(b)). Final peace order: up to 6 months (CJ § 3-1505(f)); may be extended once by 6 months for good cause after notice and hearing (CJ § 3-1506(a)(2)); motion to extend heard within 30 days, order stays in force until the hearing. Violation: misdemeanor, up to 90 days and/or $1,000 for a first offense; up to 1 year and/or $2,500 for a second or subsequent offense; mandatory arrest on probable cause (CJ § 3-1508).",
+        "finalMaxYears": 0.5
+      }
+    ],
+    "court": "District Court or circuit court; when both clerk offices are closed, a District Court Commissioner (interim order)",
+    "exParte": "Interim protective order from a District Court Commissioner when courts are closed (temporary hearing on the 1st or 2nd day a District Court judge sits). Temporary protective order granted by a judge ex parte, effective up to 14 days (extendable up to 6 months for service or good cause); final hearing no later than 14 days after the temporary order is issued, unless continued for good cause (FL §§ 4-504.1, 4-505(c), 4-506(b))",
+    "hearingWithinDays": 14,
+    "finalMaxYears": 1,
+    "finalNote": "Up to 1 year (FL § 4-506(j)(1)); up to 2 years if a new order follows abuse within 1 year after a prior order (of at least 6 months) expired (FL § 4-506(j)(2)); permanent order mandatory in listed cases, e.g. respondent sentenced to at least 5 years for the abuse, or a second qualifying act of abuse (FL § 4-506(k))",
+    "permanentPossible": true,
+    "renewal": "Motion during the order's term: extension of 6 months for good cause, or up to 2 years if a subsequent act of abuse is proven or the respondent consents; hearing within 30 days of the motion and the order stays in force until the hearing (FL § 4-507(a))",
+    "dvFee": 0,
+    "dvFeeSource": "Md. Code, Family Law § 4-504(c): no filing fee or costs for issuance or service of interim, temporary or final protective orders or witness subpoenas",
+    "emergencyOrder": "Interim protective order issued by a District Court Commissioner (available 24 hours) when court clerk offices are closed; lasts until the temporary hearing on the 1st or 2nd day a District Court judge is sitting (FL § 4-504.1)",
+    "emergencyDays": 2,
+    "violation": "Misdemeanor: first offense up to 90 days and/or $1,000; second or subsequent offense up to 1 year and/or $2,500; mandatory arrest on probable cause (FL § 4-509)",
+    "violationStatute": "Md. Code, Family Law § 4-509",
+    "violationUrl": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-509&enactments=false",
+    "selfHelpUrl": "https://www.mdcourts.gov/legalhelp/domesticviolence",
+    "minorPetitioner": null,
+    "notes": "emergencyDays = 2 reflects the statutory rule that the temporary hearing is held on the first or second day a District Court judge sits after the interim order; over weekends/holidays the calendar span can be longer. Minor petitioners: not confirmed in the statute text read (FL § 4-501 definitions not read). mdcourts.gov self-help pages block automated access; the peace order page was read in a browser, the DV self-help URL was not read. Peace order fee taken from the bilingual District Court cost schedule DCA-109BLS (revision date not legible in extracted text); the People's Law Library (Maryland judiciary's law library) reportedly mentions a separate service fee and possible waiver for indigency, not verified. No 2025-2026 amendment to these sections was identified, but a reform check by search could not be completed (search budget exhausted).",
+    "sources": [
+      {
+        "title": "Md. Family Law § 4-504 (petition; no fee)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-504&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Family Law § 4-504.1 (interim protective order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-504.1&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Family Law § 4-505 (temporary protective order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-505&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Family Law § 4-506 (final protective order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-506&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Family Law § 4-507 (modification/extension)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-507&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Family Law § 4-509 (violation)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gfl&section=4-509&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1502",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1502&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1503 (peace order petition)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1503&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1503.1 (interim peace order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1503.1&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1504 (temporary peace order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1504&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1505 (final peace order)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1505&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1506 (modification/extension)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1506&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Md. Courts & Jud. Proc. § 3-1508 (violation)",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=3-1508&enactments=false",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Maryland Courts - Peace Orders",
+        "url": "https://www.mdcourts.gov/legalhelp/peaceorders",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "District Court of Maryland Cost Schedule (DCA-109BLS)",
+        "url": "https://www.mdcourts.gov/sites/default/files/court-forms/dca109bls.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "MA",
+    "name": "Massachusetts",
+    "dvOrder": "Abuse Prevention Order (209A restraining order)",
+    "dvStatute": "Mass. Gen. Laws ch. 209A",
+    "dvStatuteUrl": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter209A",
+    "otherOrders": [
+      {
+        "name": "Harassment Prevention Order (258E)",
+        "statute": "Mass. Gen. Laws ch. 258E",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleIII/Chapter258E",
+        "fee": null,
+        "feeNote": "Fee not confirmed in an official source read; the Trial Court 258E guidelines state no fee should be charged for service (VAWA). Statute text could not be read (malegislature.gov unreachable).",
+        "finalMaxYears": 1
+      }
+    ],
+    "court": "District Court, Boston Municipal Court, Probate and Family Court or Superior Court",
+    "exParte": "Ex parte order if substantial likelihood of immediate danger of abuse; lasts up to 10 business days; hearing after notice (the '10-day hearing') within 10 business days",
+    "hearingWithinDays": 10,
+    "finalMaxYears": 1,
+    "finalNote": "Initial order after notice: fixed period not exceeding one year (Guideline 6:02, quoting c. 209A § 3). At the expiration hearing the order may be extended for 'any time reasonably necessary' or made permanent (c. 209A § 3; Guideline 6:08)",
+    "permanentPossible": true,
+    "renewal": "Plaintiff must return to court on the expiration date stated in the order; the judge may extend for any time reasonably necessary or make the order permanent; if the defendant was served with notice and does not appear, the order may be extended (Guideline 6:08)",
+    "dvFee": 0,
+    "dvFeeSource": "Not confirmed in Massachusetts text read; value assumes the federal VAWA certification (34 U.S.C. § 10450). Guideline 4:07A states no fee may be required for service.",
+    "emergencyOrder": "When courts are closed, police contact an on-call judge (Judicial Response System, c. 209A § 5); the emergency order is returnable to court on the next business day and expires unless the plaintiff appears (Guideline 11:00; mass.gov)",
+    "emergencyDays": null,
+    "violation": "Violation of a no-abuse, no-contact, stay-away or vacate order: fine up to $5,000 and/or up to 2½ years in a house of correction (c. 209A § 7); other provisions enforced through contempt",
+    "violationStatute": "Mass. Gen. Laws ch. 209A, § 7",
+    "violationUrl": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter209A/Section7",
+    "selfHelpUrl": "https://www.mass.gov/how-to/request-an-abuse-prevention-order",
+    "minorPetitioner": "Generally a parent or guardian files for a minor (under 18); a minor who appears alone may proceed in the judge's discretion, preferably with a parent/guardian or appointed counsel (209A Guideline 1:06)",
+    "notes": "malegislature.gov was unreachable (connection refused/timeout) on 2026-11-25, so statute text was not read; values come from the Trial Court's Guidelines for Judicial Practice: Abuse Prevention Proceedings (revised October 2025) and mass.gov court pages. The law library page notes c. 209A § 1 now defines 'coercive control' (2024 amendment, St. 2024 c. 197; effective date not verified). emergencyDays left null: the emergency order runs only until the next court business day.",
+    "sources": [
+      {
+        "title": "Request an abuse prevention order (Mass. Trial Court)",
+        "url": "https://www.mass.gov/how-to/request-an-abuse-prevention-order",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Find out how abuse prevention orders work",
+        "url": "https://www.mass.gov/info-details/find-out-how-abuse-prevention-orders-work",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Massachusetts law about domestic violence (209A) - Trial Court Law Libraries",
+        "url": "https://www.mass.gov/info-details/massachusetts-law-about-domestic-violence-209a",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Guidelines for Judicial Practice: Abuse Prevention Proceedings (209A), Oct. 2025",
+        "url": "https://www.mass.gov/guide/guidelines-for-judicial-practice-abuse-prevention-proceedings-209a",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "209A Guideline 6:02 Duration of initial order after notice",
+        "url": "https://www.mass.gov/info-details/209a-guideline-602-duration-of-initial-order-after-notice",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "209A Guideline 8:01 Enforcing violations",
+        "url": "https://www.mass.gov/lists/209a-guidelines-enforcement-of-orders-criminal-proceedings-criminal-and-civil-contempt",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "209A Guideline 1:06 Minors as plaintiffs",
+        "url": "https://www.mass.gov/info-details/209a-guideline-106-minors-as-plaintiffs-in-c-209a-actions",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Guidelines for Judicial Practice: Harassment Prevention Proceedings (258E)",
+        "url": "https://www.mass.gov/guide/guidelines-for-judicial-practice-harassment-prevention-proceedings-258e",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Request a harassment prevention order",
+        "url": "https://www.mass.gov/how-to/request-a-harassment-prevention-order",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "MI",
+    "name": "Michigan",
+    "dvOrder": "Personal Protection Order (Domestic Relationship)",
+    "dvStatute": "Mich. Comp. Laws § 600.2950",
+    "dvStatuteUrl": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2950",
+    "otherOrders": [
+      {
+        "name": "Personal Protection Order (Nondomestic Stalking / Sexual Assault)",
+        "statute": "Mich. Comp. Laws § 600.2950a",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2950a",
+        "fee": null,
+        "feeNote": "Fee not confirmed in an official source read (legislature.mi.gov unreachable).",
+        "finalMaxYears": null
+      }
+    ],
+    "court": "Circuit Court (family division) of the county",
+    "exParte": null,
+    "hearingWithinDays": null,
+    "finalMaxYears": null,
+    "finalNote": null,
+    "permanentPossible": null,
+    "renewal": "Motion to extend must be filed 3 days before the expiration date stated in the order, or a new petition must be filed (SCAO form CC 376, item 12; MCR 3.707)",
+    "dvFee": 0,
+    "dvFeeSource": "Not confirmed in Michigan text read; value assumes the federal VAWA certification (34 U.S.C. § 10450).",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Immediate arrest; civil and criminal contempt; if found guilty, imprisonment up to 93 days and fine up to $500 (stated on SCAO forms CC 376 and CC 380, Rev. 8/25)",
+    "violationStatute": "Mich. Comp. Laws § 600.2950(23); MCR 3.708",
+    "violationUrl": "https://www.courts.michigan.gov/497b4b/siteassets/forms/scao-approved/cc376.pdf",
+    "selfHelpUrl": "https://www.courts.michigan.gov/SCAO-forms/PPO/",
+    "minorPetitioner": "A minor may petition through a next friend, who must be an adult (SCAO form CC 375, item 7; MCR 3.703)",
+    "notes": "legislature.mi.gov refused connections on 2026-11-25 (curl, WebFetch and browser), so MCL 600.2950/2950a text was not read. Values come from SCAO-approved forms on courts.michigan.gov (CC 375 Rev. 3/23, CC 376 Rev. 8/25, CC 379 Rev. 3/23, CC 380 Rev. 8/25). Respondent may move to modify/terminate an ex parte order within 14 days after service or notice (CC 376 item 11). Hearing timing, ex parte duration and maximum duration not confirmed.",
+    "sources": [
+      {
+        "title": "SCAO Personal Protection Proceedings Forms",
+        "url": "https://www.courts.michigan.gov/SCAO-forms/PPO/",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "SCAO Form CC 375 Petition for PPO (Domestic Relationship)",
+        "url": "https://www.courts.michigan.gov/4a649f/siteassets/forms/scao-approved/cc375.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "SCAO Form CC 376 PPO (Domestic Relationship)",
+        "url": "https://www.courts.michigan.gov/497b4b/siteassets/forms/scao-approved/cc376.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "SCAO Form CC 379 Motion to Modify, Extend, or Terminate PPO",
+        "url": "https://www.courts.michigan.gov/4a774b/siteassets/forms/scao-approved/cc379.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "SCAO Form CC 380 PPO (Nondomestic Stalking)",
+        "url": "https://www.courts.michigan.gov/4984e9/siteassets/forms/scao-approved/cc380.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "MN",
+    "name": "Minnesota",
+    "dvOrder": "Order for Protection (OFP)",
+    "dvStatute": "Minn. Stat. § 518B.01",
+    "dvStatuteUrl": "https://www.revisor.mn.gov/statutes/cite/518B.01",
+    "otherOrders": [
+      {
+        "name": "Harassment Restraining Order (HRO)",
+        "statute": "Minn. Stat. § 609.748",
+        "url": "https://www.revisor.mn.gov/statutes/cite/609.748",
+        "fee": null,
+        "feeNote": "Filing fees waived for petitioner and respondent if the petition alleges stalking/harassment under § 609.749 subd. 2-5 or criminal sexual conduct under §§ 609.342-609.3451 (§ 609.748 subd. 3a); otherwise the regular civil filing fee applies (amount not confirmed). Relief up to 2 years, or up to 50 years after two or more prior orders or two or more violations (subd. 5). Violation: misdemeanor; gross misdemeanor or felony for repeat offenses (subd. 6).",
+        "finalMaxYears": 2
+      }
+    ],
+    "court": "District Court of the county",
+    "exParte": "Ex parte OFP on an immediate and present danger of domestic abuse; effective for a fixed period set by the court (up to the subd. 6(b) limit) unless modified after a hearing; a hearing must be held within 7 days if the petitioner seeks more than the basic ex parte relief, or within 10 days of the respondent's request (respondent has 5 days after service to request one)",
+    "hearingWithinDays": 7,
+    "finalMaxYears": 2,
+    "finalNote": "Relief not to exceed two years unless the court determines a longer period is appropriate (subd. 6(b)); up to 50 years if the respondent violated a prior order on two or more occasions or the petitioner had two or more prior OFPs against the respondent (subd. 6a(c))",
+    "permanentPossible": false,
+    "renewal": "Extension or subsequent order on application, notice and hearing if respondent violated an order, petitioner is reasonably in fear of physical harm, respondent engaged in harassment, or respondent is about to be or was recently released from incarceration; imminent harm need not be shown (subd. 6a)",
+    "dvFee": 0,
+    "dvFeeSource": "Minn. Stat. § 518B.01, subd. 3a: filing fees waived for petitioner and respondent",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Misdemeanor with minimum 3 days' imprisonment and counseling (subd. 14(b)); a misdemeanor carries up to 90 days and/or $1,000 (§ 609.02 subd. 3); gross misdemeanor within 10 years of a prior qualified domestic violence-related offense; felony (up to 5 years) for further repeat offenses; also contempt",
+    "violationStatute": "Minn. Stat. § 518B.01, subd. 14",
+    "violationUrl": "https://www.revisor.mn.gov/statutes/cite/518B.01",
+    "selfHelpUrl": "https://www.mncourts.gov/Help-Topics/Domestic-Abuse.aspx",
+    "minorPetitioner": "A minor 16 or older may petition on their own behalf against a spouse/former spouse or co-parent if the court finds sufficient maturity and best interests; otherwise a family/household member, guardian or (if in the minor's best interests) a reputable adult aged 25+ files for the minor (subd. 4(a))",
+    "notes": "If no ex parte order is issued, the hearing is held within 14 days (subd. 5(a)); 7 days is used for the ex parte case when broader relief is sought. Ex parte order expires if not personally served (or published-notice affidavit filed) within 14 days (subd. 7(d)). § 518B.01 last amended 2024 (c. 123 art. 10); § 609.748 subd. 5d (notice to petitioner of service) added 2026 c. 97 art. 6 s. 4. No police/after-hours emergency order statute identified. mncourts.gov self-help page blocked automated access and was not read.",
+    "sources": [
+      {
+        "title": "Minn. Stat. § 518B.01 Domestic Abuse Act",
+        "url": "https://www.revisor.mn.gov/statutes/cite/518B.01",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Minn. Stat. § 609.748 Harassment restraining order",
+        "url": "https://www.revisor.mn.gov/statutes/cite/609.748",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Minn. Stat. § 609.02 Definitions (misdemeanor)",
+        "url": "https://www.revisor.mn.gov/statutes/cite/609.02",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "MS",
+    "name": "Mississippi",
+    "dvOrder": "Domestic Abuse Protection Order",
+    "dvStatute": "Miss. Code Ann. §§ 93-21-1 et seq.",
+    "dvStatuteUrl": null,
+    "otherOrders": [],
+    "court": null,
+    "exParte": null,
+    "hearingWithinDays": null,
+    "finalMaxYears": null,
+    "finalNote": null,
+    "permanentPossible": null,
+    "renewal": null,
+    "dvFee": 0,
+    "dvFeeSource": "Not confirmed in Mississippi text read; value assumes the federal VAWA certification (34 U.S.C. § 10450).",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": null,
+    "violationStatute": null,
+    "violationUrl": null,
+    "selfHelpUrl": null,
+    "minorPetitioner": null,
+    "notes": "No official Mississippi source could be read on 2026-11-25: courts.ms.gov returned a Cloudflare block (curl, WebFetch and browser); the official Code is published through LexisNexis (JavaScript app, not readable); the Attorney General's site redirected to a non-official domain. Every value except the statute citation is null and must be researched again. Order name and citation are from general knowledge and not verified.",
+    "sources": []
+  },
+  {
+    "code": "MO",
+    "name": "Missouri",
+    "dvOrder": "Order of Protection (ex parte and full order) under the Adult Abuse Act",
+    "dvStatute": "Mo. Rev. Stat. §§ 455.010 to 455.090",
+    "dvStatuteUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=455.040",
+    "otherOrders": [
+      {
+        "name": "Order of Protection for victims of stalking or sexual assault (same Adult Abuse Act, no relationship required)",
+        "statute": "Mo. Rev. Stat. § 455.020",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.020",
+        "fee": 0,
+        "feeNote": "No filing fees, court costs or bond assessed to the petitioner in any action under §§ 455.010-455.090 (§ 455.027)",
+        "finalMaxYears": 10
+      }
+    ],
+    "court": "Circuit Court (circuit or associate circuit judge or family court commissioner)",
+    "exParte": "Ex parte order may issue immediately on good cause (immediate and present danger); effective when entered and remains in effect until service and a hearing (§ 455.035)",
+    "hearingWithinDays": 15,
+    "finalMaxYears": 1,
+    "finalNote": "Full order valid at least 180 days and not more than 1 year; if the court makes written findings that the respondent poses a serious danger to the physical or mental health of the petitioner or a minor household member, at least 2 and up to 10 years (§ 455.040.1(1))",
+    "permanentPossible": true,
+    "renewal": "On motion and hearing, renewable for 180 days to 1 year; with serious-danger findings, renewals of at least 2 years and up to the life of the respondent; the court may provide for automatic renewal unless the respondent objects 30 days before expiry; no new act of abuse is required for renewal (§ 455.040.1(2)-(3))",
+    "dvFee": 0,
+    "dvFeeSource": "Mo. Rev. Stat. § 455.027",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Class A misdemeanor (up to 1 year, § 558.011; fine up to $2,000, § 558.002); class E felony if a prior violation plea/finding within 5 years (§ 455.085); mandatory arrest on probable cause",
+    "violationStatute": "Mo. Rev. Stat. § 455.085",
+    "violationUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=455.085",
+    "selfHelpUrl": null,
+    "minorPetitioner": "Adult Abuse Act petitioners are adults, defined as 17 or older or emancipated (§ 455.010(2)); for a child, a parent or guardian, guardian ad litem/CASA, or the juvenile officer files under the Child Protection Orders Act (§ 455.503)",
+    "notes": "Hearing must be held not later than 15 days after the petition is filed unless continued for good cause (§ 455.040.1(1)). No police/after-hours emergency order statute was confirmed. courts.mo.gov blocked automated access, so the self-help URL was not read and is unverified. No 2025-2026 changes to the sections read were identified (sections show 2021 effective versions); a dedicated reform search could not be run (search budget exhausted).",
+    "sources": [
+      {
+        "title": "RSMo 455.010 Definitions",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.010",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.020 Who may seek relief",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.020",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.027 No filing fee",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.027",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.035 Ex parte orders",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.035",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.040 Hearings, duration, renewal",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.040",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.085 Violation penalties",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.085",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 455.503 Child protection order petitioners",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=455.503",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 558.011 Sentences of imprisonment",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=558.011",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "RSMo 558.002 Fines",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=558.002",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "MT",
+    "name": "Montana",
+    "dvOrder": "Order of Protection (temporary and permanent)",
+    "dvStatute": "Mont. Code Ann. §§ 40-15-101 to 40-15-409",
+    "dvStatuteUrl": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0020/section_0010/0400-0150-0020-0010.html",
+    "otherOrders": [
+      {
+        "name": "Order of Protection for victims of stalking, sexual assault, assault, incest or human trafficking (no relationship required)",
+        "statute": "Mont. Code Ann. § 40-15-102(2)",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0010/section_0020/0400-0150-0010-0020.html",
+        "fee": 0,
+        "feeNote": "No cost to file a petition or to serve an order of protection (§ 40-15-204(8))",
+        "finalMaxYears": 0
+      }
+    ],
+    "court": "District, justice's, municipal or city court (concurrent jurisdiction, § 40-15-301)",
+    "exParte": "Temporary order of protection issued without notice for up to 20 days if harm may result before the 20-day response period; hearing within 20 days (§§ 40-15-201(4), 40-15-202(1))",
+    "hearingWithinDays": 20,
+    "finalMaxYears": 0,
+    "finalNote": "The order may continue for an appropriate period set by the court or be made permanent based on history of violence, severity and evidence (§ 40-15-204(1), (5))",
+    "permanentPossible": true,
+    "renewal": null,
+    "dvFee": 0,
+    "dvFeeSource": "Mont. Code Ann. § 40-15-204(8)",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "First offense: fine up to $500 and/or up to 6 months in jail; second: $200-$500 and 24 hours to 6 months; third or subsequent: $500-$2,000 and 10 days to 2 years (§ 45-5-626)",
+    "violationStatute": "Mont. Code Ann. § 45-5-626",
+    "violationUrl": "https://mca.legmt.gov/bills/mca/title_0450/chapter_0050/part_0060/section_0260/0450-0050-0060-0260.html",
+    "selfHelpUrl": null,
+    "minorPetitioner": "A parent, guardian ad litem or other representative may file on behalf of a minor petitioner (§ 40-15-102(3))",
+    "notes": "Text read is the Montana Code Annotated 2025. Respondent may request an emergency hearing set within 3 working days (§ 40-15-202(2)). Temporary order remains in effect if the hearing is continued. Renewal procedure not read. No police/after-hours emergency order statute identified. Official court self-help page not located/read.",
+    "sources": [
+      {
+        "title": "MCA 40-15-102 Eligibility",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0010/section_0020/0400-0150-0010-0020.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "MCA 40-15-201 Temporary order of protection",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0020/section_0010/0400-0150-0020-0010.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "MCA 40-15-202 Hearing",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0020/section_0020/0400-0150-0020-0020.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "MCA 40-15-204 Written orders; permanent; no cost",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0020/section_0040/0400-0150-0020-0040.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "MCA 40-15-301 Jurisdiction and venue",
+        "url": "https://mca.legmt.gov/bills/mca/title_0400/chapter_0150/part_0030/section_0010/0400-0150-0030-0010.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "MCA 45-5-626 Violation of order of protection",
+        "url": "https://mca.legmt.gov/bills/mca/title_0450/chapter_0050/part_0060/section_0260/0450-0050-0060-0260.html",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "NE",
+    "name": "Nebraska",
+    "dvOrder": "Domestic Abuse Protection Order",
+    "dvStatute": "Neb. Rev. Stat. §§ 42-924 to 42-926",
+    "dvStatuteUrl": "https://nebraskalegislature.gov/laws/statutes.php?statute=42-924",
+    "otherOrders": [
+      {
+        "name": "Harassment Protection Order",
+        "statute": "Neb. Rev. Stat. § 28-311.09",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/harassment-protection-order",
+        "fee": 0,
+        "feeNote": "Nebraska Judicial Branch: it does not cost money to apply for a protection order (costs may be ordered if the order was obtained on false grounds)",
+        "finalMaxYears": 1
+      },
+      {
+        "name": "Sexual Assault Protection Order",
+        "statute": "Neb. Rev. Stat. § 28-311.11",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/sexual-assault-protection-order",
+        "fee": 0,
+        "feeNote": "No cost to apply (Nebraska Judicial Branch); renewable for 1 year and yearly thereafter",
+        "finalMaxYears": 1
+      }
+    ],
+    "court": "District Court clerk (orders may be signed by a district or county judge)",
+    "exParte": "Ex parte order may be entered on the petition and affidavit; it lasts until a hearing; if no hearing is requested it remains in effect for one year",
+    "hearingWithinDays": null,
+    "finalMaxYears": 1,
+    "finalNote": "At the hearing the judge cancels the order or continues it for one year (Nebraska Judicial Branch FAQ)",
+    "permanentPossible": false,
+    "renewal": "Petition and affidavit to renew may be filed within 45 days before expiration; Domestic Abuse and Sexual Assault orders renewable for 1 year and yearly thereafter",
+    "dvFee": 0,
+    "dvFeeSource": "Nebraska Judicial Branch self-help: 'It does not cost money to apply for a protection order'",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Criminal offense; the respondent will be arrested and jailed for a violation (Nebraska Judicial Branch FAQ); statutory class not confirmed",
+    "violationStatute": "Neb. Rev. Stat. § 42-924(4)",
+    "violationUrl": null,
+    "selfHelpUrl": "https://supremecourt.nebraska.gov/self-help/protection-order-information/domestic-abuse-protection-order",
+    "minorPetitioner": "A parent or guardian may apply on behalf of a minor child",
+    "notes": "nebraskalegislature.gov timed out on 2026-11-25 (curl, WebFetch, browser), so statute text (hearing deadlines, penalty class, 2025-2026 amendments) was not read. Temporary custody in a domestic abuse order may last up to 90 days (FAQ). Statute section numbers given from general knowledge, not verified.",
+    "sources": [
+      {
+        "title": "Nebraska Judicial Branch - Protection Order FAQ",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/frequently-asked-questions",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nebraska Judicial Branch - Domestic Abuse Protection Order",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/domestic-abuse-protection-order",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nebraska Judicial Branch - Harassment Protection Order",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/harassment-protection-order",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nebraska Judicial Branch - Sexual Assault Protection Order",
+        "url": "https://supremecourt.nebraska.gov/self-help/protection-order-information/sexual-assault-protection-order",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Self-represented litigant resources - Protection Order (DV)",
+        "url": "https://supremecourt.nebraska.gov/administration/self-represented-litigant-resources/protection-order-domestic-violence",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "NV",
+    "name": "Nevada",
+    "dvOrder": "Protection Order Against Domestic Violence (temporary and extended)",
+    "dvStatute": "Nev. Rev. Stat. §§ 33.017 to 33.100",
+    "dvStatuteUrl": "https://www.leg.state.nv.us/NRS/NRS-033.html",
+    "otherOrders": [
+      {
+        "name": "Stalking and Harassment Protection Order",
+        "statute": "Nev. Rev. Stat. § 200.591",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/stalking-and-harassment",
+        "fee": 0,
+        "feeNote": "No fee to file (Nevada Supreme Court Self-Help Center); filed in Justice Court; hearing in 30-45 days if an extended order is requested",
+        "finalMaxYears": null
+      },
+      {
+        "name": "Sexual Assault Protection Order",
+        "statute": "Nev. Rev. Stat. § 200.378",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/sexual-assault",
+        "fee": 0,
+        "feeNote": "No fee to file (Self-Help Center); filed in Justice Court",
+        "finalMaxYears": null
+      },
+      {
+        "name": "Workplace Harassment Protection Order (employer petitions)",
+        "statute": "Nev. Rev. Stat. § 33.200 et seq.",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/workplace",
+        "fee": null,
+        "feeNote": "Not confirmed",
+        "finalMaxYears": null
+      }
+    ],
+    "court": "District Court (counties over 100,000) or Justice Court (smaller counties)",
+    "exParte": "Temporary protection order (TPO) can be issued without notice, usually up to 45 days; judge usually decides within about a day of filing; hearing on an extended order if requested",
+    "hearingWithinDays": null,
+    "finalMaxYears": 2,
+    "finalNote": "Extended protection order up to two years (Nevada Self-Help Center)",
+    "permanentPossible": false,
+    "renewal": null,
+    "dvFee": 0,
+    "dvFeeSource": "Nevada Supreme Court Self-Help Center: 'There is no fee to file the forms'",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": null,
+    "violationStatute": "Nev. Rev. Stat. § 33.100",
+    "violationUrl": null,
+    "selfHelpUrl": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/domestic-violence",
+    "minorPetitioner": null,
+    "notes": "leg.state.nv.us blocked automated access (Cloudflare) on 2026-11-25, so NRS ch. 33 text was not read: statutory hearing deadline, penalty and 2025-2026 changes are unconfirmed. Values from the Nevada Supreme Court Self-Help Center (selfhelp.nvcourts.gov). Adult siblings and adult cousins do not qualify for a DV order. Sexual assault orders reportedly may be made permanent under NRS 200.378 (not verified).",
+    "sources": [
+      {
+        "title": "Nevada Self-Help Center - Protection orders overview",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/overview",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nevada Self-Help Center - Domestic Violence Protection Orders",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/domestic-violence",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nevada Self-Help Center - Stalking and Harassment Protection Orders",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/stalking-and-harassment",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Nevada Self-Help Center - Sexual Assault Protection Orders",
+        "url": "https://selfhelp.nvcourts.gov/self-help/temporary-protection-orders/sexual-assault",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "NH",
+    "name": "New Hampshire",
+    "dvOrder": "Domestic Violence Order of Protection",
+    "dvStatute": "N.H. Rev. Stat. Ann. ch. 173-B",
+    "dvStatuteUrl": "https://gc.nh.gov/rsa/html/XII/173-B/173-B-mrg.htm",
+    "otherOrders": [
+      {
+        "name": "Stalking Order of Protection",
+        "statute": "N.H. Rev. Stat. Ann. § 633:3-a",
+        "url": "https://www.courts.nh.gov/self-help/restraining-orders",
+        "fee": 0,
+        "feeNote": "No fee to file (NH Judicial Branch); heard in the Circuit Court District Division; final order up to one year",
+        "finalMaxYears": 1
+      },
+      {
+        "name": "Civil Restraining Order (Superior Court)",
+        "statute": null,
+        "url": "https://www.courts.nh.gov/self-help/restraining-orders",
+        "fee": null,
+        "feeNote": "There is a fee to file (amount not stated); a Motion to Waive Filing Fee is available",
+        "finalMaxYears": null
+      }
+    ],
+    "court": "Circuit Court - Family Division",
+    "exParte": "Judge may grant a temporary order of protection on the petition and schedule a final hearing",
+    "hearingWithinDays": null,
+    "finalMaxYears": 1,
+    "finalNote": "Final order of protection for up to one year; may be extended if requested before it expires",
+    "permanentPossible": false,
+    "renewal": "Plaintiff must file a request to extend before the order expires",
+    "dvFee": 0,
+    "dvFeeSource": "NH Judicial Branch self-help: 'There is no fee to file'",
+    "emergencyOrder": "When the court is closed, police contact a judge by telephone; the emergency order lasts until the close of the next business day the court is open",
+    "emergencyDays": null,
+    "violation": "Respondent may be arrested or found in civil contempt (NH Judicial Branch); statutory penalty not confirmed",
+    "violationStatute": "N.H. Rev. Stat. Ann. § 173-B:9",
+    "violationUrl": null,
+    "selfHelpUrl": "https://www.courts.nh.gov/self-help/restraining-orders",
+    "minorPetitioner": "Minors can ask for protective orders against persons they are dating or have dated (NH Law Library guide, quoting a police source)",
+    "notes": "gc.nh.gov / gencourt.state.nh.us (RSA text) blocked automated access on 2026-11-25, so RSA 173-B was not read: hearing deadline, extension length and penalty are unconfirmed. Values from the NH Judicial Branch self-help page and the NH Law Library 'NH Law About' guide (updated Dec 2, 2025). emergencyDays null because the emergency order runs only to the close of the next court business day. Domestic Violence/Stalking Criminal Bail Protective Orders are separate (criminal).",
+    "sources": [
+      {
+        "title": "NH Judicial Branch - Orders of Protection and Restraining Orders",
+        "url": "https://www.courts.nh.gov/self-help/restraining-orders",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "NH Judicial Branch - Legal Guides about DV and Stalking",
+        "url": "https://www.courts.nh.gov/self-help/restraining-orders/legal-guides-about-domestic-violence-and-stalking",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "NH Law Library - Domestic Violence Protective Orders (RSA 173-B)",
+        "url": "https://courts-state-nh-us.libguides.com/dvprotectiveorders",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  }
+]

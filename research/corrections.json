@@ -1,0 +1,57 @@
+{
+ "CO": {
+  "kinds": {
+   "Civil Protection Order": "harassment"
+  }
+ },
+ "ND": {
+  "kinds": {
+   "Disorderly Conduct Restraining Order": "harassment"
+  }
+ },
+ "NH": {
+  "kinds": {
+   "Civil Restraining Order": "harassment"
+  }
+ },
+ "VA": {
+  "kinds": {
+   "Protective Order": "harassment"
+  }
+ },
+ "OK": {
+  "kinds": {
+   "Protective order for victims of stalking, harassment, rape or other crimes by a non-family member": "harassment"
+  }
+ },
+ "NV": {
+  "kinds": {
+   "Stalking and Harassment Protection Order": "harassment"
+  }
+ },
+ "SC": {
+  "kinds": {
+   "Restraining Order": "harassment"
+  }
+ },
+ "MI": {
+  "kinds": {
+   "Personal Protection Order": "stalking"
+  }
+ },
+ "MO": {
+  "kinds": {
+   "Order of Protection for victims of stalking or sexual assault": "stalking"
+  }
+ },
+ "CT": {
+  "kinds": {
+   "Civil protection order": "stalking"
+  }
+ },
+ "NC": {
+  "kinds": {
+   "Civil No-Contact Order": "stalking"
+  }
+ }
+}

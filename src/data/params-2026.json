@@ -1,0 +1,28 @@
+{
+  "_lisezmoi": "Federal rules and help lines of the site. State rules: src/data/states.json, built by scripts/data/build-states.py from research/states-raw/*.json (readings of November 2026). Every value was read on the official source below on retrieved_at; nothing here updates by itself.",
+  "year": 2026,
+  "retrieved_at": "2026-11-25",
+  "valid_from": "2026-11-25",
+  "valid_to": "2027-12-31",
+  "federal": {
+    "vawa": { "cite": "34 U.S.C. § 10450", "title": "Costs for criminal charges and protection orders", "url": "https://www.govinfo.gov/link/uscode/34/10450", "edition": "U.S. Code, 2024 edition" },
+    "ffc": { "cite": "18 U.S.C. § 2265", "title": "Full faith and credit given to protection orders", "url": "https://www.govinfo.gov/link/uscode/18/2265", "edition": "U.S. Code, 2024 edition" },
+    "interstate": { "cite": "18 U.S.C. § 2262", "title": "Interstate violation of protection order", "url": "https://www.govinfo.gov/link/uscode/18/2262", "edition": "U.S. Code, 2024 edition" },
+    "guns": { "cite": "18 U.S.C. § 922(g)(8)", "title": "Firearms: persons subject to certain protection orders", "url": "https://www.govinfo.gov/link/uscode/18/922", "edition": "U.S. Code, 2024 edition" }
+  },
+  "hotline": {
+    "name": "National Domestic Violence Hotline",
+    "phone": "1-800-799-7233",
+    "tel": "18007997233",
+    "text": "text START to 88788",
+    "video": "855-812-1001",
+    "url": "https://www.thehotline.org/"
+  },
+  "sources": {
+    "vawa": { "url": "https://www.govinfo.gov/link/uscode/34/10450", "label": { "en": "34 U.S.C. § 10450, Costs for criminal charges and protection orders (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
+    "ffc": { "url": "https://www.govinfo.gov/link/uscode/18/2265", "label": { "en": "18 U.S.C. § 2265, Full faith and credit given to protection orders (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
+    "interstate": { "url": "https://www.govinfo.gov/link/uscode/18/2262", "label": { "en": "18 U.S.C. § 2262, Interstate violation of protection order (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
+    "guns": { "url": "https://www.govinfo.gov/link/uscode/18/922", "label": { "en": "18 U.S.C. § 922(g)(8), firearms and protection orders (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
+    "hotline": { "url": "https://www.thehotline.org/", "label": { "en": "National Domestic Violence Hotline: phone, text and chat" }, "retrieved": "2026-11-25" }
+  }
+}

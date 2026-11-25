@@ -1,0 +1,67 @@
+# Rapport de construction — restrainingorderbystate.com (site n° 4, 2026-11-25)
+
+## Domaine
+Préféré : **restrainingorderbystate.com** (requête tête + promesse « by state », nom du dossier). Autres : protectiveorderbystate.com, orderofprotectionbystate.com. Tous LIBRE, passé vierge, .com ouvert (`reports/DOMAINES.md`).
+
+## Le site
+- **37 pages HTML** (29 indexables) : accueil (outil « quel ordre, combien, combien de temps »), 10 guides, 16 pages d'État (CA, TX, NY, FL, PA, IL, OH, GA, NC, MI, NJ, AZ, WA, VA, MA + peace order du Maryland), méthode, à propos, contact, politique éditoriale, widget, pages légales, embed.
+- Données : `src/data/states.json`, 51 juridictions lues le 2026-11-25 sur les sites officiels (législatures, tribunaux) ; 4 lois fédérales lues sur govinfo (34 U.S.C. § 10450, 18 U.S.C. §§ 2262, 2265, 922(g)(8)). Brut : `research/states-raw/`, corrections motivées : `research/corrections.md`.
+- **Valeur non lue = jamais devinée** : le champ `unread` la signale et la page dit « Not read at an official source yet ». 23 États entièrement lus ; lacunes fortes : Arkansas, Mississippi, Wisconsin (sites officiels inaccessibles d'ici), partielles : CA (sanction, délai d'audience), CO, MI, TN, WV, NV.
+- Sécurité (sujet sensible) : bouton rouge « Quick exit » sur chaque page (remplace la page par une recherche météo, `location.replace`), Échap deux fois = sortie, bandeau 911 + National DV Hotline (1-800-799-7233, texte START au 88788) en haut de chaque page, ton sobre, aucun conseil personnalisé, aucune donnée envoyée, aucun cookie.
+- Charte §10.5 : bleu marine #0A3161 + rouge #B31942 (drapeau US) ; favicon/logo plein cadre (barre rouge, deux flèches qui s'écartent).
+- Tests : 65 vitest (dont 14 sur le moteur : 51 juridictions, gratuité VAWA, routes, dates, 29 février, chaque outil sur chaque État).
+
+## npm run check
+**EXIT 0** (après les 3 tours de testeurs) : snippets 29/29, unicité 0 paire trop proche, 0 FAQ recyclée, liens 0, layout 0 (29 pages × 4 largeurs), sources 301 (0 morte, 23 injoignables + 24 bloquées aux robots, à revérifier à la main), simulateurs 27/27, hreflang 0, portefeuille 0 lien / 0 copie, cookies 0, premier écran 0, droits 0, nombres 0, **contraste 0**, **saisie 0**, règles 0, mot-clé 0/27.
+
+## Testeurs naïfs (§15.8) : NON PASSÉ
+Trois tours de trois testeurs neufs (Dana 45 ans CA, Jordan 24 ans TX, Margaret 61 ans OH voisin) ; dossiers `reports/test-naif-2026-11-25{,-tour2,-tour3}/`.
+| Tour | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| 1 | 6 · 6 · 5 → 5,7 | 6 · 5 · 5 → 5,3 | 7 · 6 · 6 → 6,3 |
+| 2 | 7 · 6 · 5 → 6,0 | 6 · 5 · 4 → 5,0 | 7 · 6 · 6 → 6,3 |
+| 3 (dernier) | 7 · 7 · 6 → 6,7 | 6 · 6 · 5 → 5,7 | 7 · 7 · 7 → 7,0 |
+
+Corrigé entre les tours : notes de travail visibles (« not read ») → « ask the court clerk », phrase « you do not need to have been hit » + voisin couvert, chemin voisin/harcèlement depuis Safety first, coût par défaut $0, date d'exemple future, Exit expliqué pour téléphone, listes de 51 États repliées, frise contradictoire et encadré Texas retirés de la page étapes, conseils de preuves, ordre texan anti-stalking nommé, parenthèse NJ, « Law checked on ».
+Blocages restants, surtout de trame : Californie par défaut et État non retenu entre pages ; « change any figure » et « Set by this page » (libellés de trame protégés par tests) ; citations de lois sous chaque résultat (règle de source datée) ; « The court sets the date: ask the clerk » en réponse principale là où aucun délai légal n'a été lu (CA, NY…).
+
+## Volume par page (§2.0.2)
+Non mesuré page par page dans le KP (pas fait dans ce lot). Fourchettes de l'étude KP du 2026-11-25 (`kp-brut/lot01-02`) :
+| Page | Requête | Volume |
+|---|---|---|
+| / | restraining order | 10 k – 100 k |
+| /order-of-protection/ | order of protection | 10 k – 100 k |
+| /temporary-restraining-order/ | temporary restraining order | 10 k – 100 k |
+| /how-to-get-a-restraining-order/ | how to get a restraining order | 10 k – 100 k |
+| /california-restraining-order/ | restraining order california | 1 k – 10 k |
+| /texas-protective-order/ | protective order texas | 1 k – 10 k |
+| /new-york-order-of-protection/ | order of protection new york | 1 k – 10 k |
+| /arizona-order-of-protection/ | az order of protection | 1 k – 10 k |
+| /how-long-does-a-restraining-order-last/ | how long does a restraining order last | 1 k – 10 k |
+| /restraining-order-cost/ | how much does it cost for a restraining order | 1 k – 10 k |
+| /domestic-violence-restraining-order/ | domestic violence restraining order | 1 k – 10 k |
+| /civil-harassment-restraining-order/ | civil harassment restraining order | 1 k – 10 k |
+| /no-contact-order/ | no contact order | 1 k – 10 k |
+| /emergency-protective-order/ | emergency protective order | 1 k – 10 k |
+| /violating-a-restraining-order/ | violating a restraining order | 1 k – 10 k |
+| /peace-order/ | peace order | 1 k – 10 k |
+| FL, PA, IL, OH, GA, NC, MI, NJ, WA, VA, MA | — | non mesuré |
+
+## Reste à faire avant la mise en ligne
+1. Faire passer le test naïf : décider des points de trame ci-dessus (État par défaut vide ou mémorisé, libellé d'exemple pour menus, source repliable), puis 3 nouveaux testeurs.
+2. Relire depuis un réseau US les États non lus (AR, MS, WI) et partiels (CA dont Fam. Code § 242 pour le délai d'audience, CO, MI, TN, WV, NV).
+3. Vérifier à la main les 47 sources injoignables ou bloquées.
+4. Volumes KP page par page (non mesurés), SERP géolocalisée à refaire.
+5. Images OG (`npm run og`) non générées.
+6. Achat du domaine, GitHub, déploiement : l'éditeur, par lot.
+
+## Défauts de trame
+1. `check-test-naif.py` compare tout le dépôt (`git diff` de HEAD) : des changements de `_trame/` par d'autres agents invalident le test de chaque site ; et un dossier de site non suivi par git n'est jamais vérifié. Il faudrait limiter le diff au dossier du site.
+2. Verrou Playwright : `avec-verrou-playwright.sh` attend un dossier (mkdir) tandis que d'autres agents prennent `lockf -k` sur le même chemin (fichier) → attente infinie ; `npm run check` lance Playwright sans verrou.
+3. `decouperPhrases` (clamp.ts) coupait aux abréviations de citations US (« Cal. Fam. Code ») : corrigé dans la copie du site + test, à reporter dans `_trame/_template/src/lib/clamp.ts`.
+4. Libellé « change any figure to see your own result » faux pour les outils à menus seuls ; « Set by this page: Your state » maladroit ; aucun moyen de les adapter par site sans casser les tests de trame.
+5. MiniSim : pas d'État par défaut vide ni de mémorisation du choix entre pages (reproche n° 1 des testeurs sur un site « par État »).
+6. Frise : libellés de jalons illisibles à 390 px (« Today 2 3 », « NEXT · MILESTONE ») et une seule fourchette globale, sans état par État.
+7. `captures.mjs` refuse un dossier non vide : prévoir le dossier neuf par défaut.
+8. `new-site.py` ajoute une ligne à `_trame/icones-drapeau.txt` (écriture dans `_trame/` hors du brief) ; registre §19.1 non tenable sous ce brief.
+9. Restes de brouillon des agents de recherche (g3 tools/, dl/, srv/) dans le scratchpad.

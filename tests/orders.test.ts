@@ -1,0 +1,105 @@
+import { describe, it, expect } from 'vitest';
+import { STATES, N_STATES, st, idx, byIdx, orderFor, expiry, addDays, hearingRange, termText, feeText, FED, HOTLINE, usualHearing, usualHearingSource, hearingText } from '../src/lib/engine/orders';
+import { getSpec, KINDS } from '../src/lib/mini-specs';
+
+describe('state data', () => {
+  it('has the 50 states and DC, each once', () => {
+    expect(N_STATES).toBe(51);
+    expect(new Set(STATES.map((s) => s.code)).size).toBe(51);
+  });
+  it('every state has a statute link, a court and a violation rule', () => {
+    for (const s of STATES) {
+      // A state with no official page readable keeps an empty link and says so (unread), never a guessed one.
+      if (s.dvStatuteUrl) expect(s.dvStatuteUrl, s.code).toMatch(/^https:\/\//);
+      else expect(s.unread, s.code).toContain('dvStatuteUrl');
+      if (s.violationUrl) expect(s.violationUrl, s.code).toMatch(/^https:\/\//);
+      expect(s.court.length, s.code).toBeGreaterThan(3);
+      expect(s.violationClass.length, s.code).toBeGreaterThan(3);
+    }
+  });
+  it('abuse orders are free everywhere (34 U.S.C. § 10450)', () => {
+    for (const s of STATES) expect(s.dvFee, s.code).toBe(0);
+  });
+  it('hearing deadlines are plausible', () => {
+    const r = hearingRange();
+    expect(r.min).toBeGreaterThanOrEqual(1);
+    expect(r.max).toBeLessThanOrEqual(60);
+  });
+  it('idx and byIdx round-trip', () => {
+    for (const s of STATES) expect(byIdx(idx(s.code)).code).toBe(s.code);
+  });
+});
+
+describe('orderFor', () => {
+  it('a partner always gets the domestic violence order, free', () => {
+    for (const s of STATES) { const f = orderFor(s, 1); expect(f.route).toBe('dv'); expect(f.fee).toBe(0); }
+  });
+  it('stalking is always free', () => {
+    for (const s of STATES) expect(orderFor(s, 4).fee, s.code).toBe(0);
+  });
+  it('Maryland harassment by a neighbor routes to the peace order', () => {
+    expect(orderFor(st('MD'), 5).name.toLowerCase()).toContain('peace');
+  });
+});
+
+describe('dates', () => {
+  it('addDays crosses month and year ends', () => {
+    expect(addDays(2026, 12, 25, 10)).toEqual({ y: 2027, m: 1, d: 4 });
+    expect(addDays(2028, 2, 25, 5)).toEqual({ y: 2028, m: 3, d: 1 });
+  });
+  it('expiry adds whole years and handles 29 February', () => {
+    expect(expiry(2025, 6, 15, 5)).toEqual({ y: 2030, m: 6, d: 15 });
+    expect(expiry(2024, 2, 29, 1)).toEqual({ y: 2025, m: 2, d: 28 });
+    expect(expiry(2024, 2, 29, 4)).toEqual({ y: 2028, m: 2, d: 29 });
+  });
+  it('term text', () => {
+    expect(termText(0)).toMatch(/no end/i);
+    expect(termText(null)).toMatch(/judge/i);
+  });
+});
+
+describe('federal and hotline constants', () => {
+  it('cites the four federal laws and the hotline', () => {
+    expect(FED.vawa.cite).toContain('10450');
+    expect(FED.ffc.cite).toContain('2265');
+    expect(FED.interstate.cite).toContain('2262');
+    expect(FED.guns.cite).toContain('922');
+    expect(HOTLINE.phone).toBe('1-800-799-7233');
+  });
+});
+
+describe('mini tools', () => {
+  it('every tool runs on its defaults and on every state', () => {
+    for (const k of KINDS) {
+      const spec = getSpec(k, 'en');
+      const base = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
+      const hasSt = spec.inputs.some((i) => i.id === 'st');
+      // No state chosen yet (default 0): the tool asks for one, never answers for a state the reader did not pick.
+      if (hasSt) { const e = spec.run(base); expect(e.vide, k).toBe(true); expect(e.head[1], k).toBe('Choose your state above'); }
+      expect(spec.run(hasSt ? { ...base, st: idx('TX') } : base).rows.length, k).toBeGreaterThan(0);
+      if (hasSt) for (const s of STATES) expect(() => spec.run({ ...base, st: idx(s.code) }), `${k} ${s.code}`).not.toThrow();
+    }
+  });
+  it('an unread hearing deadline gives the usual range first, then the clerk, with its source', () => {
+    const u = usualHearing();
+    expect(u.lo).toBeLessThan(u.hi);
+    expect(u.inside).toBeGreaterThan(u.n / 2);
+    const ca = st('CA');
+    expect(ca.hearingWithinDays).toBeNull();
+    expect(hearingText(ca)).toBe(`Usually ${u.lo} to ${u.hi} days in most states; confirm with the court clerk`);
+    expect(hearingText(st('TX'))).toBe(`Within ${st('TX').hearingWithinDays} days`);
+    const out = getSpec('tro', 'en').run({ st: idx('CA') });
+    expect(out.head[1]).toMatch(/^Usually/);
+    expect(out.note).toContain(usualHearingSource());
+  });
+  it('feeText never shows a negative fee', () => {
+    for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(feeText(orderFor(s, r as 1))).not.toMatch(/-\$/);
+  });
+});
+
+import { decouperPhrases } from '../src/lib/clamp';
+describe('summary folding', () => {
+  it('does not cut a sentence inside a US statute citation', () => {
+    expect(decouperPhrases('The order is under Cal. Fam. Code § 6200 et seq. and is free. Then a hearing.')).toEqual(['The order is under Cal. Fam. Code § 6200 et seq. and is free.', 'Then a hearing.']);
+  });
+});

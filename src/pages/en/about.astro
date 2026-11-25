@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { VALUE } from '../../content/home';
+import { N_STATES, HOTLINE, FED } from '../../lib/engine/orders';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'en';
+const path = route('about', lang);
+const title = 'Restraining Order By State: Who Reads These Laws and Why';
+const description = 'Who publishes Restraining Order By State in 2026, what it reads in each protective order statute, what it leaves out, and why it sells no legal service.';
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>About Restraining Order By State</h1>
+    <p>{AUTHOR_DESC.en}</p>
+    <h2>Why this site exists</h2>
+    <p>A person who looks up “restraining order” is often frightened, short of time and reading on a phone that someone else may check. The answers that come first are national articles that end with a lawyer directory, or court pages that only cover their own state. What that person needs first is short: which order fits, whether it costs anything, how fast a judge can sign it, and when it ends. That is what each page puts at the top.</p>
+    <p>{VALUE}</p>
+    <h2>How the site treats its readers’ safety</h2>
+    <p>Every page carries a red Quick exit button that replaces the page with a weather search, and pressing Esc twice does the same. The {HOTLINE.name} number ({HOTLINE.phone}) and 911 are at the top of every page. The tools run in your browser: the state and situation you pick are not sent anywhere, and the site sets no cookie. We say plainly what these measures do not do: they do not erase your browsing history.</p>
+    <h2>Who publishes it</h2>
+    <p>The site is published by {AUTHOR_NAME}, a company based in France that builds tools on public legal data. Every rule on the site comes from a U.S. statute or a state court page, and each page links to the text it comes from so you can check it. It is an independent site: not a court, not a government office, not a law firm and not a hotline. It gives no legal advice, represents no one, takes no referral fee and carries no affiliate link.</p>
+    <LegalIdentity lang={lang} />
+    <h2>What it relies on</h2>
+    <p>The protective order statute of each of the {N_STATES} jurisdictions (50 states and the District of Columbia), read on the legislature’s site; the statute that punishes a violation; the self-help pages of the state courts; and three federal laws that apply everywhere: {FED.vawa.cite} on costs, {FED.ffc.cite} on enforcement across state lines and {FED.guns.cite} on firearms.</p>
+    <h2>What it leaves out</h2>
+    <p>Advice about your own case, which only a lawyer or a trained advocate can give; county rules and local forms; tribal court orders; and criminal procedure beyond the no-contact order. The <a href={route('method', lang)}>method page</a> lists every simplification and the <a href={route('editorial', lang)}>editorial policy</a> explains corrections.</p>
+    <h2>Contact</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, to report a rule that changed or a statute we read wrong. We cannot answer questions about a personal situation; the {HOTLINE.name} can, at {HOTLINE.phone}.</p>
+  </article>
+</PageLayout>

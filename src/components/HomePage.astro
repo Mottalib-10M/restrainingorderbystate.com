@@ -1,0 +1,71 @@
+---
+/**
+ * Home (the pillar): hero band with the finder, a safety panel, three figures from the engine, the folded summary,
+ * the 51-row table, the steps, the guides, then the text in sections. Text: src/content/home.ts. Generated blocks
+ * carry data-chrome.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Clamp from './Clamp.astro';
+import Body from './Body.astro';
+import MiniSim from './calc/MiniSim';
+import { HOME } from '../content/home';
+import { route } from '../i18n/routes';
+import { PAGES } from '../lib/pages';
+import { helpers } from '../lib/helpers';
+import { STATES, RETRIEVED, HOTLINE, FED, termText, hearingText, hearingRange, noEndStates, finalText } from '../lib/engine/orders';
+import { day } from '../lib/fmt';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+const lang = 'en';
+const x = HOME;
+const path = route('home', lang);
+const h = helpers();
+const sources = x.sources.map(([name, url]) => ({ name, url }));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(x.faqs, lang)];
+const HR = hearingRange();
+const figures = [
+  { v: '$0', l: `to file for domestic violence, dating violence, sexual assault or stalking (${FED.vawa.cite})` },
+  { v: `${HR.min} to ${HR.max} days`, l: `longest wait for the full hearing, in the ${HR.n} states whose law sets one (DC counted)` },
+  { v: String(noEndStates().length), l: 'states (DC counted) where a final order can have no end date' },
+];
+const pageFor = (code: string) => PAGES.find((p) => p.group === 'states' && p.toolDefaults?.st !== undefined && STATES[p.toolDefaults.st - 1]?.code === code);
+const guides = PAGES.filter((p) => p.group === 'guides');
+const rows = [...STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({ s, p: pageFor(s.code) }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources} faqOuverte={0}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg" set:html={x.answer} />
+      <div id="calculator" data-outil data-chrome class="carte-outil mt-4 scroll-mt-24 rounded-xl border-t-[6px] border-[#B31942] bg-white text-navy-900"><MiniSim client:load kind="finder" href={route('how-to-get-a-restraining-order', lang)} idPrefix="home" /></div>
+      <p class="mt-3 text-sm text-white">Independent site, not a law firm, a court or a government office · statutes read on {day(RETRIEVED)} · <a href={route('method', lang)}>How we read the laws</a> · <a href={route('about', lang)}>Who publishes this</a></p>
+    </div>
+  </section>
+  <aside data-chrome class="mb-8 rounded-xl border-l-4 border-[#B31942] bg-accent-50 px-5 py-4 text-navy-900">
+    <p class="font-semibold">Safety first</p>
+    <p class="mt-1 text-sm">If you are in danger now, call <a href="tel:911" class="font-semibold underline">911</a>. The {HOTLINE.name} answers day and night at <a href={`tel:${HOTLINE.tel}`} class="font-semibold underline">{HOTLINE.phone}</a> ({HOTLINE.text}; video phone {HOTLINE.video}) and can help you plan before you file. Tap the red <strong>Exit</strong> button at the top to leave this site at once (on a computer, Esc twice does the same). It does not erase your history: use a private tab, or delete this site from your history, if someone checks your phone. Anyone can file, whatever their gender. Harassed by a neighbor, coworker or stranger? Read the <a href={route('civil-harassment-restraining-order', lang)} class="font-semibold underline">civil harassment restraining order</a> guide; your county court’s self-help center can also help.</p>
+  </aside>
+  <ul data-chrome class="mb-8 grid gap-3 sm:grid-cols-3">
+    {figures.map((f) => <li class="rounded-lg border border-accent-100 bg-white px-4 py-3"><p class="text-2xl font-bold text-accent-500">{f.v}</p><p class="text-sm text-navy-700">{f.l}</p></li>)}
+  </ul>
+  <Clamp text={x.resume} lang={lang} id="clamp-home" class="mb-6" />
+  <section><Body html={x.start(h)} path={path} /></section>
+  <section data-chrome class="mt-10">
+    <h2 class="titre-section mb-3 text-2xl font-bold text-navy-900">Protective orders in all 50 states and DC</h2>
+    <details class="plie-etats"><summary>See the list for every state and DC</summary>
+    <div class="not-prose overflow-x-auto"><table class="journal w-full text-sm">
+      <caption class="mb-2 text-left text-sm text-navy-700">Main order for abuse by a partner or family member, read on {day(RETRIEVED)}</caption>
+      <thead><tr><th scope="col" class="px-3 py-2 text-left font-semibold">State</th><th scope="col" class="px-3 py-2 text-left font-semibold">Name of the order</th><th scope="col" class="px-3 py-2 text-left font-semibold">Full hearing</th><th scope="col" class="px-3 py-2 text-left font-semibold">Final order</th></tr></thead>
+      <tbody>{rows.map(({ s, p }) => <tr class="border-b border-navy-100"><td data-label="State" class="px-3 py-1.5">{p ? <a href={route(p.id, lang)} class="font-semibold text-accent-500 underline">{s.name}</a> : s.name}</td><td data-label="Name of the order" data-long class="px-3 py-1.5">{s.dvOrder}</td><td data-label="Full hearing" class="px-3 py-1.5">{hearingText(s)}</td><td data-label="Final order" class="px-3 py-1.5">{finalText(s)}</td></tr>)}</tbody>
+    </table></div>
+    </details>
+    <p class="mt-2 text-sm text-navy-700">States underlined have their own page. Fees, emergency orders and penalties for every state are on <a href={route('restraining-order-cost', lang)} class="font-medium text-accent-500 underline">the cost page</a> and in the finder above.</p>
+  </section>
+  <section class="mt-6"><Body html={x.guide(h)} path={path} prefix="g" /></section>
+  <section data-chrome class="mt-10 rounded-xl bg-accent-50 px-4 py-6 sm:px-6">
+    <h2 class="titre-section mb-3 text-2xl font-bold text-navy-900">Guides</h2>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {guides.map((p) => <li class="rounded-lg border border-accent-100 bg-white px-4 py-3"><a href={route(p.id, lang)} class="font-semibold text-accent-500 underline-offset-2 hover:underline">{p.nav}</a><p class="mt-1 text-sm text-navy-700">{p.card}</p></li>)}
+    </ul>
+  </section>
+  <section class="mt-6"><Body html={x.more(h)} path={path} prefix="m" /></section>
+</PageLayout>

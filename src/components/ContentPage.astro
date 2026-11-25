@@ -1,0 +1,44 @@
+---
+/** Every content page: hero band (H1, answer, tool in a white card), the folded summary, the body, FAQ, sources. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Clamp from './Clamp.astro';
+import Body from './Body.astro';
+import MiniSim from './calc/MiniSim';
+import Frise from './ui/Frise';
+import { friseFor } from '../lib/frise';
+import { route, ROUTES } from '../i18n/routes';
+import { label, GROUPS } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/pages';
+import { helpers } from '../lib/helpers';
+import { miniHref } from '../lib/mini-targets';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/page-types';
+interface Props { page: PageDef }
+const { page } = Astro.props;
+const lang = 'en';
+const ui = t(lang);
+const path = route(page.id, lang);
+const group = GROUPS.find((g) => g.id === page.group)!;
+const jsonLd = [webApplicationSchema({ name: page.h1, description: page.description, path, lang }), articleSchema({ title: page.h1, description: page.description, path, lang }), webPageSchema({ name: page.h1, description: page.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: page.nav, path }])];
+if (page.faqs.length) jsonLd.push(faqSchema(page.faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id), description: pageById(id)?.card ?? '' }));
+const sources = page.sources.map(([name, url]) => ({ name, url }));
+const toolHref = miniHref(page.tool, path);
+---
+<PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={page.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.label }, { label: page.nav }]}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg" set:html={page.intro} />
+      <div id="calculator" data-outil data-chrome class="carte-outil mt-4 scroll-mt-24 rounded-xl border-t-[6px] border-[#B31942] bg-white text-navy-900"><MiniSim client:load kind={page.tool} title={page.toolTitle} defaults={page.toolDefaults} locked={page.toolLocked} memoriser={page.group === 'states'} href={toolHref === '#calculator' ? undefined : toolHref} idPrefix="calc" /></div>
+      <p class="mt-3 text-sm text-white">Independent site, not a law firm, a court or a government office · {ui.reviewedBy} <a href={route('about', lang)}>{AUTHOR_NAME}</a> · <a href={route('method', lang)}>{label('method')}</a></p>
+    </div>
+  </section>
+  <article>
+    <Clamp text={page.resume} lang={lang} id={`clamp-${page.id}`} class="mb-8 mt-2" />
+    {page.frise && <div data-chrome class="not-prose mb-8"><Frise client:only="react" {...friseFor()} locale="en-US" id={`frise-${page.id}`} /></div>}
+    <Body html={page.body(helpers())} path={path} />
+  </article>
+</PageLayout>

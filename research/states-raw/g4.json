@@ -1,0 +1,569 @@
+[
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "dvOrder": "Domestic Violence Restraining Order (Temporary Restraining Order (TRO) / Final Restraining Order (FRO))",
+  "dvStatute": "N.J.S.A. 2C:25-17 et seq. (Prevention of Domestic Violence Act)",
+  "dvStatuteUrl": null,
+  "otherOrders": [
+   {
+    "name": "VASPA Protective Order (Temporary Protective Order / Final Protective Order) for sexual violence, stalking and cyber-harassment victims with no qualifying domestic relationship",
+    "statute": "N.J.S.A. 2C:14-13 et seq. (Victim's Assistance and Survivor Protection Act, P.L.2023, c.127, formerly SASPA; effective Jan. 1, 2024)",
+    "url": "https://www.nj.gov/oag/viva/docs/2024-0404_VIVA_VASPA.pdf",
+    "fee": null,
+    "feeNote": "No official text read states the fee; not confirmed",
+    "finalMaxYears": 0
+   }
+  ],
+  "court": "Superior Court, Chancery Division, Family Part (Family Division) of the county; after hours through the local police department, which contacts a judge (municipal court judge)",
+  "exParte": "TRO decided the same day without the other party present, by a Superior Court judge/hearing officer, or after hours through the police by a municipal court judge; FRO hearing within 10 days",
+  "hearingWithinDays": 10,
+  "finalMaxYears": 0,
+  "finalNote": "A Final Restraining Order is permanent: it does not expire unless the court changes or dismisses it (NJ Courts self-help page)",
+  "permanentPossible": true,
+  "renewal": "Not needed (FRO has no end date). Once dismissed, protection cannot be renewed without a new act of domestic violence (NJ Courts self-help page)",
+  "dvFee": 0,
+  "dvFeeSource": "Not confirmed in NJ text read; set to 0 on the basis of the federal VAWA fee certification (34 U.S.C. § 10450). NJ Courts pages read do not mention a fee",
+  "emergencyOrder": "No separate police emergency order: when courts are closed (evenings, weekends, holidays) the victim applies at the local police department and police contact a judge, who may grant a TRO that lasts until the FRO hearing (within 10 days)",
+  "emergencyDays": null,
+  "violation": "Contempt under N.J.S.A. 2C:29-9(b): crime of the fourth degree if the violating conduct is itself a crime or disorderly persons offense; otherwise a disorderly persons offense; second or subsequent nonindictable DV contempt carries a minimum 30 days in jail (NJ DV Procedures Manual)",
+  "violationStatute": "N.J.S.A. 2C:29-9(b)",
+  "violationUrl": "https://www.njcourts.gov/sites/default/files/courts/family/dvprcman.pdf",
+  "selfHelpUrl": "https://www.njcourts.gov/self-help/domestic-violence",
+  "minorPetitioner": "Victims 18 or older or emancipated minors may apply against spouses/household members; regardless of age, a victim may apply against someone they have a child with, are expecting a child with, or have dated (NJ Courts self-help page)",
+  "notes": "NJ Legislature statute site (lis/pub.njleg) and njcourts.gov were unreachable from this network (connection refused / HTTP 403); NJ Courts pages and the 2022 DV Procedures Manual were read via Internet Archive snapshots (self-help page snapshot 2026-10-11; manual snapshot 2026-02-12). The statute text of N.J.S.A. 2C:25-17 et seq. itself was not read, so dvStatuteUrl is null. Hearing within 10 days is stated on the NJ Courts page and in N.J.S.A. 2C:25-29(a) as described there. VASPA (P.L.2023, c.127) expanded SASPA to stalking and cyber-harassment from Jan. 1, 2024; VASPA FPO is indefinite (NJ OAG fact sheet; NJ Courts brochure CN 13187 rev. 10/2024); VASPA applicants must be 18+ (parent/guardian may apply for an under-18 victim with a mental disorder or developmental disability). Court Rule 5:7B amended to conform to VASPA (per search result, not read). No 2025-2026 amendment to the PDVA was confirmed.",
+  "sources": [
+   {
+    "title": "NJ Courts - Domestic Violence (self-help), Internet Archive snapshot 2026-10-11",
+    "url": "https://www.njcourts.gov/self-help/domestic-violence",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NJ Domestic Violence Procedures Manual (2022), Internet Archive snapshot 2026-02-12",
+    "url": "https://www.njcourts.gov/sites/default/files/courts/family/dvprcman.pdf",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NJ OAG Division of Violence Intervention & Victim Assistance - VASPA fact sheet",
+    "url": "https://www.nj.gov/oag/viva/docs/2024-0404_VIVA_VASPA.pdf",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NJ Courts VASPA brochure CN 13187 (rev. 10/2024), Internet Archive snapshot 2025-08-07",
+    "url": "https://www.njcourts.gov/sites/default/files/forms/13187_VASPA_brochure.pdf",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "dvOrder": "Order of Protection (Family Violence Protection Act)",
+  "dvStatute": "NMSA 1978, §§ 40-13-1 to 40-13-13",
+  "dvStatuteUrl": "https://nmonesource.com/nmos/nmsa/en/4375/1/document.do",
+  "otherOrders": [
+   {
+    "name": "Order of Protection for stalking or sexual assault (same Act; no household relationship required)",
+    "statute": "NMSA 1978, §§ 40-13-2(D)(1), 40-13-4(C)",
+    "url": "https://nmonesource.com/nmos/nmsa/en/4375/1/document.do",
+    "fee": 0,
+    "feeNote": "Victim bears no cost for filing, issuance or service of the petition or order (NMSA § 40-13-3.1; 'domestic abuse' includes stalking and sexual assault under § 40-13-2(D))",
+    "finalMaxYears": 0
+   }
+  ],
+  "court": "District court of the judicial district where the alleged victim resides or is found",
+  "exParte": "Temporary order of protection granted immediately, without bond, on probable cause; hearing within 10 days (if no ex parte order, hearing within 72 hours) (NMSA § 40-13-4)",
+  "hearingWithinDays": 10,
+  "finalMaxYears": 0,
+  "finalNote": "Injunctive (no-contact/stay-away) provisions continue until modified or rescinded on motion or by approved consent agreement; custody and support provisions last up to 6 months, extendable once by up to 6 months (NMSA § 40-13-6(C)). After a criminal sexual penetration conviction, an order may be granted for any length of time including the victim's lifetime (§ 40-13-5.1)",
+  "permanentPossible": true,
+  "renewal": "Injunctive orders do not expire; custody/support parts may be extended for good cause by up to 6 more months on motion (NMSA § 40-13-6(C))",
+  "dvFee": 0,
+  "dvFeeSource": "NMSA § 40-13-3.1(A)(4)-(5); § 40-13-6(A) (order filed and served without cost)",
+  "emergencyOrder": "Ex parte emergency order of protection issued by a district judge on a law enforcement officer's request (in person, by phone or fax); expires 72 hours after issuance or at the end of the next judicial day, whichever is later (NMSA § 40-13-3.2)",
+  "emergencyDays": 3,
+  "violation": "Misdemeanor, sentenced under NMSA § 31-19-1; second or subsequent conviction: at least 72 consecutive hours in jail, not suspendable; restitution and counseling ordered (NMSA § 40-13-6(E)-(F))",
+  "violationStatute": "NMSA 1978, § 40-13-6(E)",
+  "violationUrl": "https://nmonesource.com/nmos/nmsa/en/4375/1/document.do",
+  "selfHelpUrl": "https://domesticviolence.nmcourts.gov/court-process-orders-of-protection/",
+  "minorPetitioner": "A parent or legal guardian may file on behalf of a minor child (NM Courts self-help page); the statute itself does not set a minimum age",
+  "notes": "Statute read from the official NMOneSource 2026 compilation of NMSA Chapter 40 (PDF). emergencyDays = 3 (72 hours) but can be longer if the next judicial day ends later. The custody/support 6-month cap is separate from the indefinite no-contact provisions. No 2025-2026 amendment to §§ 40-13-1 to -13 appears in the 2026 compilation history notes read. Penalty ranges of § 31-19-1 (misdemeanor) were not read.",
+  "sources": [
+   {
+    "title": "NMSA 1978 Chapter 40 (Domestic Affairs), NMOneSource 2026 compilation",
+    "url": "https://nmonesource.com/nmos/nmsa/en/4375/1/document.do",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NM Courts - Court Process: Orders of Protection",
+    "url": "https://domesticviolence.nmcourts.gov/court-process-orders-of-protection/",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "NY",
+  "name": "New York",
+  "dvOrder": "Order of Protection (Family Court family offense proceeding)",
+  "dvStatute": "N.Y. Family Court Act Article 8 (§§ 812-847)",
+  "dvStatuteUrl": "https://www.nysenate.gov/legislation/laws/FCT/812",
+  "otherOrders": [],
+  "court": "Family Court (concurrent jurisdiction with criminal courts; orders also available from Supreme Court and Integrated Domestic Violence courts)",
+  "exParte": "Temporary order of protection may be issued ex parte on the filing of a family offense petition (FCA § 828); no statutory deadline for the full hearing found in the text read",
+  "hearingWithinDays": null,
+  "finalMaxYears": 2,
+  "finalNote": "Up to 2 years; up to 5 years on a finding of aggravating circumstances or a violation of a valid order of protection (FCA § 842)",
+  "permanentPossible": false,
+  "renewal": "On motion, the court may extend the order for a reasonable period for good cause or on consent; lack of abuse during the order is not by itself a reason to deny the extension (FCA § 842)",
+  "dvFee": 0,
+  "dvFeeSource": "Not confirmed in NY text read (nycourts.gov blocked); set to 0 on the basis of the federal VAWA fee certification (34 U.S.C. § 10450). Search snippets from nycourts.gov state there are no filing fees in Family Court",
+  "emergencyOrder": "No police-issued emergency order; outside Family Court hours local town and city courts can issue temporary orders of protection (NYS OPDV)",
+  "emergencyDays": null,
+  "violation": "Family Court may modify the order, issue a new one, and commit the respondent to jail for up to 6 months (FCA § 846-a); criminal contempt in the second degree, a class A misdemeanor (Penal Law § 215.50); more serious violations can be charged as criminal contempt in the first degree (Penal Law § 215.51, not read)",
+  "violationStatute": "N.Y. Family Court Act § 846-a; N.Y. Penal Law § 215.50",
+  "violationUrl": "https://www.nysenate.gov/legislation/laws/FCT/846-A",
+  "selfHelpUrl": "https://opdv.ny.gov/orders-protection",
+  "minorPetitioner": null,
+  "notes": "nycourts.gov (CourtHelp) returned HTTP 403 to all fetch methods; statutes read on nysenate.gov. FCA § 812 eligibility covers spouses, ex-spouses, relatives by blood or marriage, persons with a child in common, and persons who are or were in an 'intimate relationship' (plus relatives of intimate partners); the text read does not address the minimum age of a petitioner, so minorPetitioner is null. Melanie's Law (signed Nov. 2024) lets family/household members of a victim file their own petitions (governor's release, not statute text). NY has no separate civil harassment/stalking order: victims outside FCA § 812 relationships obtain orders through criminal court (not verified in an official text in this pass, hence otherOrders empty). 2025: ch. 248 extended referees' authority to hear order-of-protection applications to Sept. 1, 2027 (search result, not read). FCA § 812 last revised 2024-11-29 per nysenate.gov.",
+  "sources": [
+   {
+    "title": "NY Family Court Act § 812",
+    "url": "https://www.nysenate.gov/legislation/laws/FCT/812",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NY Family Court Act § 828",
+    "url": "https://www.nysenate.gov/legislation/laws/FCT/828",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NY Family Court Act § 842",
+    "url": "https://www.nysenate.gov/legislation/laws/FCT/842",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NY Family Court Act § 846-a",
+    "url": "https://www.nysenate.gov/legislation/laws/FCT/846-A",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NY Penal Law § 215.50",
+    "url": "https://www.nysenate.gov/legislation/laws/PEN/215.50",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NYS Office for the Prevention of Domestic Violence - Orders of Protection",
+    "url": "https://opdv.ny.gov/orders-protection",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "dvOrder": "Domestic Violence Protective Order (DVPO, Chapter 50B protective order)",
+  "dvStatute": "N.C. Gen. Stat. Chapter 50B (§§ 50B-1 to 50B-9)",
+  "dvStatuteUrl": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50B.html",
+  "otherOrders": [
+   {
+    "name": "Civil No-Contact Order (stalking or nonconsensual sexual conduct by someone without a personal relationship)",
+    "statute": "N.C. Gen. Stat. Chapter 50C",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50C.html",
+    "fee": 0,
+    "feeNote": "No court costs or attorneys' fees for filing or service (G.S. 50C-2(b)); a competent adult may file on behalf of a minor",
+    "finalMaxYears": 1
+   }
+  ],
+  "court": "District court division of the General Court of Justice (district court of the county); after hours, an authorized magistrate",
+  "exParte": "Ex parte order if there is a danger of domestic violence; for pro se plaintiffs the clerk schedules the ex parte hearing within 72 hours or by the end of the next day district court is in session; full hearing within 10 days of the ex parte order or within 7 days of service, whichever is later (G.S. 50B-2(c))",
+  "hearingWithinDays": 10,
+  "finalMaxYears": 1,
+  "finalNote": "Fixed period of up to 1 year (G.S. 50B-3(b))",
+  "permanentPossible": false,
+  "renewal": "On motion filed before expiry, renewable for up to 2 years at a time, including repeat renewals, for good cause; no new act of domestic violence required (G.S. 50B-3(b))",
+  "dvFee": 0,
+  "dvFeeSource": "G.S. 50B-2(a): no court costs or attorneys' fees for filing, issuance, registration or service (citing VAWA)",
+  "emergencyOrder": "When district court is not in session and no judge is available for 4+ hours, an authorized magistrate may hear the ex parte motion and issue an order; it expires and the magistrate schedules an ex parte hearing before a district judge by the end of the next day district court is in session in the county (G.S. 50B-2(c1))",
+  "emergencyDays": 1,
+  "violation": "Knowing violation: Class A1 misdemeanor; Class H felony after two prior convictions under Chapter 50B, or when violating a stay-away provision while possessing a deadly weapon; felonies committed in violation of an order are raised one class (G.S. 50B-4.1)",
+  "violationStatute": "N.C. Gen. Stat. § 50B-4.1",
+  "violationUrl": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50B.html",
+  "selfHelpUrl": "https://www.nccourts.gov/help-topics/domestic-violence",
+  "minorPetitioner": "An adult may file alleging domestic violence against a minor child who resides with or is in the custody of that person (G.S. 50B-2(a)); a parent or grandparent cannot get a 50B order against a child or grandchild under 16 (G.S. 50B-1(b)(3))",
+  "notes": "ncleg.gov and nccourts.gov return Cloudflare blocks to this network; Chapter 50B text read via Internet Archive snapshot dated 2026-10-09, Chapter 50C via snapshot dated 2026-05-14, nccourts.gov page via snapshot 2026-10-03. emergencyDays = 1 means the magistrate's order lasts only until the next day district court is in session (may span a weekend). 2025 changes: S.L. 2025-54 and S.L. 2025-70 (2025 Public Safety Act) amended G.S. 50B-2; per legislative summaries (not read in full) S.L. 2025-70 § 6 lets non-residents seek a DVPO for acts occurring in NC (effective Dec. 1, 2025) and § 20 amended firearm-return rules in G.S. 50B-3.1. The 50B-1 relationship definitions still refer to 'persons of the opposite sex' for cohabiting/dating couples in the text read. 50C permanent order up to 1 year, renewable (G.S. 50C-8(b)-(c)); 50C violation punished as civil or criminal contempt (G.S. 50C-10).",
+  "sources": [
+   {
+    "title": "N.C. Gen. Stat. Chapter 50B, Internet Archive snapshot 2026-10-09",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50B.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "N.C. Gen. Stat. Chapter 50C, Internet Archive snapshot 2026-05-14",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50C.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "NC Judicial Branch - Domestic Violence help topic, Internet Archive snapshot 2026-10-03",
+    "url": "https://www.nccourts.gov/help-topics/domestic-violence",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "dvOrder": "Domestic Violence Protection Order (civil protection order)",
+  "dvStatute": "N.D.C.C. ch. 14-07.7 (Civil Protection Orders), §§ 14-07.7-06 and 14-07.7-07",
+  "dvStatuteUrl": "https://ndlegis.gov/cencode/t14c07-7.pdf",
+  "otherOrders": [
+   {
+    "name": "Disorderly Conduct Restraining Order",
+    "statute": "N.D.C.C. §§ 14-07.7-04, 14-07.7-05",
+    "url": "https://ndlegis.gov/cencode/t14c07-7.pdf",
+    "fee": 0,
+    "feeNote": "No filing fee for any civil protection order petition (N.D.C.C. § 14-07.7-02(9)); no service fee (§ 14-07.7-12(4))",
+    "finalMaxYears": 2
+   },
+   {
+    "name": "Sexual Assault Restraining Order",
+    "statute": "N.D.C.C. §§ 14-07.7-08, 14-07.7-09",
+    "url": "https://ndlegis.gov/cencode/t14c07-7.pdf",
+    "fee": 0,
+    "feeNote": "No filing fee (N.D.C.C. § 14-07.7-02(9))",
+    "finalMaxYears": 2
+   }
+  ],
+  "court": "District court",
+  "exParte": "Temporary domestic violence protection order may be issued without notice to the respondent and lasts until the final order is served; hearing set no later than 14 days after the temporary order, or later for good cause (N.D.C.C. §§ 14-07.7-06, 14-07.7-07)",
+  "hearingWithinDays": 14,
+  "finalMaxYears": null,
+  "finalNote": "Chapter 14-07.7 sets no maximum duration for a domestic violence protection order (unlike the 2-year cap for disorderly conduct and sexual assault restraining orders); the order expires on the date stated in it (§ 14-07.7-03(3))",
+  "permanentPossible": null,
+  "renewal": "Statute provides for amendment on motion of either party (§ 14-07.7-03(2)); no specific renewal procedure in the text read",
+  "dvFee": 0,
+  "dvFeeSource": "N.D.C.C. § 14-07.7-02(9); § 14-07.7-12(4)",
+  "emergencyOrder": "None in the current chapter: the former emergency relief section (N.D.C.C. § 14-07.1-08) was repealed by S.L. 2025, ch. 145, § 17",
+  "emergencyDays": null,
+  "violation": "First violation: class A misdemeanor (up to 360 days and/or $3,000 fine, N.D.C.C. § 12.1-32-01); also contempt of court; second or subsequent violation after a conviction: class C felony (up to 5 years and/or $10,000) (N.D.C.C. § 14-07.7-17)",
+  "violationStatute": "N.D.C.C. § 14-07.7-17",
+  "violationUrl": "https://ndlegis.gov/cencode/t14c07-7.pdf",
+  "selfHelpUrl": null,
+  "minorPetitioner": "A parent, guardian or attorney guardian ad litem files for a minor; a minor of sufficient and competent age may petition on their own behalf (N.D.C.C. § 14-07.7-02(3))",
+  "notes": "Major 2025 reform: S.L. 2025, ch. 145 (HB 1489, filed April 16, 2025) repealed most of ch. 14-07.1 and the separate disorderly-conduct and sexual-assault order chapters, replacing them with one chapter 14-07.7 on civil protection orders; orders issued before Jan. 1, 2026 stay in effect for their stated period (§ 14-07.7-20). The new chapter applies from Jan. 1, 2026 (per § 14-07.7-20 and search summary). No police/after-hours emergency order remains. ndcourts.gov blocks this network (HTTP 403/ban), so no court self-help page was read. Court: 'court' is not defined in ch. 14-07.7; filings are in district court (the former ch. 14-07.1 and the court system structure).",
+  "sources": [
+   {
+    "title": "N.D.C.C. ch. 14-07.7 Civil Protection Orders",
+    "url": "https://ndlegis.gov/cencode/t14c07-7.pdf",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "N.D.C.C. ch. 14-07.1 (repeal notes)",
+    "url": "https://ndlegis.gov/cencode/t14c07-1.pdf",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "N.D.C.C. ch. 12.1-32 Penalties and sentencing",
+    "url": "https://ndlegis.gov/cencode/t12-1c32.pdf",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "dvOrder": "Domestic Violence Civil Protection Order (DVCPO)",
+  "dvStatute": "Ohio Rev. Code § 3113.31",
+  "dvStatuteUrl": "https://codes.ohio.gov/ohio-revised-code/section-3113.31",
+  "otherOrders": [
+   {
+    "name": "Civil Stalking / Sexually Oriented Offense Protection Order (CSPO / SSOOPO)",
+    "statute": "Ohio Rev. Code § 2903.214",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2903.214",
+    "fee": 0,
+    "feeNote": "No fee, cost or deposit may be charged to the petitioner (R.C. 2903.214(J)(1)); costs may be assessed against the respondent",
+    "finalMaxYears": 5
+   }
+  ],
+  "court": "Domestic relations division of the court of common pleas (or the common pleas court where there is none); juvenile division if the respondent is under 18",
+  "exParte": "If requested, ex parte hearing the same day the petition is filed; full hearing within 7 court days (if the ex parte order excludes the respondent from the home or covers children's custody) or 10 court days for other ex parte orders; continuances allowed (R.C. 3113.31(D))",
+  "hearingWithinDays": 10,
+  "finalMaxYears": 5,
+  "finalNote": "Valid until a date certain, up to 5 years from issuance (or until a minor respondent turns 19) (R.C. 3113.31(E)(3)(a))",
+  "permanentPossible": false,
+  "renewal": "May be renewed in the same manner as the original order (R.C. 3113.31(E)(3)(c))",
+  "dvFee": 0,
+  "dvFeeSource": "R.C. 3113.31(J)(1)",
+  "emergencyOrder": "No police emergency civil order in R.C. 3113.31; the ex parte order is heard the same day the petition is filed (a separate criminal temporary protection order, R.C. 2919.26, was not reviewed)",
+  "emergencyDays": null,
+  "violation": "Violating a protection order (R.C. 2919.27): misdemeanor of the first degree; felony of the fifth degree with certain prior convictions; felony of the third degree if committed while committing a felony; also contempt of court (R.C. 3113.31(L))",
+  "violationStatute": "Ohio Rev. Code § 2919.27",
+  "violationUrl": "https://codes.ohio.gov/ohio-revised-code/section-2919.27",
+  "selfHelpUrl": "https://www.supremecourt.ohio.gov/courts/services-to-courts/domestic-violence-program/",
+  "minorPetitioner": "A parent or adult household member may petition on behalf of another family or household member (R.C. 3113.31(C)); no provision for a minor filing alone in the text read",
+  "notes": "codes.ohio.gov and supremecourt.ohio.gov refuse connections from this network; texts read via Internet Archive snapshots of the official pages (3113.31 snapshot 2026-11-02, effective March 23, 2023, S.B. 210, 134th GA; 2919.27 snapshot 2026-07-22, effective April 4, 2023; 2903.214 snapshot 2026-10-09, effective April 4, 2023). hearingWithinDays = 10 court days (7 court days for orders excluding the respondent from the residence or allocating parental rights). No 2025-2026 amendment of R.C. 3113.31 was confirmed (search found only introduced bills). The Supreme Court of Ohio page used for selfHelpUrl is the Domestic Violence Program page (not a step-by-step self-help guide). Penalty ranges for a first-degree misdemeanor (R.C. 2929.24/2929.28) were not read.",
+  "sources": [
+   {
+    "title": "Ohio Rev. Code § 3113.31, Internet Archive snapshot 2026-11-02",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-3113.31",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Ohio Rev. Code § 2919.27, Internet Archive snapshot 2026-07-22",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2919.27",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Ohio Rev. Code § 2903.214, Internet Archive snapshot 2026-10-09",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2903.214",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Supreme Court of Ohio - Domestic Violence Program, Internet Archive snapshot 2026-10-23",
+    "url": "https://www.supremecourt.ohio.gov/courts/services-to-courts/domestic-violence-program/",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "dvOrder": "Protective Order / Victim Protective Order (VPO) under the Protection from Domestic Abuse Act",
+  "dvStatute": "Okla. Stat. tit. 22, §§ 60.1 et seq. (Protection from Domestic Abuse Act)",
+  "dvStatuteUrl": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os22.rtf",
+  "otherOrders": [
+   {
+    "name": "Protective order for victims of stalking, harassment, rape or other crimes by a non-family member (same Act)",
+    "statute": "Okla. Stat. tit. 22, § 60.2(A), (B)(1), (G)",
+    "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os22.rtf",
+    "fee": 0,
+    "feeNote": "No fee or cost charged to the plaintiff (22 O.S. § 60.2(C)); a non-family, non-dating petitioner must first file a complaint with law enforcement",
+    "finalMaxYears": 5
+   }
+  ],
+  "court": "District court of the county where the victim resides, the defendant resides or the abuse occurred (juvenile court if the defendant is a minor)",
+  "exParte": "Emergency ex parte order: hearing the same day the petition is filed; lasts until the full hearing; full hearing scheduled within 14 days of filing (72 hours in some child-visitation cases) (22 O.S. §§ 60.3, 60.4(B))",
+  "hearingWithinDays": 14,
+  "finalMaxYears": 5,
+  "finalNote": "Fixed period up to 5 years (incarceration time not counted), or continuous on specific findings (history of violating orders, prior violent felony, prior felony stalking conviction, prior final VPO, or proof that a continuous order is necessary) (22 O.S. § 60.4(G))",
+  "permanentPossible": true,
+  "renewal": "Either party may move to extend, modify or vacate; a hearing is held (22 O.S. § 60.4(G)(3))",
+  "dvFee": 0,
+  "dvFeeSource": "22 O.S. § 60.2(C)(1)",
+  "emergencyOrder": "Emergency temporary ex parte order requested by a peace officer from a judge (verbally or in writing) when the court is closed; in effect until the assigned court date and must be heard within 14 days (22 O.S. § 60.3(C))",
+  "emergencyDays": 14,
+  "violation": "First violation: misdemeanor, up to 1 year in county jail and/or $1,000 fine (20 days to 1 year and up to $5,000 if it causes physical injury); second or subsequent: Class D1 felony (22 O.S. § 60.6)",
+  "violationStatute": "Okla. Stat. tit. 22, § 60.6",
+  "violationUrl": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os22.rtf",
+  "selfHelpUrl": "https://oklahoma.gov/okdhs/services/purpleribbon/vpo.html",
+  "minorPetitioner": "A minor aged 16 or 17 may seek relief; an adult or emancipated minor household member may file on behalf of a minor family or household member (22 O.S. § 60.2(A))",
+  "notes": "OSCN (oscn.net) and okcourts.gov refuse connections from this network; statute read in the official complete Title 22 file on oklegislature.gov (includes 2026 session laws). Reforms: Laws 2025, c. 486 (criminal code reclassification, eff. Jan. 1, 2026) moved felony violations to Class D1; Laws 2025, c. 167 amended § 60.3 (eff. July 1, 2025); Laws 2026, c. 217 (emerg. eff. May 6, 2026) amended §§ 60.4 and 60.6. Self-help page is from Oklahoma Human Services (state agency), not a court. emergencyDays = 14 is the hearing deadline for the peace-officer emergency order, which lasts until that court date.",
+  "sources": [
+   {
+    "title": "Oklahoma Statutes Title 22 (complete title, Oklahoma Legislature)",
+    "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os22.rtf",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Oklahoma Human Services - Obtaining a Victim Protective Order",
+    "url": "https://oklahoma.gov/okdhs/services/purpleribbon/vpo.html",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "dvOrder": "Family Abuse Prevention Act (FAPA) Restraining Order",
+  "dvStatute": "ORS 107.700 to 107.735",
+  "dvStatuteUrl": "https://www.oregonlegislature.gov/bills_laws/ors/ors107.html",
+  "otherOrders": [
+   {
+    "name": "Stalking Protective Order (court's stalking protective order)",
+    "statute": "ORS 30.866",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors030.html",
+    "fee": 0,
+    "feeNote": "No filing, service or hearing fee (ORS 30.866(9)); order may be continued for an indefinite period (ORS 30.866(2))",
+    "finalMaxYears": 0
+   },
+   {
+    "name": "Sexual Abuse Protective Order (SAPO)",
+    "statute": "ORS 163.760 to 163.777",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors163.html",
+    "fee": 0,
+    "feeNote": "No filing, service or hearing fee (ORS 163.777(1)(a)); petition may be filed by a person 12 or older or by a parent/guardian of a minor (ORS 163.763(2)(a)); lasts 5 years (or until a minor petitioner turns 19), renewable, or permanent under ORS 163.765(8)",
+    "finalMaxYears": 5
+   }
+  ],
+  "court": "Circuit court of the county where the petitioner resides, the respondent resides or the abuse occurred",
+  "exParte": "Ex parte hearing (in person or by phone) on the day the petition is filed or the next judicial day; the restraining order issues without a contested hearing; the respondent may request a hearing, held within 21 days of the request (5 days if temporary custody is contested; within 14 days of issuance if the court finds exceptional circumstances affecting custody) (ORS 107.716, 107.718)",
+  "hearingWithinDays": 21,
+  "finalMaxYears": 2,
+  "finalNote": "Effective for 2 years unless withdrawn, amended or superseded (ORS 107.718(3)); consent agreements also last 2 years (ORS 107.716)",
+  "permanentPossible": false,
+  "renewal": "Renewable for 2 years at a time if a person in the petitioner's situation would reasonably fear further abuse; no new act of abuse required; may be renewed on an ex parte petition (ORS 107.725)",
+  "dvFee": 0,
+  "dvFeeSource": "ORS 107.718(8)(c)",
+  "emergencyOrder": "Ex parte Emergency Protective Order applied for by a peace officer (with the person's consent) from a circuit court; expires 7 calendar days after the court signs it; no fee (ORS 133.035)",
+  "emergencyDays": 7,
+  "violation": "Contempt of court; punitive sanctions up to 6 months' confinement and a fine up to $500 or 1% of annual gross income, whichever is greater (ORS 107.728, 33.105)",
+  "violationStatute": "ORS 107.728; ORS 33.105",
+  "violationUrl": "https://www.oregonlegislature.gov/bills_laws/ors/ors033.html",
+  "selfHelpUrl": "https://www.courts.oregon.gov/programs/family/domestic-violence/Pages/default.aspx",
+  "minorPetitioner": "A person under 18 may petition if married/formerly married to the respondent or in a sexually intimate relationship with the respondent, and the respondent is 18 or older (ORS 107.726)",
+  "notes": "oregonlegislature.gov refuses connections from this network; ORS chapters 107, 30, 133, 163 and 33 read via Internet Archive snapshots of the official pages (ch. 107 snapshot 2026-11-06; ch. 30 2026-10-31; ch. 133 2026-10-29; ch. 163 2026-11-09; ch. 33 2026-06-13). The abuse must have occurred within 180 days before filing (ORS 107.710). FAPA order duration is 2 years in the current text (ORS 107.718(3)). hearingWithinDays = 21 is measured from the respondent's hearing request, not from the order. Recent amendments: 2023 c.140 (107.725), 2024 c.42 (107.728, 163.763), 2025 c.23 (107.717 remote appearance).",
+  "sources": [
+   {
+    "title": "ORS chapter 107 (Family Abuse Prevention Act), Internet Archive snapshot 2026-11-06",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors107.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "ORS chapter 133 (§ 133.035 emergency protective orders), Internet Archive snapshot 2026-10-29",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors133.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "ORS chapter 30 (§ 30.866 stalking protective order), Internet Archive snapshot 2026-10-31",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors030.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "ORS chapter 163 (§§ 163.760-163.777 SAPO), Internet Archive snapshot 2026-11-09",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors163.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "ORS chapter 33 (contempt sanctions), Internet Archive snapshot 2026-06-13",
+    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors033.html",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Oregon Judicial Department - Domestic Violence / Protective Orders",
+    "url": "https://www.courts.oregon.gov/programs/family/domestic-violence/Pages/default.aspx",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "dvOrder": "Protection From Abuse (PFA) Order",
+  "dvStatute": "23 Pa.C.S. §§ 6101-6122 (Protection From Abuse Act)",
+  "dvStatuteUrl": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=23&div=0&chpt=61",
+  "otherOrders": [
+   {
+    "name": "Sexual Violence Protection (SVP) Order and Protection From Intimidation (PFI) Order",
+    "statute": "42 Pa.C.S. §§ 62A01-62A20",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=42&div=0&chpt=62A",
+    "fee": 0,
+    "feeNote": "No fees or costs charged to the plaintiff (42 Pa.C.S. § 62A05(c)); fees assessed against the defendant when an order is granted",
+    "finalMaxYears": 3
+   }
+  ],
+  "court": "Court of common pleas of the county; after hours, a hearing officer (magisterial district judge) for emergency relief",
+  "exParte": "Temporary PFA in an ex parte proceeding if there is immediate and present danger of abuse; in effect until the hearing; final hearing within 10 business days of filing (23 Pa.C.S. § 6107)",
+  "hearingWithinDays": 10,
+  "finalMaxYears": 3,
+  "finalNote": "Fixed period of up to 3 years; the court may amend it on petition (23 Pa.C.S. § 6108(d))",
+  "permanentPossible": false,
+  "renewal": "Extension after petition and hearing if the defendant committed new abuse or a pattern showing continued risk of harm; automatic extension while a contempt charge is pending; extension without new abuse if the defendant is or was incarcerated and released within 90 days (23 Pa.C.S. § 6108(e)); extension also granted at the plaintiff's request after a contempt conviction (§ 6114(b)(4))",
+  "dvFee": 0,
+  "dvFeeSource": "23 Pa.C.S. § 6106(b)",
+  "emergencyOrder": "Emergency PFA from a hearing officer (magisterial district judge or master for emergency relief) when the court is unavailable after hours/weekends; expires at the end of the next business day the court is available (23 Pa.C.S. § 6110)",
+  "emergencyDays": 1,
+  "violation": "Indirect criminal contempt: fine $300-$1,000 plus up to 6 months' imprisonment or up to 6 months' supervised probation; no jury trial (23 Pa.C.S. § 6114(b))",
+  "violationStatute": "23 Pa.C.S. § 6114",
+  "violationUrl": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=23&div=0&chpt=61",
+  "selfHelpUrl": "https://www.pacourts.us/learn/protection-orders",
+  "minorPetitioner": "An adult or emancipated minor may file for themselves; a parent, adult household member or guardian ad litem may file on behalf of minor children (23 Pa.C.S. § 6106(a))",
+  "notes": "Statutes read on the official PA General Assembly site (palegis.us PDF). pacourts.us blocks this network; its Protection Orders page was read via Internet Archive snapshot dated 2026-10-23 (states final orders last up to 3 years; contempt fine up to $1,000 and/or up to 6 months). Recent amendments: Act 146 of 2024 (P.L.1184, eff. 60 days from Nov. 18, 2024) amended § 6108 (companion animals, extension grounds, relief (a)(9.1)); Act 23 of 2025 (P.L.76, June 30, 2025, eff. 60 days) amended § 6106(d) (defendant surcharge) and (f) (service) and deleted (e). SVP/PFI orders: hearing within 10 business days, up to 36 months (42 Pa.C.S. §§ 62A06, 62A07(c)). emergencyDays = 1 means until the end of the next business day.",
+  "sources": [
+   {
+    "title": "23 Pa.C.S. Chapter 61 (Protection From Abuse), PA General Assembly",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=23&div=0&chpt=61",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "42 Pa.C.S. Chapter 62A (Protection of Victims of Sexual Violence or Intimidation), PA General Assembly",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=42&div=0&chpt=62A",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "Unified Judicial System of Pennsylvania - Protection Orders, Internet Archive snapshot 2026-10-23",
+    "url": "https://www.pacourts.us/learn/protection-orders",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "dvOrder": "Protective Order (Domestic Abuse Prevention, Family Court)",
+  "dvStatute": "R.I. Gen. Laws §§ 15-15-1 to 15-15-7",
+  "dvStatuteUrl": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-3.htm",
+  "otherOrders": [
+   {
+    "name": "Sexual Assault Protective Order (District Court)",
+    "statute": "R.I. Gen. Laws ch. 11-37.2",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE11/11-37.2/11-37.2-2.htm",
+    "fee": null,
+    "feeNote": "Fee provision not read; not confirmed",
+    "finalMaxYears": 3
+   }
+  ],
+  "court": "Family Court of the county where the plaintiff resides; District Court (R.I. Gen. Laws ch. 8-8.1) for unrelated cohabitants and adult dating partners without children in common",
+  "exParte": "Temporary order without notice if immediate and irreparable injury is shown; it expires within the time the court fixes, up to 21 days, unless extended; hearing set within a reasonable time (R.I. Gen. Laws § 15-15-4(a))",
+  "hearingWithinDays": 21,
+  "finalMaxYears": 3,
+  "finalNote": "Fixed period up to 3 years; at expiry the court may extend it, on the plaintiff's motion, for any additional time it deems necessary (R.I. Gen. Laws § 15-15-3(m)(2))",
+  "permanentPossible": true,
+  "renewal": "On the plaintiff's motion at expiry, extension for any additional time the court deems necessary to protect the plaintiff (§ 15-15-3(m)(2)); no cap stated",
+  "dvFee": 0,
+  "dvFeeSource": "R.I. Gen. Laws § 15-15-2(c) (filing without payment of any filing fee); § 8-8.1-2(a) for District Court orders",
+  "emergencyOrder": "After close of business a Family Court judge may grant relief by telephone through a police officer; expires at the close of the next business day unless the judge sets a longer time; District Court judges may grant ex parte relief when no Family Court is in session (R.I. Gen. Laws § 15-15-4(b))",
+  "emergencyDays": 1,
+  "violation": "Misdemeanor, fine up to $1,000 and/or up to 1 year imprisonment, plus penalties under § 12-29-5; also contempt of court (R.I. Gen. Laws § 15-15-3(m)-(n))",
+  "violationStatute": "R.I. Gen. Laws § 15-15-3(n)",
+  "violationUrl": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-3.htm",
+  "selfHelpUrl": "https://www.courts.ri.gov/programs-services/Pages/Domestic-Violence-Unit-default.aspx",
+  "minorPetitioner": "A parent, custodian or legal guardian may file on behalf of a minor child (and DCYF for a child in its custody); Family Court also covers dating relationships within the past year where at least one person is a minor (R.I. Gen. Laws §§ 15-15-1(4), 15-15-3(a))",
+  "notes": "rilegislature.gov refuses connections from this network; statute sections read via Internet Archive snapshots of the official pages (§ 15-15-3 snapshot 2026-03-11; § 15-15-4 2026-08-09; § 15-15-1 2026-08-09; § 15-15-2 2025-04-03; ch. 8-8.1 2024-2026; ch. 11-37.2 2025). 2025 change: from July 1, 2025, violations must be presented/prosecuted by personnel who completed specialized DV prosecution training (§ 15-15-3(n)-(o)). District Court orders under ch. 8-8.1 (cohabitants within 3 years, substantive dating within 1 year) follow the same 21-day ex parte limit and 3-year duration with extension, and no filing fee (§§ 8-8.1-2, 8-8.1-3, 8-8.1-4). hearingWithinDays = 21 is the maximum life of the ex parte order rather than a stated hearing deadline. emergencyDays = 1 means until close of the next business day. The courts.ri.gov page is the Judiciary's Domestic Violence Unit page, not a filing guide.",
+  "sources": [
+   {
+    "title": "R.I. Gen. Laws § 15-15-3, Internet Archive snapshot 2026-03-11",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-3.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "R.I. Gen. Laws § 15-15-4, Internet Archive snapshot 2026-08-09",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-4.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "R.I. Gen. Laws § 15-15-1, Internet Archive snapshot 2026-08-09",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-1.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "R.I. Gen. Laws § 15-15-2, Internet Archive snapshot 2025-04-03",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-2.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "R.I. Gen. Laws §§ 8-8.1-1 to 8-8.1-4 (District Court domestic assault orders), Internet Archive snapshots",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE8/8-8.1/8-8.1-3.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "R.I. Gen. Laws §§ 11-37.2-2, 11-37.2-3 (sexual assault protective orders), Internet Archive snapshots",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE11/11-37.2/11-37.2-2.htm",
+    "retrieved": "2026-11-25"
+   },
+   {
+    "title": "RI Judiciary - Domestic Violence Training and Monitoring Unit",
+    "url": "https://www.courts.ri.gov/programs-services/Pages/Domestic-Violence-Unit-default.aspx",
+    "retrieved": "2026-11-25"
+   }
+  ]
+ }
+]

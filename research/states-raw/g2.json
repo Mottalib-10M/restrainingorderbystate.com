@@ -1,0 +1,717 @@
+[
+  {
+    "code": "GA",
+    "name": "Georgia",
+    "dvOrder": "Family Violence Protective Order (ex parte Temporary Protective Order, then 12-month / 3-year / permanent order)",
+    "dvStatute": "O.C.G.A. §§ 19-13-1 et seq. (Family Violence Act)",
+    "dvStatuteUrl": null,
+    "otherOrders": [
+      {
+        "name": "Stalking Protective Order (ex parte TPO, 12-month, 3-year/permanent)",
+        "statute": "O.C.G.A. § 16-5-94",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-18-_stalking_twelve_month_protective_order.pdf",
+        "fee": null,
+        "feeNote": "Fee not confirmed from an official source; statute text not read",
+        "finalMaxYears": 1
+      },
+      {
+        "name": "Dating Violence Protective Order",
+        "statute": "O.C.G.A. §§ 19-13A-1 et seq. (Dating Violence Protective Orders Act)",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-30_dating_violence_twelve_month_protective_order.pdf",
+        "fee": null,
+        "feeNote": "Fee not confirmed from an official source",
+        "finalMaxYears": 1
+      }
+    ],
+    "court": "Superior Court of the county",
+    "exParte": "Ex parte temporary protective order can be issued on the petition; the petition form asks the court to set the hearing within 30 days of filing (O.C.G.A. § 19-13-3)",
+    "hearingWithinDays": 30,
+    "finalMaxYears": 1,
+    "finalNote": "Up to 12 months; may be converted to a 3-year order or a permanent order with no expiration date (O.C.G.A. § 19-13-4(c), as stated on the uniform superior court order forms)",
+    "permanentPossible": true,
+    "renewal": "On motion, the court may convert the order to a 3-year or permanent order (O.C.G.A. § 19-13-4(c), per uniform order form SC-22)",
+    "dvFee": null,
+    "dvFeeSource": null,
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Violating the order by following, surveilling or contacting the petitioner to harass or intimidate is felony aggravated stalking: 1 to 10 years in prison and a fine up to $10,000 (as stated on the uniform protective order forms)",
+    "violationStatute": "O.C.G.A. § 16-5-91",
+    "violationUrl": "https://www.gsccca.org/docs/family-violence-documents/sc-16_family_violence_twelve_month_protective_order.pdf",
+    "selfHelpUrl": "https://www.gsccca.org/file/family-violence-forms",
+    "minorPetitioner": "The uniform petition requires the petitioner to be 18 or older or an emancipated minor; a parent may list minor children as protected persons. Statute text on filing on behalf of a minor not read.",
+    "notes": "The official O.C.G.A. text is published only through LexisNexis's public site, which could not be read here, and web search was unavailable. All values come from the uniform Superior Court family violence forms published by the Georgia Superior Court Clerks' Cooperative Authority (GSCCCA), which cite O.C.G.A. §§ 19-13-3, 19-13-4. Filing fee not confirmed (expected $0 under VAWA). Not established whether there is a police-issued emergency order. 2025-2026 reforms not checked.",
+    "sources": [
+      {
+        "title": "GSCCCA family violence forms index",
+        "url": "https://www.gsccca.org/file/family-violence-forms",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Form SC-26 Petition for Temporary Protective Order",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-26_petition_for_temporary_protective_order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Form SC-15 Family Violence Ex Parte Protective Order",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-15_family_violence_ex_parte_protective_order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Form SC-16 Family Violence Twelve Month Protective Order",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-16_family_violence_twelve_month_protective_order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Form SC-22 Three Year / Permanent Protective Order",
+        "url": "https://www.gsccca.org/docs/family-violence-documents/sc-22_family_violence_three_year-permanent_protective_order.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "HI",
+    "name": "Hawaii",
+    "dvOrder": "Order for Protection (Temporary Restraining Order, then Protective Order) – domestic abuse",
+    "dvStatute": "Haw. Rev. Stat. ch. 586",
+    "dvStatuteUrl": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0005_0005.htm",
+    "otherOrders": [
+      {
+        "name": "Injunction against harassment (TRO, then injunction) – District Court",
+        "statute": "Haw. Rev. Stat. § 604-10.5",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0604/HRS_0604-0010_0005.htm",
+        "fee": 15,
+        "feeNote": "HRS § 607-4(b)(1) sets the fee for a § 604-10.5 TRO petition at the amount in § 607-5(b)(20), which is $15; the $20 civil administrative cost does not apply",
+        "finalMaxYears": 3
+      }
+    ],
+    "court": "Family Court",
+    "exParte": "Ex parte TRO without notice (HRS § 586-4); lasts up to 180 days or until a protective order takes effect; hearing no later than 15 days after the TRO is granted, reset up to 90 days if not served (HRS § 586-5)",
+    "hearingWithinDays": 15,
+    "finalMaxYears": null,
+    "finalNote": "Protective order for a 'further fixed reasonable period as the court deems appropriate'. No statutory maximum (HRS § 586-5.5(a))",
+    "permanentPossible": false,
+    "renewal": "May be extended for a further fixed reasonable period after a hearing; the court considers pre-existing abuse and threats and whether good cause exists (HRS § 586-5.5(b))",
+    "dvFee": null,
+    "dvFeeSource": null,
+    "emergencyOrder": "Police must order an adult suspected of physical abuse to leave the premises and not contact the household member; the separation period ends at 6:00 p.m. on the second business day after it is issued (HRS § 709-906(4)(b))",
+    "emergencyDays": null,
+    "violation": "Misdemeanor. First conviction: mandatory minimum 5 days in jail and a $300-$500 fine. Second or later: mandatory minimum 45 days and a $500-$1,000 fine. Domestic violence intervention is also required (HRS § 586-11)",
+    "violationStatute": "Haw. Rev. Stat. § 586-11",
+    "violationUrl": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0011.htm",
+    "selfHelpUrl": "https://www.courts.state.hi.us/self-help/protective_orders/protective_orders",
+    "minorPetitioner": "A minor 16 or older may petition on their own behalf without parental consent; an emancipated minor may also file; family members or a state agency may file for younger minors (HRS § 586-3(b), am. L 2023, c 259)",
+    "notes": "No filing-fee waiver for ch. 586 petitions found in the statute text read, and the Judiciary pages read do not state the fee, so dvFee is null (expected $0 under VAWA). Police separation order: 2 business days, not calendar days, so emergencyDays is null. Recent amendments: § 586-3 (L 2023, c 259), § 586-5 (L 2023, c 75). 2025-2026 changes not checked.",
+    "sources": [
+      {
+        "title": "HRS § 586-3",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0003.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 586-4",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0004.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 586-5",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0005.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 586-5.5",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0005_0005.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 586-11",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0586/HRS_0586-0011.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 604-10.5",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0604/HRS_0604-0010_0005.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 607-4",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0607/HRS_0607-0004.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 607-5",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0607/HRS_0607-0005.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "HRS § 709-906",
+        "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol14_Ch0701-0853/HRS0709/HRS_0709-0906.htm",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Hawaii Judiciary – Protective Orders",
+        "url": "https://www.courts.state.hi.us/self-help/protective_orders/protective_orders",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "ID",
+    "name": "Idaho",
+    "dvOrder": "Civil Protection Order (CPO)",
+    "dvStatute": "Idaho Code §§ 39-6301 et seq. (Domestic Violence Crime Prevention Act)",
+    "dvStatuteUrl": "https://legislature.idaho.gov/statutesrules/idstat/Title39/T39CH63/",
+    "otherOrders": [],
+    "court": "District court (magistrate) in the county where the petitioner lives or is temporarily staying, or where the respondent lives (per ISC brochure)",
+    "exParte": "Ex parte hearing set within one business day of filing; the temporary CPO lasts up to 14 days or until the full hearing (per Idaho Supreme Court brochure, rev. 2013)",
+    "hearingWithinDays": 14,
+    "finalMaxYears": 1,
+    "finalNote": "In effect for the period stated in the order, 'possibly up to a year' (ISC brochure, rev. 2013). Statute text not read",
+    "permanentPossible": false,
+    "renewal": "May be renewed if there is still a threat at the end date; file a motion before the end date; the judge decides if there is good cause (ISC brochure)",
+    "dvFee": 0,
+    "dvFeeSource": "Idaho Supreme Court DV brochure: 'no charge to file or serve a petition for a protection order'",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Violating a CPO is a crime and may lead to criminal charges (ISC brochure); statutory classification and penalty not read",
+    "violationStatute": null,
+    "violationUrl": null,
+    "selfHelpUrl": "https://isc.idaho.gov/about-the-courts/domestic-violence",
+    "minorPetitioner": "A parent may file on behalf of a minor child (ISC brochure)",
+    "notes": "LOW CONFIDENCE. legislature.idaho.gov and courtselfhelp.idaho.gov refused connections from this environment, and web search was unavailable. Every value comes from the Idaho Supreme Court's DV brochure (revised January 2013), which may be outdated. Unverified: the statute text, any 2025-2026 amendments, the violation penalty, other civil orders (e.g., stalking/harassment), and any police emergency order.",
+    "sources": [
+      {
+        "title": "Idaho Supreme Court – Domestic Violence",
+        "url": "https://isc.idaho.gov/about-the-courts/domestic-violence",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "ISC brochure: The Idaho State Court System: Domestic Violence (rev. 2013)",
+        "url": "https://api.isc.idaho.gov/uploads/Documents/Domestic_Violence/1777252208173-DV_Brochure_2012_Eng.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "IL",
+    "name": "Illinois",
+    "dvOrder": "Order of Protection (Emergency, Interim, Plenary)",
+    "dvStatute": "750 ILCS 60/101 et seq. (Illinois Domestic Violence Act of 1986); 725 ILCS 5/112A",
+    "dvStatuteUrl": "https://www.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=2100&ChapterID=59",
+    "otherOrders": [
+      {
+        "name": "Stalking No Contact Order",
+        "statute": "740 ILCS 21/1 et seq.",
+        "url": "https://www.illinoiscourts.gov/documents-and-forms/civil-no-contact-and-stalking-no-contact-orders/",
+        "fee": null,
+        "feeNote": "Not confirmed from an official source (statute unreadable here)",
+        "finalMaxYears": 2
+      },
+      {
+        "name": "Civil No Contact Order (sexual assault / sexual abuse)",
+        "statute": "740 ILCS 22/101 et seq.",
+        "url": "https://www.illinoiscourts.gov/documents-and-forms/civil-no-contact-and-stalking-no-contact-orders/",
+        "fee": null,
+        "feeNote": "Not confirmed from an official source (statute unreadable here)",
+        "finalMaxYears": null
+      }
+    ],
+    "court": "Circuit Court of the county (where petitioner lives, respondent lives, abuse occurred, or petitioner is staying)",
+    "exParte": "Emergency Order of Protection can be granted without notice and lasts 14 to 21 days, until the hearing on the long-term (plenary) order (Supreme Court-approved OP instructions)",
+    "hearingWithinDays": 21,
+    "finalMaxYears": 2,
+    "finalNote": "Civil case: plenary order up to 2 years. With a criminal case it can last longer, e.g. until 2 years after the sentence ends (approved forms)",
+    "permanentPossible": false,
+    "renewal": "Extension is available by motion (750 ILCS 60/220); statute text not read",
+    "dvFee": null,
+    "dvFeeSource": null,
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Knowing violation of the stay-away, no-contact, exclusive-possession and similar remedies is a Class A misdemeanor; violating child custody/removal provisions may be a Class 4 felony; willful violation is also contempt (approved Emergency Order form)",
+    "violationStatute": null,
+    "violationUrl": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/8fd0fb5b-b166-48fb-a899-15c43065b287/OOP%20Emergency%20Order.pdf",
+    "selfHelpUrl": "https://www.illinoiscourts.gov/forms/approved-forms/forms-approved-forms-circuit-court/order-of-protection",
+    "minorPetitioner": "Someone can file on behalf of a minor or a high-risk adult (approved petition form); whether a minor can file alone was not confirmed",
+    "notes": "ilga.gov refused connections from this environment, so no statute text was read. Values come from the Illinois Supreme Court-approved Order of Protection and SNCO/CNCO forms (illinoiscourts.gov). dvStatuteUrl is the official ILGA address but was not opened. Unconfirmed: the filing fee (expected $0 under VAWA), the penalty statute (expected 720 ILCS 5/12-3.4), the renewal rules, and any 2025-2026 Public Acts.",
+    "sources": [
+      {
+        "title": "Illinois Courts – Order of Protection approved forms",
+        "url": "https://www.illinoiscourts.gov/forms/approved-forms/forms-approved-forms-circuit-court/order-of-protection",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "OOP Instructions",
+        "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/5ea4d0f5-3136-4c3e-91bd-4d088808559c/OOP%20Instructions.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "OOP Emergency Order form",
+        "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/8fd0fb5b-b166-48fb-a899-15c43065b287/OOP%20Emergency%20Order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "OOP Plenary Order form",
+        "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/eb3959df-89c3-453e-952a-8f0ae9f3bae2/OOP%20Plenary%20Order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "SNCO Order form",
+        "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/28006fa8-dad8-4ca5-b567-ec983effee8d/SNCO%20Order.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "CNCO Order form",
+        "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/3e2ddbe1-a490-410c-bdac-23d094aa3bf5/CNCO%20Order.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "IN",
+    "name": "Indiana",
+    "dvOrder": "Order for Protection (Indiana Civil Protection Order Act)",
+    "dvStatute": "Ind. Code § 34-26-5",
+    "dvStatuteUrl": "https://iga.in.gov/laws/2026/ic/titles/34#34-26-5",
+    "otherOrders": [
+      {
+        "name": "Order for Protection – harassment (same Act; repeated acts of harassment, no relationship required)",
+        "statute": "Ind. Code § 34-26-5-2(b)",
+        "url": "https://iga.in.gov/laws/2026/ic/titles/34#34-26-5-2",
+        "fee": 0,
+        "feeNote": "No fees for filing, service, witnesses or subpoenas in any proceeding under the chapter (IC 34-26-5-16)",
+        "finalMaxYears": 2
+      }
+    ],
+    "court": "Court in the county (venue under IC 34-26-5-4)",
+    "exParte": "Court may issue an order for protection ex parte without notice or hearing (IC 34-26-5-9(a)); a hearing is held only if either party requests one, within 30 days of the request unless continued for good cause (IC 34-26-5-10)",
+    "hearingWithinDays": 30,
+    "finalMaxYears": 2,
+    "finalNote": "Effective for 2 years after issuance unless the court orders another date (IC 34-26-5-9(f))",
+    "permanentPossible": false,
+    "renewal": "Petition to modify; the court may modify ex parte or after a hearing (IC 34-26-5-9(a))",
+    "dvFee": 0,
+    "dvFeeSource": "Ind. Code § 34-26-5-16",
+    "emergencyOrder": null,
+    "emergencyDays": null,
+    "violation": "Invasion of privacy, Class A misdemeanor; Level 6 felony with a prior unrelated conviction for invasion of privacy or stalking (IC 35-46-1-15.1)",
+    "violationStatute": "Ind. Code § 35-46-1-15.1",
+    "violationUrl": "https://iga.in.gov/laws/2026/ic/titles/35#35-46-1-15.1",
+    "selfHelpUrl": "https://www.in.gov/courts/selfservice/protection-orders/",
+    "minorPetitioner": "A parent, guardian or other representative may file on behalf of a child (IC 34-26-5-2(c))",
+    "notes": "Read from the 2026 Indiana Code HTML file served by iga.in.gov. 'Unless another date is ordered by the court' means an order can run longer than 2 years, but the text read here does not provide a permanent order. P.L.90-2026 amended IC 34-26-5-17 (foreign protection orders). Workplace violence restraining orders (IC 34-26-6) excluded. No police-issued emergency order found in ch. 34-26-5.",
+    "sources": [
+      {
+        "title": "Indiana Code 2026, Title 34 (IC 34-26-5)",
+        "url": "https://iga.in.gov/ic/2026/Title_34.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Indiana Code 2026, Title 35 (IC 35-46-1-15.1)",
+        "url": "https://iga.in.gov/ic/2026/Title_35.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Indiana Courts – Getting a Protection Order",
+        "url": "https://www.in.gov/courts/selfservice/protection-orders/",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "IA",
+    "name": "Iowa",
+    "dvOrder": "Protective Order (Domestic Abuse)",
+    "dvStatute": "Iowa Code ch. 236",
+    "dvStatuteUrl": "https://www.legis.iowa.gov/docs/code/236.pdf",
+    "otherOrders": [
+      {
+        "name": "Sexual Abuse Protective Order",
+        "statute": "Iowa Code ch. 236A",
+        "url": "https://www.legis.iowa.gov/docs/code/236A.pdf",
+        "fee": 0,
+        "feeNote": "Filing fee and court costs waived for the plaintiff (Iowa Code ch. 236A)",
+        "finalMaxYears": 1
+      }
+    ],
+    "court": "District Court (venue where either party resides); juvenile court if the respondent is 17 or younger",
+    "exParte": "Temporary or emergency order on a prima facie showing of domestic abuse (Iowa Code § 236.3(2), § 236.4); full hearing not less than 5 and not more than 15 days after the proceeding starts (§ 236.4(1))",
+    "hearingWithinDays": 15,
+    "finalMaxYears": 1,
+    "finalNote": "Fixed period not to exceed one year (Iowa Code § 236.5(3))",
+    "permanentPossible": false,
+    "renewal": "Extension after a hearing if the defendant continues to pose a threat; the number of extensions is not limited (Iowa Code § 236.5(3))",
+    "dvFee": 0,
+    "dvFeeSource": "Iowa Code § 236.3(3)(a)",
+    "emergencyOrder": "When the court is closed, a designated district judge or district associate judge may grant ex parte emergency relief; it expires 72 hours after issuance (Iowa Code § 236.6)",
+    "emergencyDays": 3,
+    "violation": "Punishable as summary contempt or as a simple misdemeanor; a jail sentence is required, served on consecutive days (Iowa Code § 664A.7)",
+    "violationStatute": "Iowa Code § 664A.7",
+    "violationUrl": "https://www.legis.iowa.gov/docs/code/664A.7.pdf",
+    "selfHelpUrl": null,
+    "minorPetitioner": "A parent or guardian may file on behalf of an unemancipated minor (Iowa Code § 236.3(1))",
+    "notes": "Statute read from the Iowa Code 2026 PDFs. No length is stated for each extension; the number of extensions is unlimited. No official Iowa Judicial Branch self-help page URL was confirmed. 2025-2026 session changes not separately checked beyond the Iowa Code 2026 text.",
+    "sources": [
+      {
+        "title": "Iowa Code 2026, ch. 236",
+        "url": "https://www.legis.iowa.gov/docs/code/236.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Iowa Code 2026, ch. 236A",
+        "url": "https://www.legis.iowa.gov/docs/code/236A.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Iowa Code 2026, § 664A.7",
+        "url": "https://www.legis.iowa.gov/docs/code/664A.7.pdf",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "KS",
+    "name": "Kansas",
+    "dvOrder": "Protection from Abuse (PFA) Order",
+    "dvStatute": "K.S.A. 60-3101 et seq. (Protection from Abuse Act)",
+    "dvStatuteUrl": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031_0007.html",
+    "otherOrders": [
+      {
+        "name": "Protection from Stalking, Sexual Assault or Human Trafficking Order",
+        "statute": "K.S.A. 60-31a01 et seq.",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031a_0006.html",
+        "fee": 0,
+        "feeNote": "No docket fee (K.S.A. 60-31a04(e))",
+        "finalMaxYears": 2
+      }
+    ],
+    "court": "District Court",
+    "exParte": "Temporary orders may be granted ex parte on good cause; hearing within 21 days of filing the petition (K.S.A. 60-3106)",
+    "hearingWithinDays": 21,
+    "finalMaxYears": 2,
+    "finalNote": "Fixed period of at least 1 year and no more than 2 years (K.S.A. 60-3107(e))",
+    "permanentPossible": true,
+    "renewal": "On the plaintiff's motion, extension of 1 to 3 years. After a hearing, the court must extend for at least 1 more year, and may extend up to the defendant's lifetime, if the defendant violated the order or was convicted of a qualifying person crime, among other grounds (K.S.A. 60-3107(e)(1)-(2))",
+    "dvFee": 0,
+    "dvFeeSource": "K.S.A. 60-3104(d)",
+    "emergencyOrder": "When the court is unavailable, any district judge may issue an ex parte emergency order; it expires at 5:00 p.m. on the first day the court resumes business (K.S.A. 60-3105)",
+    "emergencyDays": null,
+    "violation": "Class A person misdemeanor; violating an extended order under K.S.A. 60-3107(e)(2) is a severity level 6 person felony (K.S.A. 21-5924)",
+    "violationStatute": "K.S.A. 21-5924",
+    "violationUrl": "https://www.ksrevisor.org/statutes/chapters/ch21/021_059_0024.html",
+    "selfHelpUrl": null,
+    "minorPetitioner": "A parent, an adult living with the child, or the child's court-appointed custodian or guardian may file on behalf of a minor (K.S.A. 60-3104(b))",
+    "notes": "K.S.A. 60-3107 amended by L. 2025, ch. 76, § 1 (eff. July 1, 2025); the current text was used. The emergency order runs until the next business day, so emergencyDays is null. kscourts.gov returned 403 to automated requests, so no self-help URL was confirmed.",
+    "sources": [
+      {
+        "title": "K.S.A. 60-3104",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031_0004.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 60-3105",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031_0005.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 60-3106",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031_0006.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 60-3107",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031_0007.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 60-31a04",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031a_0004.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 60-31a06",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch60/060_031a_0006.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "K.S.A. 21-5924",
+        "url": "https://www.ksrevisor.org/statutes/chapters/ch21/021_059_0024.html",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "KY",
+    "name": "Kentucky",
+    "dvOrder": "Domestic Violence Order (DVO); Emergency Protective Order (EPO) pending hearing",
+    "dvStatute": "KRS 403.715 to 403.785",
+    "dvStatuteUrl": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55607",
+    "otherOrders": [
+      {
+        "name": "Interpersonal Protective Order (IPO) – dating violence, stalking, sexual assault",
+        "statute": "KRS Chapter 456 (KRS 456.010-456.990)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52925",
+        "fee": 0,
+        "feeNote": "No costs, fees or bond for the petitioner (KRS 456.070(2))",
+        "finalMaxYears": 3
+      }
+    ],
+    "court": "District Court or Circuit Court (concurrent); Family Court where one exists (KRS 403.725(6))",
+    "exParte": "Petition reviewed immediately; if there is immediate and present danger, an ex parte EPO is issued on filing, lasting until the hearing; hearing no more than 14 days out (KRS 403.730). The EPO can be continued while the respondent is unserved, up to 6 months (KRS 403.735)",
+    "hearingWithinDays": 14,
+    "finalMaxYears": 3,
+    "finalNote": "Up to 3 years; may be reissued on expiration for further periods of up to 3 years each (KRS 403.740(4))",
+    "permanentPossible": false,
+    "renewal": "Reissuance on expiration for successive periods of up to 3 years; the court may consider that the order was not violated (KRS 403.740(4))",
+    "dvFee": 0,
+    "dvFeeSource": "KRS 403.745(2)",
+    "emergencyOrder": "24-hour access protocol in each county for filing petitions and obtaining EPOs (KRS 403.725(6)(b)); the EPO is court-issued and lasts until the hearing. No police-issued order",
+    "emergencyDays": null,
+    "violation": "Contempt and a criminal offense; Class A misdemeanor. Class D felony on a third or later violation within 5 years involving physical force or threat of physical harm (KRS 403.763, am. 2025 Ky. Acts ch. 75, eff. June 27, 2025)",
+    "violationStatute": "KRS 403.763",
+    "violationUrl": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56237",
+    "selfHelpUrl": null,
+    "minorPetitioner": "An adult may file on behalf of a minor victim (KRS 403.725(1)(b)); a guardian ad litem is appointed for an unrepresented minor petitioner at the hearing (KRS 403.727, am. 2026 Ky. Acts ch. 92, eff. July 15, 2026)",
+    "notes": "Reforms: KRS 403.735 and 403.763 amended by 2025 Ky. Acts ch. 75 (eff. June 27, 2025: 6-month limit on continued EPOs; felony enhancement); KRS 403.727 amended 2026 Ky. Acts ch. 92 (eff. July 15, 2026). kycourts.gov returned 403 to automated requests, so no self-help URL was confirmed.",
+    "sources": [
+      {
+        "title": "KRS 403.725",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47935",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.727",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57569",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.730",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52924",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.735",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56236",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.740",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55607",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.745",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44755",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 403.763",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56237",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 456.060",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52925",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 456.070",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44773",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "KRS 456.040",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52926",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "LA",
+    "name": "Louisiana",
+    "dvOrder": "Protective Order (Domestic Abuse Assistance Act)",
+    "dvStatute": "La. R.S. 46:2131-2143",
+    "dvStatuteUrl": "https://legis.la.gov/Legis/Law.aspx?d=100559",
+    "otherOrders": [
+      {
+        "name": "Protective order for stalking by a stranger or acquaintance",
+        "statute": "La. R.S. 46:2171-2174",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=920199",
+        "fee": 0,
+        "feeNote": "Victims get the Chapter 28 remedies (R.S. 46:2173), which include no prepaid court costs (R.S. 46:2134(F))",
+        "finalMaxYears": 1.5
+      },
+      {
+        "name": "Protective order for sexual assault by a stranger or acquaintance",
+        "statute": "La. R.S. 46:2181-2185",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=964031",
+        "fee": 0,
+        "feeNote": "Victims get the Chapter 28 remedies (R.S. 46:2183), which include no prepaid court costs (R.S. 46:2134(F))",
+        "finalMaxYears": 1.5
+      }
+    ],
+    "court": "Any court empowered to hear family or juvenile matters (district, family or juvenile court) (R.S. 46:2133(A))",
+    "exParte": "TRO without bond on good cause, ex parte; if granted without notice, the rule to show cause is set within 21 days; continuances limited to 15 days absent good cause (R.S. 46:2135)",
+    "hearingWithinDays": 21,
+    "finalMaxYears": 1.5,
+    "finalNote": "Fixed period not over 18 months, extendable after a contradictory hearing. The no-abuse/harassment/interference portion may be made effective for an indefinite period (R.S. 46:2136(F))",
+    "permanentPossible": true,
+    "renewal": "Court may extend after a contradictory hearing (R.S. 46:2136(F)(1))",
+    "dvFee": 0,
+    "dvFeeSource": "La. R.S. 46:2134(F)",
+    "emergencyOrder": "Court may grant an emergency TRO outside regular court hours (R.S. 46:2135(F)); no police-issued order found",
+    "emergencyDays": null,
+    "violation": "First conviction: fine up to $500 and/or up to 6 months in jail. Second or later: fine up to $1,000 and 14 days to 2 years, at least 14 days without suspension (R.S. 14:79(B)). Higher penalties when the violation involves violence (R.S. 14:79(C))",
+    "violationStatute": "La. R.S. 14:79",
+    "violationUrl": "https://legis.la.gov/Legis/Law.aspx?d=78668",
+    "selfHelpUrl": null,
+    "minorPetitioner": "A parent, adult household member or district attorney may file on behalf of a minor child (R.S. 46:2133(D))",
+    "notes": "R.S. 46:2136 last amended by Acts 2023, No. 309 (eff. Aug. 1, 2024). R.S. 14:79 amended by Acts 2026, No. 140; the 2026 amendment's content was not analyzed beyond the current text of Subsection B. lasc.org was unreachable (HTTP 521), so no self-help URL was confirmed.",
+    "sources": [
+      {
+        "title": "R.S. 46:2133",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=100556",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2134",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=100557",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2135",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=100558",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2136",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=100559",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2136.1",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=100560",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2173",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=920199",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 46:2183",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=964031",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "R.S. 14:79",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=78668",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "code": "ME",
+    "name": "Maine",
+    "dvOrder": "Protection from Abuse (PFA) Order",
+    "dvStatute": "19-A M.R.S. §§ 4101-4116",
+    "dvStatuteUrl": "https://legislature.maine.gov/statutes/19-A/title19-Ach103sec0.html",
+    "otherOrders": [
+      {
+        "name": "Protection from Harassment (PFH) Order",
+        "statute": "5 M.R.S. §§ 4651-4661",
+        "url": "https://legislature.maine.gov/statutes/5/title5sec4655.html",
+        "fee": 55,
+        "feeNote": "$55 filing fee. No fee if the complaint alleges domestic violence, stalking, sexual assault, sex trafficking or unauthorized dissemination of private images (Admin. Order JB-05-26, eff. Mar. 9, 2026). In forma pauperis available (5 M.R.S. § 4653)",
+        "finalMaxYears": 1
+      }
+    ],
+    "court": "District Court (a Superior Court Justice or another District Court Judge may act if none is available)",
+    "exParte": "Temporary orders ex parte on good cause (immediate and present danger) (19-A § 4108); hearing within 21 days of filing (19-A § 4109)",
+    "hearingWithinDays": 21,
+    "finalMaxYears": 2,
+    "finalNote": "Fixed period not to exceed 2 years unless extended or reinstated (19-A § 4110)",
+    "permanentPossible": true,
+    "renewal": "Plaintiff may move to extend at expiration; extensions may be granted more than once and without limit on their length. An expired order may be reinstated for good cause (19-A § 4111)",
+    "dvFee": 0,
+    "dvFeeSource": "19-A M.R.S. § 4106 ('A fee may not be charged for forms or for filing a complaint'); Admin. Order JB-05-26",
+    "emergencyOrder": "When no judge is available or the courthouse is closed, the complaint may go to another District Court Judge or a Superior Court Justice for an emergency temporary order (19-A § 4108). No police-issued order",
+    "emergencyDays": null,
+    "violation": "Class D crime (less than 1 year in jail, fine up to $2,000), with prior actual notice. Class C with 2 or more prior convictions; reckless violation creating a substantial risk of death or serious bodily injury is also enhanced (19-A § 4113; 17-A §§ 1604, 1704)",
+    "violationStatute": "19-A M.R.S. § 4113",
+    "violationUrl": "https://legislature.maine.gov/statutes/19-A/title19-Asec4113.html",
+    "selfHelpUrl": "https://courts.maine.gov/help/abuse/index.html",
+    "minorPetitioner": "A child, a person responsible for the child, or a DHHS representative may seek relief (19-A § 4103(2))",
+    "notes": "Chapter recodified as 19-A ch. 103 by PL 2021, c. 647; § 4103 amended PL 2023, c. 298. The PFA also covers non-family stalking, sexual assault, trafficking and image-dissemination victims (§ 4103(1)(B)). permanentPossible = true because extensions have no length limit (§ 4111); there is no explicit permanent order. Court fee schedule JB-05-26 (A. 3-26) eff. March 9, 2026.",
+    "sources": [
+      {
+        "title": "19-A M.R.S. ch. 103 contents",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Ach103sec0.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4103",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4103.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4104",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4104.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4106",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4106.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4108",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4108.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4109",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4109.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4110",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4110.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4111",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4111.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "19-A § 4113",
+        "url": "https://legislature.maine.gov/statutes/19-A/title19-Asec4113.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "5 M.R.S. § 4653",
+        "url": "https://legislature.maine.gov/statutes/5/title5sec4653.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "5 M.R.S. § 4655",
+        "url": "https://legislature.maine.gov/statutes/5/title5sec4655.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "17-A M.R.S. § 1704",
+        "url": "https://legislature.maine.gov/statutes/17-A/title17-Asec1704.html",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Maine Judicial Branch Admin. Order JB-05-26 (fees)",
+        "url": "https://www.courts.maine.gov/adminorders/jb-05-26.pdf",
+        "retrieved": "2026-11-25"
+      },
+      {
+        "title": "Maine Judicial Branch – Protection from Abuse help",
+        "url": "https://courts.maine.gov/help/abuse/index.html",
+        "retrieved": "2026-11-25"
+      }
+    ]
+  }
+]

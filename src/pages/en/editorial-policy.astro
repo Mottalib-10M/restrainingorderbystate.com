@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME } from '../../data/site-config';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of Restraining Order By State: statutes, dated" description="How Restraining Order By State writes about protective orders: each rule read in the statute, dated and linked, a sober tone, safety tools on every page, no legal advice." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Editorial policy</h1>
+    <h2>Where the rules come from</h2>
+    <p>A rule enters the site only when it was read in the statute on the legislature’s site, or on the state court system’s own page. Each one is stored with the citation, the address read and the date. Articles by law firms, legal publishers and advocacy groups are read to find where a rule lives, never to take it.</p>
+    <h2>How pages are written</h2>
+    <p>No deadline, duration or fee is typed into the text. The rules live in one data file, and every page and every tool reads them from it when the site is built. A rule that could not be read at its source is not shown.</p>
+    <h2>Tone and safety</h2>
+    <p>The readers of this site may be in danger. Pages are written plainly, without dramatic images or stories, and start with the answer. Every page shows 911, the National Domestic Violence Hotline and a Quick exit button. No page asks for a name, an address or any detail of what happened, and no tool sends what you pick anywhere.</p>
+    <h2>Money</h2>
+    <p>{AUTHOR_NAME} receives nothing from law firms, legal-forms sellers, process servers or bail companies and links to none of them. There is no advertising today; if some is added it will be labeled, kept away from the tools, and limited to categories suitable for readers facing violence.</p>
+    <h2>Updates and corrections</h2>
+    <p>Nothing on the site updates by itself. Each page shows the date its sources were last read. When a state changes its law, pages keep the old rule until the new text is read. A reported error is checked against the statute and, once fixed, moves the date. Write through the <a href={route('contact', lang)}>contact page</a>; the reading rules are on the <a href={route('method', lang)}>method page</a>.</p>
+  </article>
+</PageLayout>

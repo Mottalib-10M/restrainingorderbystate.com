@@ -1,0 +1,24 @@
+---
+/** Embeddable page (iframe): the finder alone. noindex, outside the sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL, SITE_NAMES } from '../../data/site-config';
+import { RETRIEVED, HOTLINE } from '../../lib/engine/orders';
+import { day } from '../../lib/fmt';
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protective order finder by state (widget)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/en/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <main><MiniSim client:load kind="finder" title="Which protective order, and what it takes in your state" idPrefix="embed" /></main>
+    <p class="mt-2 text-center text-xs text-navy-700">In danger: 911 · {HOTLINE.name} {HOTLINE.phone}</p>
+    <p class="mt-1 text-center text-xs text-navy-700">Independent tool by <a href={`${SITE_URL}/en/`} target="_blank" rel="noopener" class="underline">{SITE_NAMES.en}</a>, not a government service · statutes read on {day(RETRIEVED)} · not legal advice</p>
+  </body>
+</html>
