@@ -27,7 +27,20 @@ Trois tours de trois testeurs neufs (Dana 45 ans CA, Jordan 24 ans TX, Margaret 
 | 7 | 7 · 7 · 6 → 6,7 | 7 · 6 · 6 → 6,3 | 8 · 8 · 7 → 7,7 |
 | 8 | 7 · 7 · 6 → 6,7 | 6 · 7 · 6 → 6,3 | 7 · 8 · 7 → 7,3 |
 | 9 | 7 · 7 · 7 → 7,0 | 6 · 6 · 6 → 6,0 | 8 · 8 · 8 → 8,0 |
-| 10 | en cours | | |
+| 10 | 7 · 7 · 6 → 6,7 | 7 · 6 · 6 → 6,3 | 8 · 8 · 7 → 7,7 |
+
+**État au 2026-11-25 22 h : seuil NON atteint après 10 tours** (Facilité bloquée entre 6,0 et 6,3 depuis le tour 4). `npm run check` = 0 sur 1c1cb94 ; dernier commit local après correction Texas (voir `git log`). Arrêt décidé : les blocages restants relèvent de la trame ou d'un choix éditeur, pas de retouches de copie.
+
+Tours 7 à 10 : nom simple « Stalking protection order » + ligne « Name on the court form » ; ordre anti-stalking pour un voisin gratuit (VAWA) ; « Family or roommate, past or present » ; outil date de fin avec « Not yet » ; ligne « This phone remembers your answers… [Forget them] » ; Exit efface aussi `robs-state`/`robs-person` (dit dans Safety first) ; mini-outils en double retirés des pages durée, temporaire, coût ; intro Texas : durée propre à l'ordre anti-stalking.
+
+Pour passer 7 en Facilité (décision éditeur / trame) :
+1. Replier la source datée sous chaque résultat (« Source ▸ ») : règle de trame aujourd'hui.
+2. Ligne d'écoute non conjugale (stalking, voisin) : aucune autre ligne vérifiée pour l'instant.
+3. Liens vers formulaires/tribunal par État (données à lire, 51 juridictions).
+4. Raccourcir l'intro de l'accueil et remplacer les cartes chiffrées ; retirer le bloc « TRO in a civil lawsuit ».
+5. Vérifier Tex. Code Crim. Proc. art. 7B.007 (durée par défaut).
+
+Défauts de trame relevés : check-test-naif trie les dossiers par nom (« tour9 » passe après « tour10 ») et regarde le git du dossier ; verrou Playwright ; citations clamp.ts ; libellés « change any figure » / « Set by this page » ; MiniSim sans mémoire ni état vide (fait ici, à porter) ; frise illisible à 390 px ; captures.mjs exige un dossier neuf et ne scripte pas de choix ; new-site.py écrit dans `_trame` ; règle de source datée sous chaque résultat qui pèse sur la clarté des sites juridiques.
 
 Tours 4 à 6 (reprise du 2026-11-25 soir, git local du site, parcours scripté `reports/test-naif-2026-11-25-tour*/parcours.mjs` : le visiteur choisit Ohio + voisin sur l'accueil, puis on vérifie que les pages suivantes reprennent ses choix) :
 - État vide par défaut (« Choose your state ») et **retenu entre les pages** (localStorage `robs-state`, repli silencieux si le stockage est bloqué) ; la **personne** aussi (`robs-person`) ; une page d'État part de son État (plus de « Set by this page ») ; les outils des guides ne partent plus de la Californie.
