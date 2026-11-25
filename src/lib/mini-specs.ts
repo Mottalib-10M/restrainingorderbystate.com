@@ -32,9 +32,10 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         rows: [
           ['Filing fee', feeText(f)],
           ['Temporary order', 'Possible the day you file, before the other person is told'],
-          ['Full hearing', hearingText(s)],
+          // Hearing deadline and court were read for the abuse order only: not repeated for another order.
+          ...(f.route === 'dv' ? [['Full hearing', hearingText(s)] as [string, string]] : []),
           ['Final order lasts', termText(f.finalMaxYears)],
-          ['Where to file', s.court],
+          ['Where to file', f.route === 'dv' ? s.court : 'Your county court; the clerk tells you which division'],
         ],
         note: `${f.route === 'other' ? `${f.statute}. ` : ''}${read(s)}${hearingSrc(s)} ${danger}`,
       };
