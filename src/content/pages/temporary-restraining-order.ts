@@ -26,8 +26,7 @@ ${h.table(['State', 'Full hearing', 'Temporary order in the statute'], byDays.ma
 </details>
 <h2>When the hearing is pushed back</h2>
 <p>The most common reason is that the papers were not served in time. The judge then resets the date and extends the temporary order, so you stay protected. You can also ask for more time to gather evidence or find a lawyer, and so can the other person. Ask for a written copy of the extended order before you leave the courtroom.</p>
-<p>For a partner or family member, the tool below gives the same rule in your state.</p>
-${h.mini('tro', { title: 'Partner or family: the temporary order in your state', defaults: { rel: 1 } })}
+
 <h2>TRO in a civil lawsuit is something else</h2>
 <p>Lawyers also use “temporary restraining order” for an emergency order in a business or property dispute, under the civil procedure rules. That order needs a bond and a showing of irreparable harm. A protective order against abuse needs neither, and costs nothing to file when it protects a victim of domestic violence, dating violence, sexual assault or stalking. See ${h.a('restraining-order-cost', 'what a restraining order costs')}.</p>`,
   faqs: [

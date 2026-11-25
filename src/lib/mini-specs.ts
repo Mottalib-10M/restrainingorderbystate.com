@@ -180,7 +180,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         head: [`Full hearing in ${s.name}`, hearingText(s)],
         rows: [
           ['What the law says', s.exParte],
-          ['Other side present?', 'No: the judge reads your petition alone'],
+          ['Is the other person there when it is signed?', 'No: the judge reads only your papers; both of you can speak at the full hearing'],
           ['After the hearing', `Final order: ${finalText(s).toLowerCase()}`],
         ],
         note: `${read(s)}${hearingSrc(s)}`,

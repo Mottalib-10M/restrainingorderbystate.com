@@ -26,7 +26,7 @@ ${h.table(['State', 'Abuse order', 'Harassment order (non-family)', 'Fee'], sort
 </details>
 <h2>When a harassment order still costs money</h2>
 <p>A civil harassment order between neighbors or coworkers falls outside the federal rule unless the facts include stalking or sexual assault. States then charge the ordinary civil filing fee, a reduced fee, or nothing. Two things lower the bill. A fee waiver, available in every state to people with low income or receiving public benefits, is filed with the petition. And many states drop the fee once the petition describes violence, a threat of violence or stalking.</p>
-${h.mini('cost', { title: 'Harassment by a neighbor or coworker: the fee in your state', defaults: { rel: 5 } })}
+
 <h2>Other costs to expect</h2>
 <p>Serving the order is free in abuse cases. Copies of the order and certified copies are usually free for the protected person. Time off work is the cost few people plan for: the filing visit and the hearing can each take most of a day. A lawyer is optional; legal aid offices, law school clinics and domestic violence programs represent many petitioners without charge, and private fees vary widely. See ${h.a('how-to-get-a-restraining-order', 'how to get a restraining order')} for the visits involved.</p>`,
   faqs: [

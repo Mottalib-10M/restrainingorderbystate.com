@@ -208,7 +208,8 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
         dd.addEventListener('mouseleave', () => { to = setTimeout(() => panel?.classList.add('hidden'), 150); });
         trigger?.addEventListener('click', () => { const h = panel?.classList.contains('hidden'); closeAll(); if (h) panel?.classList.remove('hidden'); }); });
       // Sortie rapide (public exposé aux violences) : remplace la page dans l'historique ; Échap deux fois en 1 s fait de même.
-      const sortir = () => { location.replace(document.querySelector<HTMLAnchorElement>('[data-sortie]')?.href ?? 'https://www.google.com/'); };
+      // Efface aussi les choix retenus par les outils (État, personne) : téléphone partagé ou surveillé.
+      const sortir = () => { try { localStorage.removeItem('robs-state'); localStorage.removeItem('robs-person'); } catch { /* stockage bloqué */ } location.replace(document.querySelector<HTMLAnchorElement>('[data-sortie]')?.href ?? 'https://www.google.com/'); };
       document.querySelectorAll('[data-sortie]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); sortir(); }));
       let dernierEchap = 0;
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); const t = Date.now(); if (t - dernierEchap < 1000) sortir(); dernierEchap = t; } });

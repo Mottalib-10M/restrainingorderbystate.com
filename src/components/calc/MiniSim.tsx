@@ -110,6 +110,15 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           {out.note && <p className="mt-2 text-xs text-navy-500">{out.note}</p>}
         </div>
       </div>
+      {spec.inputs.some((i) => i.remember && v[i.id] && touched[i.id]) && (
+        // Site anglais. Testeurs naïfs du 2026-11-25 : sur un téléphone surveillé, la mémoire des choix doit se dire et s'effacer.
+        <p className="mt-3 text-xs text-navy-600">This phone remembers your answers for the other pages.{' '}
+          <button type="button" className="underline" onClick={() => {
+            for (const i of spec.inputs) if (i.remember) { try { localStorage.removeItem(i.remember); } catch { /* stockage bloqué */ } }
+            setV((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => i.remember).map((i) => [i.id, defaults[i.id] ?? i.def])) }));
+            setTouched({});
+          }}>Forget them</button></p>
+      )}
       {lien && <a data-lien-reponse={out.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );
