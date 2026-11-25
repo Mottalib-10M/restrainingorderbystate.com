@@ -103,6 +103,12 @@ describe('mini tools', () => {
   it('a neighbor who stalks is covered by a combined stalking order (Ohio, Texas)', () => {
     for (const c of ['OH', 'TX']) { const f = orderFor(st(c), 5); expect(f.route, c).toBe('other'); expect(f.name, c).toMatch(/stalk/i); }
     expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).alert).toMatch(/needs stalking/);
+    // Free by federal law, service included: no « sheriff fee » line under a $0 stalking order.
+    const c = getSpec('cost', 'en').run({ st: idx('OH'), rel: 5 });
+    expect(c.head[1]).toBe('$0'); expect(c.rows.find(([l]) => l === 'Serving the papers')?.[1]).toMatch(/^\$0/);
+    // No order yet: the end-date tool gives the length, not a made-up end date.
+    const e = getSpec('expiry', 'en').run({ st: idx('OH'), have: 1, m: 6, d: 15, y: 2026, yrs: 1 });
+    expect(e.head[0]).toBe('A final order in Ohio can last');
   });
   it('feeText never shows a negative fee', () => {
     for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(feeText(orderFor(s, r as 1))).not.toMatch(/-\$/);

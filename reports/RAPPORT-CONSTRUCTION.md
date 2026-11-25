@@ -20,7 +20,17 @@ Trois tours de trois testeurs neufs (Dana 45 ans CA, Jordan 24 ans TX, Margaret 
 |---|---|---|---|
 | 1 | 6 · 6 · 5 → 5,7 | 6 · 5 · 5 → 5,3 | 7 · 6 · 6 → 6,3 |
 | 2 | 7 · 6 · 5 → 6,0 | 6 · 5 · 4 → 5,0 | 7 · 6 · 6 → 6,3 |
-| 3 (dernier) | 7 · 7 · 6 → 6,7 | 6 · 6 · 5 → 5,7 | 7 · 7 · 7 → 7,0 |
+| 3 | 7 · 7 · 6 → 6,7 | 6 · 6 · 5 → 5,7 | 7 · 7 · 7 → 7,0 |
+| 4 | 6 · 6 · 6 → 6,0 | 6 · 6 · 6 → 6,0 | 7 · 7 · 7 → 7,0 |
+| 5 | 6 · 7 · 6 → 6,3 | 6 · 6 · 5 → 5,7 | 7 · 7 · 7 → 7,0 |
+| 6 | en cours | | |
+
+Tours 4 à 6 (reprise du 2026-11-25 soir, git local du site, parcours scripté `reports/test-naif-2026-11-25-tour*/parcours.mjs` : le visiteur choisit Ohio + voisin sur l'accueil, puis on vérifie que les pages suivantes reprennent ses choix) :
+- État vide par défaut (« Choose your state ») et **retenu entre les pages** (localStorage `robs-state`, repli silencieux si le stockage est bloqué) ; la **personne** aussi (`robs-person`) ; une page d'État part de son État (plus de « Set by this page ») ; les outils des guides ne partent plus de la Californie.
+- Libellé « change any figure… » → « pick your own answers above to see your case » (test de trame copié adapté, commentaire à l'appui) ; un choix seulement retenu ne retire pas la mention d'exemple.
+- Délai d'audience non lu : d'abord la fourchette usuelle sourcée (« Usually 10 to 21 days in most states; confirm with the court clerk », 33 des 38 lois qui en fixent un), ou la durée usuelle d'un guide officiel (Californie : « about 3 weeks », DV-500-INFO), puis le greffe. OH, MA, PA : délais en jours ouvrés (« court days (weekdays) »), dates calculées en jours de semaine.
+- Frise : barre SVG masquée sous 640 px, statut en casse normale (« Same day » au lieu de « NEXT · MILESTONE »).
+- Fond : un voisin qui harcèle est couvert par l'ordre anti-stalking là où il n'y a pas d'ordre de harcèlement (OH, TX, NJ, KS…), gratuit (34 U.S.C. § 10450) ; une seule loi citée par résultat ; lignes audience/tribunal de l'ordre conjugal retirées pour un autre ordre ; outil « date de fin » : « Do you already have a final order? ».
 
 Corrigé entre les tours : notes de travail visibles (« not read ») → « ask the court clerk », phrase « you do not need to have been hit » + voisin couvert, chemin voisin/harcèlement depuis Safety first, coût par défaut $0, date d'exemple future, Exit expliqué pour téléphone, listes de 51 États repliées, frise contradictoire et encadré Texas retirés de la page étapes, conseils de preuves, ordre texan anti-stalking nommé, parenthèse NJ, « Law checked on ».
 Blocages restants, surtout de trame : Californie par défaut et État non retenu entre pages ; « change any figure » et « Set by this page » (libellés de trame protégés par tests) ; citations de lois sous chaque résultat (règle de source datée) ; « The court sets the date: ask the clerk » en réponse principale là où aucun délai légal n'a été lu (CA, NY…).

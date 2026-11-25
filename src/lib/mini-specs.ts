@@ -17,6 +17,7 @@ const MONTH_OPTS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep
 const YEAR_OPTS = Array.from({ length: 13 }, (_, i) => 2016 + i).map((y) => ({ value: String(y), label: String(y) }));
 // One statute per result: the one behind the order shown (testeurs naïfs du 2026-11-25 : « 2903.214 puis 3113.31 »).
 const read = (s: ReturnType<typeof byIdx>, statute = s.dvStatute) => `Law checked on ${day(RETRIEVED)}: ${statute}.`;
+const has = (v: Record<string, number>) => v.have === 2;
 const danger = `In danger now: call 911. Hotline ${HOTLINE.phone}, ${HOTLINE.text}.`;
 
 const SPECS: Record<string, (lang: string) => MiniSpec> = {
@@ -29,7 +30,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
       return {
         head: [`Order to ask for in ${s.name}${v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? ': its stalking order' : ''}`, f.name],
         alert: f.route === 'none' ? `${s.name} has no separate civil order for harassment by someone outside the family: report it to the police or ask the court clerk.`
-          : v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? `For a neighbor, coworker or stranger, this order needs stalking: repeated following, contact or threats that make you afraid. A one-off dispute is not enough: report it to the police.` : undefined,
+          : v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? `This is ${s.name}'s order against stalking (its official name can also mention sexual offenses). For a neighbor, coworker or stranger, it needs stalking: repeated following, contact or threats that make you afraid. A one-off dispute is not enough: report it to the police.` : undefined,
         rows: [
           ['Filing fee', feeText(f)],
           ['Temporary order', 'Possible the day you file, before the other person is told'],
@@ -70,7 +71,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
       const h = s.hearingWithinDays === null ? null : s.hearingCourtDays ? addWeekdays(v.y, v.m, d, s.hearingWithinDays) : addDays(v.y, v.m, d, s.hearingWithinDays);
       const end = h && s.finalMaxYears ? expiry(h.y, h.m, h.d, s.finalMaxYears) : null;
       return {
-        head: [`Full hearing in ${s.name}`, h ? `By ${ymd(h)}` : s.hearingUsualDays ? `About ${ymd(addDays(v.y, v.m, d, s.hearingUsualDays))}` : `Usually by ${ymd(addDays(v.y, v.m, d, usualHearing().hi))}`],
+        head: [`Full hearing in ${s.name} (partner or family order)`, h ? `By ${ymd(h)}` : s.hearingUsualDays ? `About ${ymd(addDays(v.y, v.m, d, s.hearingUsualDays))}` : `Usually by ${ymd(addDays(v.y, v.m, d, usualHearing().hi))}`],
         rows: [
           ['Temporary order', `Can start ${ymd(addDays(v.y, v.m, d, 0))}, the day you file`],
           ['Hearing deadline in the law', hearingText(s)],
@@ -79,17 +80,24 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ...(h ? [] : [['Confirm the date', 'The court clerk gives the exact hearing date'] as [string, string]]),
           ...(s.hearingCourtDays ? [['How days are counted', 'Weekdays only; a court holiday adds a day'] as [string, string]] : []),
         ],
-        note: `Deadlines are the outer limits the law sets; many courts hear cases sooner. ${read(s)}${hearingSrc(s)}`,
+        note: `Deadlines are the outer limits the law sets; many courts hear cases sooner. For a stalking or harassment order, the clerk gives the date. ${read(s)}${hearingSrc(s)}`,
       };
     },
   }),
   expiry: () => ({
     title: 'When does my protective order end?', cta: 'How long orders last in each state',
-    inputs: [stateIn(), { id: 'm', label: 'Month granted', def: 6, options: MONTH_OPTS }, { id: 'd', label: 'Day', def: 15, max: 31 }, { id: 'y', label: 'Year granted', def: 2026, options: YEAR_OPTS },
-      { id: 'yrs', label: 'Length written on the order (years)', def: 1, max: 99, help: 'Look for “expires” or “in effect until” on your copy' }],
-    exemple: (v) => `Example for a ${v.yrs}-year order granted ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}`,
+    // Testeurs naïfs du 2026-11-25 : une date d'octroi pré-remplie passait pour la leur, avant même d'avoir un ordre.
+    inputs: [stateIn(), { id: 'have', label: 'Do you already have a final order?', def: 1, options: [{ value: '1', label: 'Not yet' }, { value: '2', label: 'Yes, I have a copy' }] },
+      { id: 'm', label: 'Month granted', def: 6, options: MONTH_OPTS, showIf: has }, { id: 'd', label: 'Day', def: 15, max: 31, showIf: has }, { id: 'y', label: 'Year granted', def: 2026, options: YEAR_OPTS, showIf: has },
+      { id: 'yrs', label: 'Length written on the order (years)', def: 1, max: 99, help: 'Look for “expires” or “in effect until” on your copy', showIf: has }],
+    exemple: (v) => (v.have === 2 ? `Example for a ${v.yrs}-year order granted ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}` : `Showing ${byIdx(v.st).name}`),
     run: (v) => {
       const s = byIdx(v.st); const d = Math.min(Math.max(Math.round(v.d) || 1, 1), 31);
+      if (v.have !== 2) return {
+        head: [`A final order in ${s.name} can last`, finalText(s)],
+        rows: [['Can it be renewed?', s.renewal], ['Can it become permanent?', s.permanentPossible ? 'Yes, in some cases' : 'No'], ['Already have one?', 'Choose “Yes” above for its end date']],
+        note: `For a partner or family order; the judge writes the length on the order. ${read(s)}`,
+      };
       const yrs = Math.max(0, Math.round(v.yrs));
       const end = expiry(v.y, v.m, d, yrs);
       const over = s.finalMaxYears !== null && s.finalMaxYears > 0 && yrs > s.finalMaxYears;

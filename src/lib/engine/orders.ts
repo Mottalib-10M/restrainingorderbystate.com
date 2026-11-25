@@ -51,7 +51,7 @@ export const byIdx = (i: number) => STATES[Math.min(Math.max(Math.round(i), 1), 
 export const RELATIONS = [
   { value: 1, label: 'Spouse, partner or ex' },
   { value: 2, label: 'Someone I dated' },
-  { value: 3, label: 'Family member or someone I live with' },
+  { value: 3, label: 'Family or roommate, past or present' },
   { value: 4, label: 'Someone who stalked or sexually assaulted me' },
   { value: 5, label: 'Neighbor, coworker or stranger (harassment)' },
 ] as const;
@@ -80,7 +80,8 @@ export function orderFor(s: StateRow, rel: Relation): Fit {
   if (rel === 4) { const o = find(s, ['stalking', 'sexual']) ?? find(s, ['harassment', 'peace']); return o ? other(o, true) : dv(); }
   // A combined « stalking or sexual assault » order also covers a neighbor or stranger who stalks (Ohio, Texas…).
   const o = find(s, ['harassment', 'peace']) ?? find(s, ['stalking']) ?? s.otherOrders.find((x) => /stalk/i.test(x.name));
-  return o ? other(o, false) : { name: 'No separate civil harassment order', statute: '', url: s.selfHelpUrl, route: 'none', fee: null, feeNote: 'Ask the court clerk or the police: a criminal complaint may be the route', finalMaxYears: null, vawaFree: false };
+  // A stalking order is free by federal law (34 U.S.C. § 10450), service included: it only exists for stalking.
+  return o ? other(o, !/harass|peace/i.test(o.name) && o.kind !== 'harassment' && o.kind !== 'peace') : { name: 'No separate civil harassment order', statute: '', url: s.selfHelpUrl, route: 'none', fee: null, feeNote: 'Ask the court clerk or the police: a criminal complaint may be the route', finalMaxYears: null, vawaFree: false };
 }
 
 /** Wording of a fee, the same everywhere. */

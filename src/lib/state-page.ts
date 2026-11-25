@@ -43,7 +43,7 @@ export function stateSources(code: string): Array<[string, string]> {
   return out.filter(([, u]) => !!u);
 }
 // The tool starts on the page's state; the reader can still pick another one (no « Set by this page » line).
-export const lockedState = (code: string) => ({ tool: 'finder', toolDefaults: { st: idx(code), rel: 1 } });
+export const lockedState = (code: string) => ({ tool: 'finder', toolDefaults: { st: idx(code) } });
 
 /** Table: which order for which person, in one state. */
 export function routesTable(h: Helpers, code: string) {

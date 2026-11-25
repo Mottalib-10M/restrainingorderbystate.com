@@ -39,8 +39,8 @@ ${h.table(['Order', 'Who signs it', 'When', 'How long'], [
 <p>No relationship is needed. Many states have a stalking order or a sexual assault order for these cases, and the fee rule is the same: no cost to the victim.</p>
 <h3>A neighbor, a coworker, a stranger</h3>
 <p>Here the order is usually called a civil harassment, anti-harassment or no-contact order, and it is the one case where a court fee can apply. We read a separate order of this kind in ${HF.length} jurisdictions. ${h.a('civil-harassment-restraining-order', 'Civil harassment orders by state')} lists the fee where the state fixes one, and the cases where it drops to zero.</p>
-<p>The example below runs the finder for harassment by a neighbor in Washington, where the anti-harassment order has its own statute.</p>
-${h.mini('finder', { title: 'Example: harassment by a neighbor in Washington', defaults: { st: idx('WA'), rel: 5 } })}`,
+<p>The tool below runs the finder for harassment by a neighbor in your state.</p>
+${h.mini('finder', { title: 'Harassment by a neighbor: the order in your state', defaults: { rel: 5 } })}`,
   more: (h: Helpers) => `
 <h2>Why the state changes everything</h2>
 <p>Two people with the same story get different answers in two states. A final order granted in California lasts up to five years and can be renewed for five more, or permanently, without new abuse; the same order in a state with a one-year term must be renewed each year, and some states ask why it is still needed. A hearing can be required within ${HR.min} days in one state and ${HR.max} in another. The penalty for a violation ranges from a misdemeanor to a felony on a repeat offense. National articles average these rules away; this site keeps them apart, state by state, with the law behind each one.</p>
