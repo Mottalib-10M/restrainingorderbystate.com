@@ -109,6 +109,10 @@ describe('mini tools', () => {
     // No order yet: the end-date tool gives the length, not a made-up end date.
     const e = getSpec('expiry', 'en').run({ st: idx('OH'), have: 1, m: 6, d: 15, y: 2026, yrs: 1 });
     expect(e.head[0]).toBe('A final order in Ohio can last');
+    // The date tools follow the person: a neighbor in Ohio gets the stalking order's own law and term, the clerk for the date.
+    const t = getSpec('timeline', 'en').run({ st: idx('OH'), rel: 5, m: 12, d: 1, y: 2026 });
+    expect(t.head[1]).toBe('Date set by the court clerk'); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
+    expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).head[1]).toBe('Stalking protection order');
   });
   it('feeText never shows a negative fee', () => {
     for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(feeText(orderFor(s, r as 1))).not.toMatch(/-\$/);

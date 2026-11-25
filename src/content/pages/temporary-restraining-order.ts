@@ -26,8 +26,8 @@ ${h.table(['State', 'Full hearing', 'Temporary order in the statute'], byDays.ma
 </details>
 <h2>When the hearing is pushed back</h2>
 <p>The most common reason is that the papers were not served in time. The judge then resets the date and extends the temporary order, so you stay protected. You can also ask for more time to gather evidence or find a lawyer, and so can the other person. Ask for a written copy of the extended order before you leave the courtroom.</p>
-<p>The tool below shows the same rule for New York, where the Family Court can renew a temporary order of protection at each court date.</p>
-${h.mini('tro', { title: 'New York: the temporary order of protection', defaults: { st: idx('NY') } })}
+<p>The tool below shows the same rule for Florida, where the law sets the hearing ${hearingText(st('FL')).toLowerCase()} of the temporary injunction.</p>
+${h.mini('tro', { title: 'Florida: the temporary injunction', defaults: { st: idx('FL'), rel: 1 } })}
 <h2>TRO in a civil lawsuit is something else</h2>
 <p>Lawyers also use “temporary restraining order” for an emergency order in a business or property dispute, under the civil procedure rules. That order needs a bond and a showing of irreparable harm. A protective order against abuse needs neither, and costs nothing to file when it protects a victim of domestic violence, dating violence, sexual assault or stalking. See ${h.a('restraining-order-cost', 'what a restraining order costs')}.</p>`,
   faqs: [

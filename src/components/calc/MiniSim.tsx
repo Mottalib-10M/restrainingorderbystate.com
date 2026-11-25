@@ -72,9 +72,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} help={i.help} />
     : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} />);
   const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)));
-  // Résultat du lecteur : tous ses champs sont à lui (saisis ou retenus), ou il a changé un champ non retenu.
-  // Un choix seulement retenu (État) ne retire pas la mention tant que les autres champs sont ceux de l'exemple.
-  const reel = visibles.every((i) => touched[i.id]) || visibles.some((i) => !i.remember && touched[i.id]);
+  // Un choix retenu d'une page à l'autre est celui du lecteur : plus de mention « Example » (testeurs naïfs du 2026-11-25).
+  const reel = visibles.some((i) => touched[i.id]);
   const fixes = spec.inputs.filter((i) => locked.includes(i.id));
   const avances = visibles.filter((i) => i.avance);
   const lien: [string, string] | undefined = out.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
