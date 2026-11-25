@@ -76,7 +76,9 @@ describe('mini tools', () => {
       const hasSt = spec.inputs.some((i) => i.id === 'st');
       // No state chosen yet (default 0): the tool asks for one, never answers for a state the reader did not pick.
       if (hasSt) { const e = spec.run(base); expect(e.vide, k).toBe(true); expect(e.head[1], k).toBe('Choose your state above'); }
-      expect(spec.run(hasSt ? { ...base, st: idx('TX') } : base).rows.length, k).toBeGreaterThan(0);
+      // No person chosen yet (finder, cost, no-contact): the tool asks for one too.
+      if (hasSt && spec.inputs.some((i) => i.id === 'rel' && i.def === 0)) expect(spec.run({ ...base, st: idx('TX') }).head[1], k).toBe('Choose who it is above');
+      expect(spec.run(hasSt ? { ...base, st: idx('TX'), rel: base.rel || 1 } : base).rows.length, k).toBeGreaterThan(0);
       if (hasSt) for (const s of STATES) expect(() => spec.run({ ...base, st: idx(s.code) }), `${k} ${s.code}`).not.toThrow();
     }
   });
@@ -111,7 +113,7 @@ describe('mini tools', () => {
     expect(e.head[0]).toBe('A final order in Ohio can last');
     // The date tools follow the person: a neighbor in Ohio gets the stalking order's own law and term, the clerk for the date.
     const t = getSpec('timeline', 'en').run({ st: idx('OH'), rel: 5, m: 12, d: 1, y: 2026 });
-    expect(t.head[1]).toBe('Date set by the court clerk'); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
+    expect(t.head[1]).toBe('The clerk gives you the date when you file'); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
     expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).head[1]).toBe('Stalking protection order');
   });
   it('feeText never shows a negative fee', () => {

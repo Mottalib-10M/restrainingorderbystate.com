@@ -22,7 +22,7 @@ ${h.table(['State', 'First term of a final order', 'Renewal'], sorted.map((s) =>
 <h2>Renewing before it runs out</h2>
 <p>Ask for the renewal before the end date: once an order has expired, most states treat a new request as a new case, with a new petition and a new temporary order. In several states you do not have to show new abuse, only that you still fear it. File with the same court, bring a copy of the order, and keep the end date in your phone calendar a month ahead.</p>
 <p>Here is the same calculation for a five-year California order granted in March 2023.</p>
-${h.mini('expiry', { title: 'Example: a California order granted in 2023', defaults: { st: idx('CA'), have: 2, y: 2023, m: 3, d: 10, yrs: 5 } })}
+${h.mini('expiry', { title: 'Example: a California partner order granted in 2023', defaults: { st: idx('CA'), rel: 1, have: 2, y: 2023, m: 3, d: 10, yrs: 5 } })}
 <h2>Can a restraining order be ended early?</h2>
 <p>Only by the judge. Either side can ask the court to change or end the order, and the judge decides after a hearing. The protected person cannot end it alone by agreeing to contact: in most states the restrained person can still be arrested for a violation even if you invited them, because the order is the court’s, not yours. If you want contact to resume, ask the court to modify the order first.</p>
 <h2>Orders that never end</h2>

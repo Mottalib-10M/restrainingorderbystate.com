@@ -12,7 +12,8 @@ const stateOpts = STATES.map((s, i) => ({ value: String(i + 1), label: s.name })
 export const STATE_KEY = 'robs-state';
 const stateIn = (label = 'Your state') => ({ id: 'st', label, def: 0, options: [{ value: '0', label: 'Choose your state' }, ...stateOpts], remember: STATE_KEY });
 const hearingSrc = (s: ReturnType<typeof byIdx>) => (s.hearingWithinDays === null && !s.hearingUsualDays ? ` ${usualHearingSource()}; ${s.name}'s own deadline was not read at an official source.` : '');
-const relIn = (def = 1) => ({ id: 'rel', label: 'The person you need protection from', def, options: RELATIONS.map((r) => ({ value: String(r.value), label: r.label })), remember: 'robs-person' });
+// Testeurs naïfs du 2026-11-25 : « Spouse, partner or ex » préchoisi était gardé par erreur ; 0 = à choisir (outils où la personne décide de l'ordre).
+const relIn = (def = 0) => ({ id: 'rel', label: 'The person you need protection from', def, options: [...(def === 0 ? [{ value: '0', label: 'Choose who it is' }] : []), ...RELATIONS.map((r) => ({ value: String(r.value), label: r.label }))], remember: 'robs-person' });
 const MONTH_OPTS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => ({ value: String(i + 1), label: m }));
 const YEAR_OPTS = Array.from({ length: 13 }, (_, i) => 2016 + i).map((y) => ({ value: String(y), label: String(y) }));
 // One statute per result: the one behind the order shown (testeurs naïfs du 2026-11-25 : « 2903.214 puis 3113.31 »).
@@ -24,7 +25,7 @@ const fitOf = (s: ReturnType<typeof byIdx>, v: Record<string, number>) => orderF
 const plain = (f: ReturnType<typeof orderFor>) => (f.route === 'other' && /stalk/i.test(f.name) && !/harass|peace/i.test(f.name) && f.name.length > 40 ? 'Stalking protection order' : f.name);
 /** Rows for a non-family order in the date tools: its own law, its own term, the clerk for the date. */
 const otherDates = (s: ReturnType<typeof byIdx>, f: ReturnType<typeof orderFor>, start?: string) => ({
-  head: [f.route === 'none' ? `For this person in ${s.name}` : `Full hearing, ${plain(f).toLowerCase()} in ${s.name}`, f.route === 'none' ? 'No separate civil order' : 'Date set by the court clerk'] as [string, string],
+  head: [f.route === 'none' ? `For this person in ${s.name}` : `Full hearing, ${plain(f).toLowerCase()} in ${s.name}`, f.route === 'none' ? 'No separate civil order' : 'The clerk gives you the date when you file'] as [string, string],
   alert: f.route === 'none' ? `Report it to the police or ask the court clerk: ${s.name} has no separate civil order for this case.` : undefined,
   rows: f.route === 'none' ? [] : [
     ...(start ? [['Temporary order', `Can start ${start}, the day you file`] as [string, string]] : []),
@@ -42,11 +43,11 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, v.rel as Relation);
       return {
-        head: [`Order to ask for in ${s.name}`, plain(f)],
+        head: [`Order to ask for in ${s.name}${f.route === 'other' ? ' (separate from the family order)' : ''}`, plain(f)],
         alert: f.route === 'none' ? `${s.name} has no separate civil order for harassment by someone outside the family: report it to the police or ask the court clerk.`
           : v.rel === 5 && f.route === 'other' && !/harass|peace/i.test(f.name) ? `This is ${s.name}'s order against stalking (its official name can also mention sexual offenses). For a neighbor, coworker or stranger, it needs stalking: repeated following, contact or threats that make you afraid. A one-off dispute is not enough: report it to the police.` : undefined,
         rows: [
-          ...(plain(f) !== f.name ? [['Official name', f.name] as [string, string]] : []),
+          ...(plain(f) !== f.name ? [['Name on the court form', f.name] as [string, string]] : []),
           ['Filing fee', feeText(f)],
           ['Temporary order', 'Possible the day you file, before the other person is told'],
           // Hearing deadline and court were read for the abuse order only: not repeated for another order.
@@ -79,7 +80,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
   }),
   timeline: () => ({
     title: 'Your protective order timeline', cta: 'What happens at each step',
-    inputs: [stateIn(), relIn(), { id: 'm', label: 'Month you file', def: 12, options: MONTH_OPTS }, { id: 'd', label: 'Day', def: 1, max: 31 }, { id: 'y', label: 'Year', def: 2026, options: YEAR_OPTS }],
+    inputs: [stateIn(), relIn(1), { id: 'm', label: 'Month you file', def: 12, options: MONTH_OPTS }, { id: 'd', label: 'Day', def: 1, max: 31 }, { id: 'y', label: 'Year', def: 2026, options: YEAR_OPTS }],
     exemple: (v) => `Example for a petition filed on ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const d = Math.min(Math.max(Math.round(v.d) || 1, 1), 31);
@@ -104,7 +105,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
   expiry: () => ({
     title: 'When does my protective order end?', cta: 'How long orders last in each state',
     // Testeurs naïfs du 2026-11-25 : une date d'octroi pré-remplie passait pour la leur, avant même d'avoir un ordre.
-    inputs: [stateIn(), relIn(), { id: 'have', label: 'Do you already have a final order?', def: 1, options: [{ value: '1', label: 'Not yet' }, { value: '2', label: 'Yes, I have a copy' }] },
+    inputs: [stateIn(), relIn(1), { id: 'have', label: 'Do you already have a final order?', def: 1, options: [{ value: '1', label: 'Not yet' }, { value: '2', label: 'Yes, I have a copy' }] },
       { id: 'm', label: 'Month granted', def: 6, options: MONTH_OPTS, showIf: has }, { id: 'd', label: 'Day', def: 15, max: 31, showIf: has }, { id: 'y', label: 'Year granted', def: 2026, options: YEAR_OPTS, showIf: has },
       { id: 'yrs', label: 'Length written on the order (years)', def: 1, max: 99, help: 'Look for “expires” or “in effect until” on your copy', showIf: has }],
     exemple: (v) => (v.have === 2 ? `Example for a ${v.yrs}-year order granted ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}` : `Showing ${byIdx(v.st).name}`),
@@ -169,11 +170,11 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
   }),
   tro: () => ({
     title: 'Temporary order in your state', cta: 'Temporary orders explained',
-    inputs: [stateIn(), relIn()],
+    inputs: [stateIn(), relIn(1)],
     exemple: (v) => `Example for ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const f = fitOf(s, v);
-      if (f.route !== 'dv') return otherDates(s, f, 'the day you file');
+      if (f.route !== 'dv') return otherDates(s, f);
       return {
         head: [`Full hearing in ${s.name}`, hearingText(s)],
         rows: [
@@ -257,7 +258,10 @@ export function getSpec(kind: string, lang: string): MiniSpec {
   const spec = f(lang);
   if (!spec.inputs.some((i) => i.id === 'st')) return spec;
   // No state chosen yet: ask for it, never answer for a state the reader did not pick.
-  return { ...spec, exemple: (v) => (v.st ? (typeof spec.exemple === 'function' ? spec.exemple(v) : spec.exemple ?? '') : ''),
-    run: (v, t) => (v.st ? spec.run(v, t) : { head: ['Your answer', 'Choose your state above'], rows: [], note: danger, vide: true }) };
+  const relVide = (v: Record<string, number>) => spec.inputs.some((i) => i.id === 'rel' && i.def === 0) && !v.rel;
+  return { ...spec, exemple: (v) => (v.st && !relVide(v) ? (typeof spec.exemple === 'function' ? spec.exemple(v) : spec.exemple ?? '') : ''),
+    run: (v, t) => (!v.st ? { head: ['Your answer', 'Choose your state above'], rows: [], note: danger, vide: true }
+      : relVide(v) ? { head: ['Your answer', 'Choose who it is above'], rows: [], note: danger, vide: true }
+      : spec.run(v, t)) };
 }
 export const KINDS = Object.keys(SPECS);
