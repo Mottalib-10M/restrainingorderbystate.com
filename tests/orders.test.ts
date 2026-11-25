@@ -113,7 +113,7 @@ describe('mini tools', () => {
     expect(e.head[0]).toBe('A final order in Ohio can last');
     // The date tools follow the person: a neighbor in Ohio gets the stalking order's own law and term, the clerk for the date.
     const t = getSpec('timeline', 'en').run({ st: idx('OH'), rel: 5, m: 12, d: 1, y: 2026 });
-    expect(t.head[1]).toBe('The clerk gives you the date when you file'); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
+    expect(t.head[1]).toBe('December 1, 2026, the day you file'); expect(t.rows[0]).toEqual(['Full hearing', 'The clerk gives you the date when you file']); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
     expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).head[1]).toBe('Stalking protection order');
   });
   it('feeText never shows a negative fee', () => {

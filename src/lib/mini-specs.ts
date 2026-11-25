@@ -24,12 +24,13 @@ const fitOf = (s: ReturnType<typeof byIdx>, v: Record<string, number>) => orderF
 /** A long official stalking order name gets a plain title; the official name follows in the rows (testeurs naïfs du 2026-11-25). */
 const plain = (f: ReturnType<typeof orderFor>) => (f.route === 'other' && /stalk/i.test(f.name) && !/harass|peace/i.test(f.name) && f.name.length > 40 ? 'Stalking protection order' : f.name);
 /** Rows for a non-family order in the date tools: its own law, its own term, the clerk for the date. */
+// Testeurs naïfs du 2026-11-25 : en gros, ce qui est sûr (la protection peut commencer le jour du dépôt), l'audience en ligne.
 const otherDates = (s: ReturnType<typeof byIdx>, f: ReturnType<typeof orderFor>, start?: string) => ({
-  head: [f.route === 'none' ? `For this person in ${s.name}` : `Full hearing, ${plain(f).toLowerCase()} in ${s.name}`, f.route === 'none' ? 'No separate civil order' : 'The clerk gives you the date when you file'] as [string, string],
+  head: [f.route === 'none' ? `For this person in ${s.name}` : `${plain(f)} in ${s.name}: protection can start`, f.route === 'none' ? 'No separate civil order' : start ? `${start}, the day you file` : 'The day you file'] as [string, string],
   alert: f.route === 'none' ? `Report it to the police or ask the court clerk: ${s.name} has no separate civil order for this case.` : undefined,
   rows: f.route === 'none' ? [] : [
-    ...(start ? [['Temporary order', `Can start ${start}, the day you file`] as [string, string]] : []),
-    ['Order', f.name] as [string, string], ['Final order lasts', termText(f.finalMaxYears)] as [string, string],
+    ['Full hearing', 'The clerk gives you the date when you file'] as [string, string],
+    ['Name on the court form', f.name] as [string, string], ['Final order lasts', termText(f.finalMaxYears)] as [string, string],
   ],
   note: f.route === 'none' ? danger : read(s, f.statute),
 });
@@ -211,8 +212,8 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, 5);
       return {
-        head: [`Harassment by a non-family member in ${s.name}`, f.name],
-        rows: [['Filing fee', feeText(f)], ['Final order lasts', termText(f.finalMaxYears)], ['If it involves stalking or sexual assault', `$0 (${FED.vawa.cite})`]],
+        head: [`Harassment by a non-family member in ${s.name}`, plain(f)],
+        rows: [...(plain(f) !== f.name ? [['Name on the court form', f.name] as [string, string]] : []), ['Filing fee', feeText(f)], ['Final order lasts', termText(f.finalMaxYears)], ['If it involves stalking or sexual assault', `$0 (${FED.vawa.cite})`]],
         note: `${f.statute || 'No statute read for this case'}. Law checked on ${day(RETRIEVED)}.`,
       };
     },

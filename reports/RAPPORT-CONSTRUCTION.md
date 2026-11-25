@@ -25,7 +25,8 @@ Trois tours de trois testeurs neufs (Dana 45 ans CA, Jordan 24 ans TX, Margaret 
 | 5 | 6 · 7 · 6 → 6,3 | 6 · 6 · 5 → 5,7 | 7 · 7 · 7 → 7,0 |
 | 6 | 7 · 7 · 7 → 7,0 | 6 · 6 · 6 → 6,0 | 8 · 8 · 8 → 8,0 |
 | 7 | 7 · 7 · 6 → 6,7 | 7 · 6 · 6 → 6,3 | 8 · 8 · 7 → 7,7 |
-| 8 | en cours | | |
+| 8 | 7 · 7 · 6 → 6,7 | 6 · 7 · 6 → 6,3 | 7 · 8 · 7 → 7,3 |
+| 9 | en cours | | |
 
 Tours 4 à 6 (reprise du 2026-11-25 soir, git local du site, parcours scripté `reports/test-naif-2026-11-25-tour*/parcours.mjs` : le visiteur choisit Ohio + voisin sur l'accueil, puis on vérifie que les pages suivantes reprennent ses choix) :
 - État vide par défaut (« Choose your state ») et **retenu entre les pages** (localStorage `robs-state`, repli silencieux si le stockage est bloqué) ; la **personne** aussi (`robs-person`) ; une page d'État part de son État (plus de « Set by this page ») ; les outils des guides ne partent plus de la Californie.
