@@ -18,7 +18,7 @@ export default statePage({
 <p>Go to any police station. Officers contact a municipal court judge, who can issue a TRO remotely. The Family Part then schedules the final hearing. A TRO issued after hours is just as valid as one issued in court.</p>
 <h2>Weapons</h2>
 <p>A New Jersey TRO can order police to seize the defendant’s weapons and firearms permits, and an FRO bars the defendant from having them. ${h.a('violating-a-restraining-order', 'Violating a restraining order')} in New Jersey is contempt, a crime of the fourth degree or a disorderly persons offense depending on the facts.</p>`,
-  example: { kind: 'tro', title: 'New Jersey: TRO to final hearing', defaults: { st: idx('NJ') } },
+  example: { kind: 'tro', title: 'New Jersey: TRO to final hearing', defaults: { st: idx('NJ'), rel: 1 } },
   faqs: [
     { q: 'How long does a restraining order last in New Jersey?', a: 'A TRO lasts until the final hearing. A final restraining order has no end date: it stays in force until a judge dissolves it on a motion showing good cause, which the court weighs against your safety. You will be notified and can oppose the motion.', open: true },
     { q: 'Can I drop a restraining order in New Jersey?', a: 'You can ask the court to dismiss a TRO before the final hearing, or file a motion to dissolve an FRO. A judge must approve it, and often speaks with you first to make sure you are not being pressured. Talk with a domestic violence advocate before you decide.' },

@@ -24,5 +24,10 @@
     "interstate": { "url": "https://www.govinfo.gov/link/uscode/18/2262", "label": { "en": "18 U.S.C. § 2262, Interstate violation of protection order (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
     "guns": { "url": "https://www.govinfo.gov/link/uscode/18/922", "label": { "en": "18 U.S.C. § 922(g)(8), firearms and protection orders (U.S. Code, 2024 edition, govinfo)" }, "retrieved": "2026-11-25" },
     "hotline": { "url": "https://www.thehotline.org/", "label": { "en": "National Domestic Violence Hotline: phone, text and chat" }, "retrieved": "2026-11-25" }
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : chaque outil et mini-simulateur part de ces valeurs. m/d/y = date du dépôt (ou de l'ordre, outil date de fin), yrs = durée écrite sur l'ordre. L'État et la personne ne sont jamais des exemples : le lecteur les choisit (champs vides).",
+    "description": { "en": "Example for a petition filed on Dec 1, 2026 and a 1-year order" },
+    "valeurs": { "m": 12, "d": 1, "y": 2026, "yrs": 1 }
   }
 }

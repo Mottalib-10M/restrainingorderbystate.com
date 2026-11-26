@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { STATES, N_STATES, st, idx, byIdx, orderFor, expiry, addDays, hearingRange, termText, feeText, FED, HOTLINE, usualHearing, usualHearingSource, hearingText } from '../src/lib/engine/orders';
-import { getSpec, KINDS } from '../src/lib/mini-specs';
+import { getSpec, KINDS, CITE, sansCite } from '../src/lib/mini-specs';
 
 describe('state data', () => {
   it('has the 50 states and DC, each once', () => {
@@ -74,12 +74,12 @@ describe('mini tools', () => {
       const spec = getSpec(k, 'en');
       const base = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
       const hasSt = spec.inputs.some((i) => i.id === 'st');
-      // No state chosen yet (default 0): the tool asks for one, never answers for a state the reader did not pick.
-      if (hasSt) { const e = spec.run(base); expect(e.vide, k).toBe(true); expect(e.head[1], k).toBe('Choose your state above'); }
-      // No person chosen yet (finder, cost, no-contact): the tool asks for one too.
-      if (hasSt && spec.inputs.some((i) => i.id === 'rel' && i.def === 0)) expect(spec.run({ ...base, st: idx('TX') }).head[1], k).toBe('Choose who it is above');
-      expect(spec.run(hasSt ? { ...base, st: idx('TX'), rel: base.rel || 1 } : base).rows.length, k).toBeGreaterThan(0);
-      if (hasSt) for (const s of STATES) expect(() => spec.run({ ...base, st: idx(s.code) }), `${k} ${s.code}`).not.toThrow();
+      // No state or person chosen yet: empty choice (`choisir`, def 0); the trame asks for it (mini-etat `attente`)
+      // and never answers for a state the reader did not pick.
+      for (const i of spec.inputs.filter((n) => n.id === 'st' || (n.id === 'rel' && n.choisir))) { expect(i.def, `${k} ${i.id}`).toBe(0); expect(i.choisir, `${k} ${i.id}`).toBeTruthy(); }
+      if (hasSt) expect(spec.inputs.find((i) => i.id === 'st')!.remember, k).toBe('robs-state');
+      expect(spec.run(hasSt ? { ...base, st: idx('TX'), to: idx('CA'), rel: base.rel || 1, crim: base.crim || 1 } : base).rows.length, k).toBeGreaterThan(0);
+      if (hasSt) for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(() => spec.run({ ...base, st: idx(s.code), to: idx(s.code), rel: r, crim: 1 }), `${k} ${s.code}`).not.toThrow();
     }
   });
   it('an unread hearing deadline gives the usual range first, then the clerk, with its source', () => {
@@ -96,11 +96,11 @@ describe('mini tools', () => {
     expect(getSpec('timeline', 'en').run({ st: idx('OH'), m: 12, d: 1, y: 2026 }).head[1]).toBe('By December 15, 2026');
     // One statute per result: the Ohio stalking order cites its own law only.
     const oh = getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 });
-    expect(oh.note).toContain('2903.214'); expect(oh.note).not.toContain('3113.31');
+    expect(oh.sources).toContain('2903.214'); expect(oh.sources).not.toContain('3113.31');
     expect(hearingText(st('TX'))).toBe(`Within ${st('TX').hearingWithinDays} days`);
-    const out = getSpec('tro', 'en').run({ st: idx('NY') });
+    const out = getSpec('tro', 'en').run({ st: idx('NY'), rel: 1 });
     expect(out.head[1]).toMatch(/^Usually/);
-    expect(out.note).toContain(usualHearingSource());
+    expect(out.sources).toContain(usualHearingSource());
   });
   it('a neighbor who stalks is covered by a combined stalking order (Ohio, Texas)', () => {
     for (const c of ['OH', 'TX']) { const f = orderFor(st(c), 5); expect(f.route, c).toBe('other'); expect(f.name, c).toMatch(/stalk/i); }
@@ -111,10 +111,23 @@ describe('mini tools', () => {
     // No order yet: the end-date tool gives the length, not a made-up end date.
     const e = getSpec('expiry', 'en').run({ st: idx('OH'), have: 1, m: 6, d: 15, y: 2026, yrs: 1 });
     expect(e.head[0]).toBe('A final order in Ohio can last');
+    expect(getSpec('expiry', 'en').run({ st: idx('OH'), rel: 1, have: 1, m: 6, d: 15, y: 2026, yrs: 1 }).head[0]).toBe('A final order in Ohio can last');
     // The date tools follow the person: a neighbor in Ohio gets the stalking order's own law and term, the clerk for the date.
     const t = getSpec('timeline', 'en').run({ st: idx('OH'), rel: 5, m: 12, d: 1, y: 2026 });
-    expect(t.head[1]).toBe('December 1, 2026, the day you file'); expect(t.rows[0]).toEqual(['Full hearing', 'The clerk gives you the date when you file']); expect(t.note).toContain('2903.214'); expect(t.note).not.toContain('3113.31');
+    expect(t.head[1]).toBe('December 1, 2026, the day you file'); expect(t.rows[0]).toEqual(['Full hearing', 'The clerk gives you the date when you file']); expect(t.sources).toContain('2903.214'); expect(t.sources).not.toContain('3113.31');
     expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).head[1]).toBe('Stalking protection order');
+  });
+  it('no statute citation in a result line: citations are in « Sources » (check-simulateurs, trame 2026-11-25)', () => {
+    for (const k of KINDS) {
+      const spec = getSpec(k, 'en');
+      const base = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
+      for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) for (const have of [1, 2]) for (const crim of [1, 2]) {
+        const o = spec.run({ ...base, st: idx(s.code), to: idx(s.code), rel: r, have, crim });
+        const lignes = [...o.rows, ...(Array.isArray(o.details) ? o.details : [])].map(([l, x]) => `${l} ${x}`).join(' | ');
+        expect(lignes, `${k} ${s.code} ${r}`).not.toMatch(CITE);
+      }
+    }
+    expect(sansCite('Class A misdemeanor (A.R.S. § 13-2810): up to 6 months (§ 13-707)')).toEqual(['Class A misdemeanor: up to 6 months', ['A.R.S. § 13-2810', '§ 13-707']]);
   });
   it('feeText never shows a negative fee', () => {
     for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) expect(feeText(orderFor(s, r as 1))).not.toMatch(/-\$/);

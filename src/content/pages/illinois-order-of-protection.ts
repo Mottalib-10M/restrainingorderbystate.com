@@ -19,7 +19,7 @@ export default statePage({
 <p>The Act lists many remedies: stay away and no contact, exclusive possession of the home, temporary custody and parenting time, support, payment for losses, return of personal property and pets, a ban on firearms, and counseling. Check each one you need on the petition form.</p>
 <h2>Remote hearings and e-filing</h2>
 <p>Illinois courts accept petitions through e-filing and many hold emergency hearings by video, so you may not need to go to the courthouse. Ask the circuit clerk or a domestic violence advocate in your county. ${h.a('temporary-restraining-order', 'Temporary orders in other states')} follow different clocks.</p>`,
-  example: { kind: 'tro', title: 'Illinois: the emergency order and its hearing', defaults: { st: idx('IL') } },
+  example: { kind: 'tro', title: 'Illinois: the emergency order and its hearing', defaults: { st: idx('IL'), rel: 1 } },
   faqs: [
     { q: 'How long does an order of protection last in Illinois?', a: `An emergency order lasts until the hearing. A plenary order lasts ${finalText(S).toLowerCase()}, as set by the judge, or can be tied to a pending divorce or criminal case. You can ask the same court to extend it before it ends.`, open: true },
     { q: 'Who can get an order of protection in Illinois?', a: 'Family and household members, which Illinois defines widely: spouses and exes, relatives, people who live or lived together, people with a child in common, dating or engaged partners, and people with disabilities and their caregivers. Stalking and sexual assault by anyone else are covered by separate no-contact orders.' },

@@ -92,3 +92,31 @@ Non mesuré page par page dans le KP (pas fait dans ce lot). Fourchettes de l'é
 7. `captures.mjs` refuse un dossier non vide : prévoir le dossier neuf par défaut.
 8. `new-site.py` ajoute une ligne à `_trame/icones-drapeau.txt` (écriture dans `_trame/` hors du brief) ; registre §19.1 non tenable sous ce brief.
 9. Restes de brouillon des agents de recherche (g3 tools/, dl/, srv/) dans le scratchpad.
+
+## 2026-11-26 : factory du 25/11 et du 26/11 portée (BRIEF-PORTAGE-26), tour 11
+- Fusion trois voies (`git merge-file`) avec pour base le gabarit du site (`_trame/_template` au commit c30e997, d'où le
+  site est parti) et la trame actuelle (d706803). Copiés tels quels (site = base) : scripts check-*, Clamp, GuideLayout,
+  LegalIdentity, Sources, MentionExemple, MiniSimAutonome, kit, NumberField, Toggle, format ; nouveaux : Fond.astro,
+  mini-etat.ts, tests trame-2026-11-25/26. Conflits réglés : clamp.ts, libelles-trame.ts, test testeurs-naifs (trame :
+  elle contient déjà le correctif des citations US du site) ; MiniSim et mini-types = trame (mémoire « maison »
+  `memoriser` et « Forget them » du site retirés : la trame retient et efface elle-même) ; BaseLayout (data-nav-liens
+  text-white, Exit garde l'effacement de `robs-state`/`robs-person` + clés `-rapide`, Échap ×2, choix « Your state ») ;
+  params-2026.json : personnage d'exemple unique (dépôt le 1er déc. 2026, ordre d'un an).
+- Specs : État `choisir` + 6 boutons rapides (CA, TX, FL, NY, PA, IL), mémoire `robs-state` ; personne `choisir` (5 boutons)
+  partout, mémoire `robs-person` ; « arrested or charged? » en boutons ; État d'arrivée (interstate) vide ; lignes
+  secondaires en `details` ; TOUTES les citations de loi → repli « Sources » (aussi celles des données d'État, entre
+  parenthèses, via `sansCite` ; 7 lignes à citation dans la phrase → « Set in the law (Sources) ») ; test vitest qui le
+  vérifie sur 51 États × 5 personnes.
+- Pages d'État : `locked: ['st']` ; exemples du texte : leurs choix (État, personne) fixés par la page, chiffres modifiables.
+- Texte de fond replié (`<Fond>`) sur toutes les pages ; accueil : outil, encadré Safety first, résumé, liens des guides ;
+  cartes chiffrées retirées ; tableau des 51 juridictions dans le repli.
+- Menu par situation (exemple de REPORT-SITES) : « I am in danger now » · « A partner, ex or relative » · « A neighbor,
+  coworker or stranger » · « Cost and how long it lasts » · « I already have an order » + « Your state » ; libellés courts
+  sur la barre d'ordinateur (`court`, en-tête à 1 024 px), libellés complets sur téléphone, `sub` sur chaque rubrique.
+- check-simulateurs : doublons retirés (page violences conjugales : personne fixée ; exemple Floride → Géorgie).
+- package.json : `check:statique` / `check:navigateur` (sous verrou), `preview --host 127.0.0.1`.
+- Défaut de factory (1er passage de check-puis-captures, rc 1) : `_template/scripts/check-layout.mjs` l. 356 (contrôle 7,
+  hydratation) clique `main form input[inputmode="decimal"]` `.first()` sans filtrer les champs visibles ; depuis `<Fond>`
+  (texte de fond replié), le premier champ chiffré peut être dans un repli fermé (exemple de la page Californie) →
+  `locator.click` attend 30 s puis le script plante (TimeoutError), sans message de contrôle. Contourné dans le site :
+  jour et durée en listes (plus aucun champ chiffré), sans toucher au script.

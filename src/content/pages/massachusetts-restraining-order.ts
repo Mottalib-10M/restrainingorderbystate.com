@@ -18,7 +18,7 @@ export default statePage({
 <p>The district court is the most common choice. If you also have a divorce or custody case, the probate and family court can hear the 209A order together with it. You can file in the court for the area where you live, or where you lived before leaving to escape abuse.</p>
 <h2>After hours</h2>
 <p>Call the police. They contact the on-call judge, who can issue an emergency order by phone. Then go to the court on the next business day to file for the temporary order. ${h.a('emergency-protective-order', 'Emergency orders in other states')} last different lengths.</p>`,
-  example: { kind: 'expiry', title: 'A 209A order extended for one year', defaults: { st: idx('MA'), y: 2026, m: 5, d: 4, yrs: 1 } },
+  example: { kind: 'expiry', title: 'A 209A order extended for one year', defaults: { st: idx('MA'), have: 2, y: 2026, m: 5, d: 4, yrs: 1 } },
   faqs: [
     { q: 'How long does a restraining order last in Massachusetts?', a: `A temporary 209A order lasts until the hearing to extend, about ten court days later. An extended order usually lasts ${finalText(S).toLowerCase()}; you then return to court to extend it again, and after that the judge can make it permanent.`, open: true },
     { q: 'What is the difference between 209A and 258E?', a: 'A 209A abuse prevention order requires a family, household or substantive dating relationship. A 258E harassment prevention order covers anyone else and requires three or more acts of willful harassment, or a single act of sexual assault, stalking or similar conduct.' },

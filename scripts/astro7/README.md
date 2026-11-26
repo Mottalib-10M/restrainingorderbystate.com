@@ -45,7 +45,7 @@ Puis :
 npm audit                      # 0 attendu
 npm run build && cp -R dist "$T/dist-after"
 bash ~/Documents/GitHub/_trame/_template/scripts/astro7/compare.sh "$T/dist-before" "$T/dist-after"
-until mkdir ~/Documents/GitHub/.playwright.lock 2>/dev/null; do sleep 5; done; npm run check; rc=$?; rmdir ~/Documents/GitHub/.playwright.lock; echo rc=$rc
+~/Documents/GitHub/_trame/avec-verrou-playwright.sh npm run check; rc=$?; echo rc=$rc
 python3 ~/Documents/GitHub/_trame/_template/scripts/check-motcle.py dist
 git add astro.config.mjs package.json package-lock.json
 git -c user.name="Radif Partners" -c user.email="amradif@gmail.com" commit -m "Dépendances : Astro 7 …" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

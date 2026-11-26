@@ -18,7 +18,7 @@ export default statePage({
 <p>Georgia superior courts use uniform petition and order forms. The clerk’s office gives them for free, and most counties have a domestic violence advocate at the courthouse. A family violence order can also set temporary custody, child support and use of the home.</p>
 <h2>Out-of-state respondents</h2>
 <p>If the other person lives outside Georgia, you can file in your own county. The order then follows you to other states under federal law; ${h.a('order-of-protection', 'orders across state lines')} explains how.</p>`,
-  example: { kind: 'expiry', title: 'A Georgia order granted for twelve months', defaults: { st: idx('GA'), y: 2026, m: 3, d: 18, yrs: 1 } },
+  example: { kind: 'expiry', title: 'A Georgia order granted for twelve months', defaults: { st: idx('GA'), have: 2, y: 2026, m: 3, d: 18, yrs: 1 } },
   faqs: [
     { q: 'How long does a protective order last in Georgia?', a: `${finalText(S)} for the first final order. On a motion, the court can convert it to a three-year or permanent order after a hearing. An ex parte TPO lasts until the hearing. Mark the end date and ask for conversion in time.`, open: true },
     { q: 'Can I get a protective order against someone I dated in Georgia?', a: 'Yes. Since 2021, Georgia has a dating violence protective order for people in a dating relationship, filed in superior court like the family violence order. If the person was never a partner, a stalking protective order may fit, with the same filing steps.' },
