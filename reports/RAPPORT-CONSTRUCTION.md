@@ -1,4 +1,4 @@
-# Rapport de construction — restrainingorderbystate.com (site n° 4, 2026-11-25)
+# Rapport de construction — restrainingorderbystate.com (site n° 4) — VALIDÉ au tour 11 (2026-11-26, factory corrigée portée)
 
 ## Domaine
 Préféré : **restrainingorderbystate.com** (requête tête + promesse « by state », nom du dossier). Autres : protectiveorderbystate.com, orderofprotectionbystate.com. Tous LIBRE, passé vierge, .com ouvert (`reports/DOMAINES.md`).
@@ -120,3 +120,18 @@ Non mesuré page par page dans le KP (pas fait dans ce lot). Fourchettes de l'é
   (texte de fond replié), le premier champ chiffré peut être dans un repli fermé (exemple de la page Californie) →
   `locator.click` attend 30 s puis le script plante (TimeoutError), sans message de contrôle. Contourné dans le site :
   jour et durée en listes (plus aucun champ chiffré), sans toucher au script.
+- Passages de check-puis-captures : 1 (check-layout plante, champ chiffré dans un repli, défaut ci-dessus) ; 2 (en-tête
+  trop plein de 62 px à 1 024 px : libellés courts raccourcis) ; 3 (premier écran : intros CA, violences conjugales et
+  Texas raccourcies, faits inchangés) ; 4 : rc 0 (navigateur + captures sous le verrou, statique à 0 lancé à part sur le
+  même code). Commit testé 578900b.
+- **Tour 11** (`reports/test-naif-2026-11-26-tour11`) : un cas `--neuf` par persona (07 Dana, Californie + ex-mari ;
+  08 Jordan, page Texas + « Someone I dated » ; 09 Margaret, page harcèlement + Ohio). Notes 8/7/8 · 8/8/8 · 7/8/7 →
+  **7,7 / 7,7 / 7,7** (tour 10 : 6,7 / 6,3 / 7,7). `check-test-naif.py` : 0 défaut → **VALIDÉ**.
+- Reste (synthèse du tour 11, pistes non faites pour garder la version testée) : phrase « despite its name » sous l'ordre
+  ohioen anti-stalking (à rédiger sur Ohio Rev. Code § 2903.214) ; texte de fond qui ne suit pas l'État choisi ; étape
+  suivante sous les résultats non conjugaux ; ligne VAWA redondante quand le prix est déjà $0 ; jargon du texte replié ;
+  Tex. Code Crim. Proc. art. 7B.007 toujours à vérifier ; reste avant mise en ligne inchangé (sources injoignables, États
+  non lus, volumes KP, images OG, domaine).
+- Défauts de factory vus : check-layout.mjs l. 356 (ci-dessus) ; deux replis à la suite (Clamp « Read the rest of this
+  answer » puis Fond « Read the full explanation ») jugés en doublon par 2 testeurs sur 3 ; check-puis-captures relance
+  check:statique (~55 min, check-sources) à chaque passage ; file du verrou Playwright ~1 h par passage.

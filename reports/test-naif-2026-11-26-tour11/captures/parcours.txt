@@ -1,0 +1,20 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/how-to-get-a-restraining-order/ (gestes : cliquer=#calculator [data-rapide])
+03 même page, replis ouverts (« 03-en-how-to-get-a-restraining-order-calcul-replis-… »)
+04 /en/restraining-order-cost/
+04 même page, replis ouverts (« 04-en-restraining-order-cost-replis-… »)
+05 /en/texas-protective-order/
+05 même page, replis ouverts (« 05-en-texas-protective-order-replis-… »)
+06 /en/civil-harassment-restraining-order/
+06 même page, replis ouverts (« 06-en-civil-harassment-restraining-order-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /en/ (gestes : choisir=#home-finder-st=5 · cliquer=#calculator [data-boutons] button:nth-child(1))
+07 même page, replis ouverts (« 07-en-5-calculator-data-boutons-button-nth--replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/texas-protective-order/ (gestes : cliquer=#calculator [data-boutons] button:nth-child(2))
+08 même page, replis ouverts (« 08-en-texas-protective-order-calculator-dat-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/civil-harassment-restraining-order/ (gestes : choisir=#calc-harassment-st=36)
+09 même page, replis ouverts (« 09-en-civil-harassment-restraining-order-36-replis-… »)
