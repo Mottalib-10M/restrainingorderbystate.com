@@ -1,4 +1,4 @@
-# Rapport de construction — restrainingorderbystate.com (site n° 4) — VALIDÉ au tour 11 (2026-11-26, factory corrigée portée)
+# Rapport de construction — restrainingorderbystate.com (site n° 4) — VALIDÉ au tour 12 (2026-11-27, factory du 27/11 portée)
 
 ## Domaine
 Préféré : **restrainingorderbystate.com** (requête tête + promesse « by state », nom du dossier). Autres : protectiveorderbystate.com, orderofprotectionbystate.com. Tous LIBRE, passé vierge, .com ouvert (`reports/DOMAINES.md`).
@@ -135,3 +135,30 @@ Non mesuré page par page dans le KP (pas fait dans ce lot). Fourchettes de l'é
 - Défauts de factory vus : check-layout.mjs l. 356 (ci-dessus) ; deux replis à la suite (Clamp « Read the rest of this
   answer » puis Fond « Read the full explanation ») jugés en doublon par 2 testeurs sur 3 ; check-puis-captures relance
   check:statique (~55 min, check-sources) à chaque passage ; file du verrou Playwright ~1 h par passage.
+
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5, D6), tour 12
+- Fusion trois voies en une fois : base = `_trame/_template` au commit d706803 (factory portée le 26/11), trame =
+  d176c91 puis eb57ea2 (D6). Conflits : PageLayout (prop `hero` de la trame prise), mini-specs (`getSpec` mémoïsé qui
+  garde `nettoyer`, `KINDS` devenu fonction, orders.test.ts adapté). package.json : tsc, check-charte,
+  check-reste-autre-site, relever-statique. astro.config : `lastmod` en chaîne ISO (tsc).
+- Specs : `ensuite` sous chaque résultat (dépôt au tribunal du comté et lien « How to file », police quand aucun ordre
+  civil, demande de dispense de frais quand l'ordre est payant, renouvellement avant la date de fin, 911 après une
+  violation, procureur pour l'ordre pénal) ; alertes et notes qui disaient déjà l'étape suivante déplacées (allègement) ;
+  `dateExemple` (date du jour) sur l'outil de calendrier. Pas de `reponse` (aucun outil à verdict), pas d'`<Exemple>`
+  (aucun texte d'exemple chiffré sous l'outil : les exemples sont des outils dans le texte replié), 27d vert sans
+  `lignesLibres`.
+- Reproches du tour 11 traités : ligne VAWA « $0 » masquée quand le frais est déjà $0 ; texte de la page harcèlement
+  sans la Californie, outil d'exemple qui reprend l'État retenu ; Ohio « Despite its name » d'après Ohio Rev. Code
+  § 2903.214(C)(1) lu (copie archivée du 2026-10-09, `reports/sources-2026-11-27/`) ; Texas ch. 7B : art. 7B.007(a)
+  lu le 2026-11-27, « No end date » remplacé par « For life or a shorter period the judge writes; 2 years if the order
+  states no period » (`term`, `fitTerm`) ; deux replis à la suite : libellé Fond du correctif C.
+- check-simulateurs (correctif C, citations insensibles à la casse) : « art. 17.292 » restait dans un résultat ;
+  `CITE` du site accepte « art. » en minuscule.
+- Navigateur + captures : passage 1 rc 1 (gestes `[data-choix=1]` refusés par Playwright : sélecteur CSS invalide sans
+  guillemets), passage 2 rc 0 avec `[data-choix="1"]`. Commit testé 462e7d0.
+- **Tour 12** (`reports/test-naif-2026-11-27-tour12`) : 8/8/8 · 8/8/7 · 7/8/7 → **7,7 / 8,0 / 7,3** (tour 11 :
+  7,7 / 7,7 / 7,7).
+- Défauts de factory : `_trame/test-naif/PROMPT-TESTEURS-MODELE.md` et en-tête de captures.mjs donnent
+  `[data-choix=13]` (sélecteur invalide quand la valeur commence par un chiffre : écrire `[data-choix="13"]`) ;
+  césure dans les lignes du résultat (« oth-er », « vio-lence ») ; lien de l'étape suivante en double avec le `cta`
+  de la spec quand ils mènent à la même page ; `lot-testeur-K.txt` met le cas du testeur en fin de lot, pas en tête.

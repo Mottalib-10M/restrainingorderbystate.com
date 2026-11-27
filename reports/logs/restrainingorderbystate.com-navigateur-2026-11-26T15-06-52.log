@@ -1,0 +1,33 @@
+
+> restrainingorderbystate.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('main form input[inputmode="decimal"]').first()[22m
+[2m    - locator resolved to <input value="2" type="text" data-max="31" placeholder="0" id="b1-expiry-d" inputmode="decimal" class="tabular-nums w-full rounded-lg border border-navy-300 bg-white h-12 px-4  text-right text-lg text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20"/>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at run (/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/scripts/check-layout.mjs:356:38)
+    at async hydration (/Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/scripts/check-layout.mjs:362:13)
+    at async file:///Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/scripts/check-layout.mjs:432:42 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.4

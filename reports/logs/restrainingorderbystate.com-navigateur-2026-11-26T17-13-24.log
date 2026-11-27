@@ -1,0 +1,14 @@
+
+> restrainingorderbystate.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 29 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 29 page(s) du sitemap, 0 défaut(s)
+✗ /en/california-restraining-order/
+   - ordinateur : premier champ à 463 px (limite 461)
+✗ /en/domestic-violence-restraining-order/
+   - ordinateur : premier champ à 463 px (limite 461)
+✗ /en/texas-protective-order/
+   - ordinateur : premier champ à 510 px (limite 461)
+   - téléphone : premier champ à 824 px, hors du premier écran (844)
+check-premier-ecran : 3 page(s) fautive(s) sur 27 page(s) à simulateur (29 pages lues)

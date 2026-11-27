@@ -1,0 +1,17 @@
+1/3 check:statique : déjà vert sur ce code (462e7d0), sauté (--sans-statique)
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright : toujours en attente (25 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/reports/logs/restrainingorderbystate.com-navigateur-2026-11-27T18-15-05.log
+port libre : 60969
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/reports/logs/restrainingorderbystate.com-captures-2026-11-27T18-15-05.log
+captures : / → /en/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-en-how-to-get-a-restraining-order-replis, 04-en-restraining-order-cost-replis, 05-en-texas-protective-order-replis, 06-en-civil-harassment-restraining-order-replis, 07-en-5-1, 07-en-5-1-replis, 08-en-texas-protective-order-2-replis, 09-en-civil-harassment-restraining-order-36-replis
+découpe : 82 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 20 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/reports/test-naif-2026-11-27-tour12/captures · en-US America/New_York · erreurs JS : 0
+rc=0

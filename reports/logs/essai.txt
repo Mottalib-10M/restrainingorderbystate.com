@@ -1,0 +1,54 @@
+AL File the petition at the Court of the county where the plaintiff or defendant lives, where the plaintiff is temporarily staying to avoid abuse, where the abuse occurred, or where a civil case between the parties is pending: the judge can sign a temporary order the day you file.
+AK File the petition at the District court or superior court: the judge can sign a temporary order the day you file.
+AZ File the petition at the Magistrate, justice of the peace or superior court judge: the judge can sign a temporary order the day you file.
+AR File the petition at the your county court (ask the clerk which one): the judge can sign a temporary order the day you file.
+CA File the petition at the Superior Court of California: the judge can sign a temporary order the day you file.
+CO File the petition at the Court in any county where the incident occurred or where a party lives or works: the judge can sign a temporary order the day you file.
+CT File the petition at the Superior Court: the judge can sign a temporary order the day you file.
+DE File the petition at the Family Court: the judge can sign a temporary order the day you file.
+DC File the petition at the D.C: the judge can sign a temporary order the day you file.
+FL File the petition at the Circuit court: the judge can sign a temporary order the day you file.
+GA File the petition at the Superior Court of the county: the judge can sign a temporary order the day you file.
+HI File the petition at the Family Court: the judge can sign a temporary order the day you file.
+ID File the petition at the District court: the judge can sign a temporary order the day you file.
+IL File the petition at the Circuit Court of the county: the judge can sign a temporary order the day you file.
+IN File the petition at the Court in the county: the judge can sign a temporary order the day you file.
+IA File the petition at the District Court: the judge can sign a temporary order the day you file.
+KS File the petition at the District Court: the judge can sign a temporary order the day you file.
+KY File the petition at the District Court or Circuit Court: the judge can sign a temporary order the day you file.
+LA File the petition at the Any court empowered to hear family or juvenile matters: the judge can sign a temporary order the day you file.
+ME File the petition at the District Court: the judge can sign a temporary order the day you file.
+MD File the petition at the District Court or circuit court: the judge can sign a temporary order the day you file.
+MA File the petition at the District Court, Boston Municipal Court, Probate and Family Court or Superior Court: the judge can sign a temporary order the day you file.
+MI File the petition at the Circuit Court: the judge can sign a temporary order the day you file.
+MN File the petition at the District Court of the county: the judge can sign a temporary order the day you file.
+MS File the petition at the your county court (ask the clerk which one): the judge can sign a temporary order the day you file.
+MO File the petition at the Circuit Court: the judge can sign a temporary order the day you file.
+MT File the petition at the District, justice's, municipal or city court: the judge can sign a temporary order the day you file.
+NE File the petition at the District Court clerk: the judge can sign a temporary order the day you file.
+NV File the petition at the District Court: the judge can sign a temporary order the day you file.
+NH File the petition at the Circuit Court - Family Division: the judge can sign a temporary order the day you file.
+NJ File the petition at the Superior Court, Chancery Division, Family Part: the judge can sign a temporary order the day you file.
+NM File the petition at the District court of the judicial district where the alleged victim resides or is found: the judge can sign a temporary order the day you file.
+NY File the petition at the Family Court: the judge can sign a temporary order the day you file.
+NC File the petition at the District court division of the General Court of Justice: the judge can sign a temporary order the day you file.
+ND File the petition at the District court: the judge can sign a temporary order the day you file.
+OH File the petition at the Domestic relations division of the court of common pleas: the judge can sign a temporary order the day you file.
+OK File the petition at the District court of the county where the victim resides, the defendant resides or the abuse occurred: the judge can sign a temporary order the day you file.
+OR File the petition at the Circuit court of the county where the petitioner resides, the respondent resides or the abuse occurred: the judge can sign a temporary order the day you file.
+PA File the petition at the Court of common pleas of the county: the judge can sign a temporary order the day you file.
+RI File the petition at the Family Court of the county where the plaintiff resides: the judge can sign a temporary order the day you file.
+SC File the petition at the Family Court of the county: the judge can sign a temporary order the day you file.
+SD File the petition at the Circuit court, or a magistrate court with a magistrate judge presiding: the judge can sign a temporary order the day you file.
+TN File the petition at the your county court (ask the clerk which one): the judge can sign a temporary order the day you file.
+TX File the petition at the District court, county court at law or constitutional county court: the judge can sign a temporary order the day you file.
+UT File the petition at the District court of the county where either party resides: the judge can sign a temporary order the day you file.
+VT File the petition at the Family Division of the Superior Court: the judge can sign a temporary order the day you file.
+VA File the petition at the Juvenile and Domestic Relations District Court: the judge can sign a temporary order the day you file.
+WA File the petition at the Superior court or district court: the judge can sign a temporary order the day you file.
+WV File the petition at the Petition filed in magistrate court: the judge can sign a temporary order the day you file.
+WI File the petition at the your county court (ask the clerk which one): the judge can sign a temporary order the day you file.
+WY File the petition at the Circuit court: the judge can sign a temporary order the day you file.
+{"head":["Harassment by a non-family member in Ohio","Stalking protection order"],"alert":"Despite its name, this order does not need a sexual offense: stalking alone (menacing by stalking) is enough.","rows":[["Name on the court form","Civil Stalking / Sexually Oriented Offense Protection Order"],["Filing fee","$0"],["Final order lasts","Up to 5 years"]],"sources":"Ohio Rev. Code § 2903.214. Law checked on November 25, 2026.","ensuite":{"texte":"File the petition at your county court in Ohio: the clerk tells you which division and gives you the forms.","lien":["How to file, step by step →","/en/how-to-get-a-restraining-order/"]}}
+{"head":["Harassment by a non-family member in California","Civil Harassment Restraining Order"],"rows":[["Filing fee","Set by the county: ask the clerk"],["Final order lasts","Up to 5 years"],["If it involves stalking or sexual assault","$0"]],"sources":"Cal. Code Civ. Proc. § 527.6. Law checked on November 25, 2026. Also cited: 34 U.S.C. § 10450.","ensuite":{"texte":"File the petition at your county court in California: the clerk tells you which division and gives you the forms.","lien":["How to file, step by step →","/en/how-to-get-a-restraining-order/"]}}
+{"head":["Harassment by a non-family member in Texas","Stalking protection order"],"rows":[["Name on the court form","Protective Order for victims of sexual assault or abuse, indecent assault, stalking, or trafficking"],["Filing fee","$0"],["Final order lasts","For life or a shorter period the judge writes; 2 years if the order states no period"]],"sources":"Tex. Code Crim. Proc. ch. 7B, subch. A (arts. 7B.001-7B.008). Law checked on November 25, 2026.","ensuite":{"texte":"File the petition at your county court in Texas: the clerk tells you which division and gives you the forms.","lien":["How to file, step by step →","/en/how-to-get-a-restraining-order/"]}}

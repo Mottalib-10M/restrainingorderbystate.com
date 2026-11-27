@@ -1,0 +1,163 @@
+
+> restrainingorderbystate.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> restrainingorderbystate.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+17:16:51 [types] Generated 23ms
+17:16:51 [build] output: "static"
+17:16:51 [build] mode: "static"
+17:16:51 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com/dist/
+17:16:51 [build] Collecting build info...
+17:16:51 [build] ✓ Completed in 39ms.
+17:16:51 [build] Building static entrypoints...
+17:16:52 [vite] ✓ built in 1.09s
+17:16:53 [vite] ✓ built in 550ms
+17:16:53 [build] Rearranging server assets...
+
+ generating static routes 
+17:16:53   ├─ /404.html (+12ms) 
+17:16:53   ├─ /embed/protective-order-finder/index.html (+14ms) 
+17:16:53   ├─ /en/about/index.html (+7ms) 
+17:16:53   ├─ /en/contact/index.html (+4ms) 
+17:16:53   ├─ /en/cookies/index.html (+4ms) 
+17:16:53   ├─ /en/editorial-policy/index.html (+4ms) 
+17:16:53   ├─ /en/legal-notice/index.html (+3ms) 
+17:16:53   ├─ /en/method/index.html (+5ms) 
+17:16:53   ├─ /en/privacy/index.html (+4ms) 
+17:16:53   ├─ /en/widget/index.html (+3ms) 
+17:16:53   ├─ /en/index.html (+10ms) 
+17:16:53   ├─ /en/how-to-get-a-restraining-order/index.html (+7ms) 
+17:16:53   ├─ /en/temporary-restraining-order/index.html (+6ms) 
+17:16:53   ├─ /en/how-long-does-a-restraining-order-last/index.html (+5ms) 
+17:16:53   ├─ /en/restraining-order-cost/index.html (+4ms) 
+17:16:53   ├─ /en/domestic-violence-restraining-order/index.html (+6ms) 
+17:16:53   ├─ /en/civil-harassment-restraining-order/index.html (+4ms) 
+17:16:53   ├─ /en/no-contact-order/index.html (+4ms) 
+17:16:53   ├─ /en/emergency-protective-order/index.html (+5ms) 
+17:16:53   ├─ /en/violating-a-restraining-order/index.html (+4ms) 
+17:16:53   ├─ /en/order-of-protection/index.html (+4ms) 
+17:16:53   ├─ /en/california-restraining-order/index.html (+5ms) 
+17:16:53   ├─ /en/texas-protective-order/index.html (+3ms) 
+17:16:53   ├─ /en/new-york-order-of-protection/index.html (+3ms) 
+17:16:53   ├─ /en/florida-restraining-order/index.html (+3ms) 
+17:16:53   ├─ /en/pennsylvania-pfa-order/index.html (+3ms) 
+17:16:53   ├─ /en/illinois-order-of-protection/index.html (+4ms) 
+17:16:53   ├─ /en/ohio-protection-order/index.html (+3ms) 
+17:16:53   ├─ /en/georgia-protective-order/index.html (+3ms) 
+17:16:53   ├─ /en/north-carolina-protective-order/index.html (+3ms) 
+17:16:53   ├─ /en/michigan-ppo/index.html (+3ms) 
+17:16:53   ├─ /en/new-jersey-restraining-order/index.html (+4ms) 
+17:16:53   ├─ /en/arizona-order-of-protection/index.html (+3ms) 
+17:16:53   ├─ /en/washington-protection-order/index.html (+3ms) 
+17:16:53   ├─ /en/virginia-protective-order/index.html (+3ms) 
+17:16:53   ├─ /en/massachusetts-restraining-order/index.html (+3ms) 
+17:16:53   ├─ /en/peace-order/index.html (+3ms) 
+17:16:53   ├─ /llms.txt (+1ms) 
+17:16:53   ├─ /index.html (+5ms) 
+17:16:53 ✓ Completed in 219ms.
+
+17:16:53 [build] ✓ Completed in 1.90s.
+17:16:53 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+17:16:53 [build] 38 page(s) built in 1.96s
+17:16:53 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 29 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/restrainingorderbystate.com
+
+
+ Test Files  5 passed (5)
+      Tests  104 passed (104)
+   Start at  17:16:54
+   Duration  1.47s (transform 1.03s, setup 0ms, import 1.39s, tests 1.38s, environment 0ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 29 pages indexables, 0 à corriger
+
+. : 29 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 37 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 41 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 301 source(s), 0 morte(s), 24 injoignable(s), 24 bloquée(s) aux robots
+  ~ connexion https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2950  (serveur en panne ? à revérifier)
+  ~ connexion https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2950a  (serveur en panne ? à revérifier)
+  ~ connexion https://domesticviolence.nmcourts.gov/court-process-orders-of-protection/  (serveur en panne ? à revérifier)
+  ~ connexion https://legislature.idaho.gov/statutesrules/idstat/Title39/T39CH63/  (serveur en panne ? à revérifier)
+  ~ connexion https://www.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=2100&ChapterID=59  (serveur en panne ? à revérifier)
+  ~ connexion https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter209A  (serveur en panne ? à revérifier)
+  ~ connexion https://nebraskalegislature.gov/laws/statutes.php?statute=42-924  (serveur en panne ? à revérifier)
+  ~ connexion https://codes.ohio.gov/ohio-revised-code/section-3113.31  (serveur en panne ? à revérifier)
+  ~ connexion https://www.supremecourt.ohio.gov/courts/services-to-courts/domestic-violence-program/  (serveur en panne ? à revérifier)
+  ~ connexion https://www.oregonlegislature.gov/bills_laws/ors/ors107.html  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-3.htm  (serveur en panne ? à revérifier)
+  ~ connexion https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleIII/Chapter258E  (serveur en panne ? à revérifier)
+  ~ connexion https://codes.ohio.gov/ohio-revised-code/section-2903.214  (serveur en panne ? à revérifier)
+  ~ connexion https://www.oregonlegislature.gov/bills_laws/ors/ors030.html  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE11/11-37.2/11-37.2-2.htm  (serveur en panne ? à revérifier)
+  ~ connexion https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter209A/Section7  (serveur en panne ? à revérifier)
+  ~ connexion https://codes.ohio.gov/ohio-revised-code/section-2919.27  (serveur en panne ? à revérifier)
+  ~ connexion https://www.oregonlegislature.gov/bills_laws/ors/ors163.html  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-4.htm  (serveur en panne ? à revérifier)
+  ~ connexion https://www.oregonlegislature.gov/bills_laws/ors/ors033.html  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-1.htm  (serveur en panne ? à revérifier)
+  ~ connexion https://www.oregonlegislature.gov/bills_laws/ors/ors133.html  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-2.htm  (serveur en panne ? à revérifier)
+  ~ connexion https://webserver.rilegislature.gov/Statutes/TITLE8/8-8.1/8-8.1-3.htm  (serveur en panne ? à revérifier)
+  ? 403 https://www.azcourts.gov/domesticviolencelaw  (à vérifier à la main)
+  ? 403 https://www.dccourts.gov/superior-court/superior-court-divisions/domestic-violence-division/get-a-protection-order  (à vérifier à la main)
+  ? 403 https://www.dccourts.gov/sites/default/files/matters-docs/IFOA-2021-Amendments-FAQs-CPO_Final.pdf  (à vérifier à la main)
+  ? 403 https://www.dccourts.gov/sites/default/files/matters-docs/IFOA-2021-Amendments-FAQs-ASO_Final.pdf  (à vérifier à la main)
+  ? 403 https://www.mdcourts.gov/legalhelp/domesticviolence  (à vérifier à la main)
+  ? 403 https://www.mdcourts.gov/legalhelp/peaceorders  (à vérifier à la main)
+  ? 403 https://www.mdcourts.gov/sites/default/files/court-forms/dca109bls.pdf  (à vérifier à la main)
+  ? 403 https://www.mncourts.gov/Help-Topics/Domestic-Abuse.aspx  (à vérifier à la main)
+  ? 403 https://www.leg.state.nv.us/NRS/NRS-033.html  (à vérifier à la main)
+  ? 403 https://gc.nh.gov/rsa/html/XII/173-B/173-B-mrg.htm  (à vérifier à la main)
+  ? 403 https://www.njcourts.gov/self-help/domestic-violence  (à vérifier à la main)
+  ? 403 https://www.njcourts.gov/sites/default/files/courts/family/dvprcman.pdf  (à vérifier à la main)
+  ? 403 https://www.njcourts.gov/sites/default/files/forms/13187_VASPA_brochure.pdf  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/FCT/812  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/FCT/846-A  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/FCT/828  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/FCT/842  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/PEN/215.50  (à vérifier à la main)
+  ? 403 https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50B.html  (à vérifier à la main)
+  ? 403 https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_50C.html  (à vérifier à la main)
+  ? 403 https://www.nccourts.gov/help-topics/domestic-violence  (à vérifier à la main)
+  ? 403 https://www.pacourts.us/learn/protection-orders  (à vérifier à la main)
+  ? 403 https://publications.tnsosfiles.com/acts/114/pub/pc0062.pdf  (à vérifier à la main)
+  ? 403 https://www.txcourts.gov/rules-forms/standardized-protective-order-forms/  (à vérifier à la main)
+   (avertissement) /en/california-restraining-order/ : liste courte réglée d'avance (b1-expiry-have) dans « expiry » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/georgia-protective-order/ : liste courte réglée d'avance (b1-expiry-have) dans « expiry » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/how-long-does-a-restraining-order-last/ : liste courte réglée d'avance (calc-expiry-have) dans « expiry » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/massachusetts-restraining-order/ : liste courte réglée d'avance (b1-expiry-have) dans « expiry » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/peace-order/ : liste courte réglée d'avance (calc-peace-rel) dans « peace » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 27 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 29 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (39 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 37 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : poabystate.com (build local) (36 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 4 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 314 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/27 page(s) où le terme-clé du titre manque {}
+rc=0
