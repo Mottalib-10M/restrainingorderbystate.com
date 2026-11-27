@@ -9,3 +9,6 @@ Montana links: leg.mt.gov paths unpadded by the researcher (title_0040 for title
 ## 2026-11-25 (tour 4 des testeurs naïfs)
 - `hearingCourtDays` (OH, MA, PA) : le délai d'audience est compté en jours ouvrés du tribunal, d'après les notes de lecture : Ohio R.C. 3113.31(D)(2)(a) « 10 court days », Mass. G.L. c. 209A § 4 « 10 court business days », 23 Pa.C.S. § 6107(a) « 10 business days ».
 - `hearingUsualDays` / `hearingUsualSource` (CA) : aucun délai légal lu (Fam. Code § 242 inaccessible) ; la fiche officielle DV-500-INFO (lue, rev. 1er janv. 2025) dit « usually about three weeks after filing » : affiché comme durée usuelle, jamais comme délai légal.
+
+## 2026-11-27 (portage factory D, reproche du tour 11)
+- TX, ordre du ch. 7B (agression sexuelle, harcèlement obsessionnel, traite) : `finalMaxYears` 0 (« No end date ») remplacé par `term` lu dans Tex. Code Crim. Proc. art. 7B.007(a) (tcss.legis.texas.gov, lu le 2026-11-27, copie `reports/sources-2026-11-27/CR.7B.htm`) : « may be effective for the duration of the lives of the offender and victim or for any shorter period stated in the order. If a period is not stated in the order, the order is effective until the second anniversary ». Corrigé directement dans `src/data/states.json` (comme les corrections du 25/11 : relancer build-states.py perdrait `hearingUsualDays` et `hearingCourtDays`).

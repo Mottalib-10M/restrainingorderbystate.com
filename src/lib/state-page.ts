@@ -1,5 +1,5 @@
 /** Shared pieces of a state page: the facts table, the neighbors, the sources. Every value from the engine. */
-import { st, idx, orderFor, feeText, termText, hearingText, RETRIEVED, FED, finalText } from './engine/orders';
+import { st, idx, orderFor, feeText, fitTerm, termText, hearingText, RETRIEVED, FED, finalText } from './engine/orders';
 import { day } from './fmt';
 import type { Helpers } from './page-types';
 import { definePage, type PageDef, type FAQ } from './page-types';
@@ -48,7 +48,7 @@ export const lockedState = (code: string) => ({ tool: 'finder', toolDefaults: { 
 /** Table: which order for which person, in one state. */
 export function routesTable(h: Helpers, code: string) {
   const s = st(code);
-  return h.table(['The person', 'Order', 'Fee', 'Final order'], RELATIONS.map((r) => { const f = orderFor(s, r.value as Relation); return [r.label, f.route === 'none' ? 'No civil order read' : f.name, feeText(f), f.route === 'none' ? '–' : termText(f.finalMaxYears)]; }), `${s.name}: which order for which person`, ['l', 'l', 'r', 'l']);
+  return h.table(['The person', 'Order', 'Fee', 'Final order'], RELATIONS.map((r) => { const f = orderFor(s, r.value as Relation); return [r.label, f.route === 'none' ? 'No civil order read' : f.name, feeText(f), f.route === 'none' ? '–' : fitTerm(f)]; }), `${s.name}: which order for which person`, ['l', 'l', 'r', 'l']);
 }
 interface StateCfg {
   code: string; slug: string; order: number; nav: string; card: string; title: string; description: string; h1: string;

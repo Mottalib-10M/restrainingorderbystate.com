@@ -3052,7 +3052,8 @@
      "url": "https://statutes.capitol.texas.gov/Docs/CR/htm/CR.7B.htm",
      "fee": 0,
      "feeNote": "Art. 7B.008 applies Family Code Title 4 where applicable, which includes the no-fee rule of Fam. Code § 81.002. No fee section in ch. 7B itself.",
-     "finalMaxYears": 0,
+     "finalMaxYears": null,
+     "term": "For life or a shorter period the judge writes; 2 years if the order states no period",
      "kind": "sexual",
      "nameFull": "Protective Order for victims of sexual assault or abuse, indecent assault, stalking, or trafficking (and certain burglaries)"
     }

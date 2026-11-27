@@ -70,7 +70,7 @@ describe('federal and hotline constants', () => {
 
 describe('mini tools', () => {
   it('every tool runs on its defaults and on every state', () => {
-    for (const k of KINDS) {
+    for (const k of KINDS()) {
       const spec = getSpec(k, 'en');
       const base = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
       const hasSt = spec.inputs.some((i) => i.id === 'st');
@@ -118,7 +118,7 @@ describe('mini tools', () => {
     expect(getSpec('finder', 'en').run({ st: idx('OH'), rel: 5 }).head[1]).toBe('Stalking protection order');
   });
   it('no statute citation in a result line: citations are in « Sources » (check-simulateurs, trame 2026-11-25)', () => {
-    for (const k of KINDS) {
+    for (const k of KINDS()) {
       const spec = getSpec(k, 'en');
       const base = Object.fromEntries(spec.inputs.map((i) => [i.id, i.def]));
       for (const s of STATES) for (const r of [1, 2, 3, 4, 5]) for (const have of [1, 2]) for (const crim of [1, 2]) {

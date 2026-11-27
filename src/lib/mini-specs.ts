@@ -1,9 +1,9 @@
 /** Calculators of the site (RECETTE §9.3), one entry per subject. MiniSim renders them all: the full tool at the top
  *  of each page and the mini-simulators inside the text. State field = 1-based index in STATES (engine).
  *  Every figure and every rule comes from lib/engine/orders.ts; no date of the day (hydration, RECETTE §17.5). */
-import type { MiniOut, MiniSpec } from './mini-types';
+import type { Ensuite, MiniOut, MiniSpec } from './mini-types';
 import {
-  STATES, byIdx, idx, orderFor, usualHearing, addWeekdays, feeText, termText, hearingText, expiry, addDays, ymd, RETRIEVED, FED, HOTLINE, RELATIONS,
+  STATES, byIdx, idx, orderFor, usualHearing, addWeekdays, feeText, fitTerm, termText, hearingText, expiry, addDays, ymd, RETRIEVED, FED, HOTLINE, RELATIONS,
   otherOf, violationShort, type Relation, finalText, usualHearingSource } from './engine/orders';
 import { day } from './fmt';
 import P from '../data/params-2026.json';
@@ -42,17 +42,26 @@ const otherDates = (s: ReturnType<typeof byIdx>, f: ReturnType<typeof orderFor>,
   alert: f.route === 'none' ? `Report it to the police or ask the court clerk: ${s.name} has no separate civil order for this case.` : undefined,
   rows: f.route === 'none' ? [] : [
     ['Full hearing', 'The clerk gives you the date when you file'] as [string, string],
-    ['Name on the court form', f.name] as [string, string], ['Final order lasts', termText(f.finalMaxYears)] as [string, string],
+    ['Name on the court form', f.name] as [string, string], ['Final order lasts', fitTerm(f)] as [string, string],
   ],
   note: f.route === 'none' ? danger : undefined,
   sources: f.route === 'none' ? undefined : read(s, f.statute),
+  ensuite: fileNext(s, f),
 });
 const danger = `In danger now: call 911. Hotline ${HOTLINE.phone}, ${HOTLINE.text}.`;
+// Trame 2026-11-27 (D) : une étape suivante sous chaque résultat, tirée de ce que le site a lu (court du state, ordre
+// non conjugal déposé au tribunal du comté, police quand aucun ordre civil n'existe). Jamais une démarche devinée.
+const HOW: [string, string] = ['How to file, step by step →', '/en/how-to-get-a-restraining-order/'];
+const FILE = { texte: 'Ask the court clerk for the petition forms, fill them in and file them: the forms are free at the court.', lien: HOW };
+const fileNext = (s: ReturnType<typeof byIdx>, f: ReturnType<typeof orderFor>): Ensuite =>
+  f.route === 'none' ? { texte: `Report it to the police, or ask the court clerk in ${s.name} which order fits your case.` }
+    : f.route === 'other' ? { texte: `File the petition at your county court in ${s.name}: the clerk tells you which division and gives you the forms.`, lien: HOW }
+      : { texte: 'File the petition with the court clerk in your county: the judge can sign a temporary order the day you file.', lien: HOW };
 
 const SPECS: Record<string, (lang: string) => MiniSpec> = {
   finder: () => ({
     title: 'Which protective order, and what it takes in your state', cta: 'How to file, step by step',
-    inputs: [stateIn(), relIn()],
+    inputs: [stateIn(), relIn()], ensuite: FILE,
     exemple: (v) => `Example for ${RELATIONS[v.rel - 1].label.toLowerCase()} in ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, v.rel as Relation);
@@ -64,7 +73,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ...(plain(f) !== f.name ? [['Name on the court form', f.name] as [string, string]] : []),
           ['Filing fee', feeText(f)],
           ['Temporary order', 'Possible the day you file, before the other person is told'],
-          ['Final order lasts', termText(f.finalMaxYears)],
+          ['Final order lasts', fitTerm(f)],
         ],
         // Hearing deadline and court were read for the abuse order only: not repeated for another order.
         details: [
@@ -73,18 +82,18 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         ],
         note: danger,
         sources: `${read(s, f.route === 'other' ? f.statute : s.dvStatute)}${f.route === 'dv' ? hearingSrc(s) : ''}`,
+        ensuite: fileNext(s, f),
       };
     },
   }),
   cost: () => ({
     title: 'What filing a protective order costs in your state', cta: 'Every fee, state by state',
-    inputs: [stateIn(), relIn()],
+    inputs: [stateIn(), relIn()], ensuite: FILE,
     exemple: (v) => `Example for ${RELATIONS[v.rel - 1].label.toLowerCase()} in ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, v.rel as Relation);
       return {
         head: [`Filing fee in ${s.name}`, feeText(f)],
-        alert: f.fee !== null && f.fee > 0 ? 'If you cannot pay, ask the clerk for a fee waiver form before you file.' : undefined,
         rows: [
           ['Order', f.name],
           ['Serving the papers', f.vawaFree ? '$0: the sheriff serves them' : 'Sheriff or server fee, set locally'],
@@ -92,12 +101,15 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['Why it costs this', f.vawaFree ? `Federal grant law (${FED.vawa.cite})` : f.feeNote || 'Court fee schedule'],
         ],
         sources: `${f.route === 'dv' ? s.dvFeeSource : f.statute}. Law checked on ${day(RETRIEVED)}.`,
+        ensuite: f.fee !== 0 && f.route !== 'none' ? { texte: 'If you cannot pay, ask the clerk for a fee waiver form and file it with your petition.', lien: HOW } : fileNext(s, f),
       };
     },
   }),
   timeline: () => ({
     title: 'Your protective order timeline', cta: 'What happens at each step',
-    inputs: [stateIn(), relIn(), { id: 'm', label: 'Month you file', def: EX.m, options: MONTH_OPTS }, { id: 'd', label: 'Day', def: EX.d, options: DAY_OPTS }, { id: 'y', label: 'Year', def: EX.y, options: YEAR_OPTS }],
+    // Trame 2026-11-27 (défaut 43) : la date d'exemple part d'aujourd'hui (tour 11 : « Dec 1 2026 » prérempli).
+    inputs: [stateIn(), relIn(), { id: 'm', label: 'Month you file', def: EX.m, options: MONTH_OPTS, dateExemple: { joursAvant: 0, partie: 'm' } }, { id: 'd', label: 'Day', def: EX.d, options: DAY_OPTS, dateExemple: { joursAvant: 0, partie: 'j' } }, { id: 'y', label: 'Year', def: EX.y, options: YEAR_OPTS, dateExemple: { joursAvant: 0, partie: 'a' } }],
+    ensuite: FILE,
     exemple: (v) => `Example for a petition filed on ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const d = Math.min(Math.max(Math.round(v.d) || 1, 1), 31);
@@ -117,6 +129,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         ],
         note: 'Deadlines are the outer limits the law sets; many courts hear cases sooner.',
         sources: `${read(s)}${hearingSrc(s)}`,
+        ensuite: fileNext(s, f),
       };
     },
   }),
@@ -127,17 +140,19 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
     inputs: [stateIn(), { ...relIn(), showIf: (v: Record<string, number>) => v.have !== 2 }, { id: 'have', label: 'Do you already have a final order?', def: 1, options: [{ value: '1', label: 'Not yet' }, { value: '2', label: 'Yes, I have a copy' }] },
       { id: 'm', label: 'Month granted', def: EX.m, options: MONTH_OPTS, showIf: has }, { id: 'd', label: 'Day', def: EX.d, options: DAY_OPTS, showIf: has }, { id: 'y', label: 'Year granted', def: EX.y, options: YEAR_OPTS, showIf: has },
       { id: 'yrs', label: 'Length written on the order', def: EX.yrs, options: YRS_OPTS, help: 'Look for “expires” or “in effect until” on your copy', showIf: has }],
+    ensuite: FILE,
     exemple: (v) => (v.have === 2 ? `Example for a ${v.yrs}-year order granted ${ymd({ y: v.y, m: v.m, d: v.d })} in ${byIdx(v.st).name}` : `Showing ${byIdx(v.st).name}`),
     run: (v) => {
       const s = byIdx(v.st); const d = Math.min(Math.max(Math.round(v.d) || 1, 1), 31);
       const f = fitOf(s, v);
-      if (v.have !== 2 && f.route !== 'dv') return { ...otherDates(s, f), head: [`${plain(f)} in ${s.name} can last`, f.route === 'none' ? 'No separate civil order' : termText(f.finalMaxYears)], vide: true };
+      if (v.have !== 2 && f.route !== 'dv') return { ...otherDates(s, f), head: [`${plain(f)} in ${s.name} can last`, f.route === 'none' ? 'No separate civil order' : fitTerm(f)], vide: true };
       if (v.have !== 2) return {
         vide: true,
         head: [`A final order in ${s.name} can last`, finalText(s)],
         rows: [['Can it be renewed?', s.renewal], ['Can it become permanent?', s.permanentPossible ? 'Yes, in some cases' : 'No'], ['Already have one?', 'Answer “Yes, I have a copy” to see its end date']],
         note: 'The judge writes the length on the order.',
         sources: read(s),
+        ensuite: fileNext(s, f),
       };
       const yrs = Math.max(0, Math.round(v.yrs));
       const end = expiry(v.y, v.m, d, yrs);
@@ -152,12 +167,13 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         ],
         note: 'The date on your copy of the order controls.',
         sources: read(s),
+        ensuite: yrs === 0 ? { texte: 'Keep a copy of the order with you.' } : { texte: `Before ${ymd(end)}, ask the clerk of the court that issued it whether and how it can be renewed.` },
       };
     },
   }),
   violation: () => ({
     title: 'What a violation risks in your state', cta: 'Violations, arrests and contempt',
-    inputs: [stateIn()],
+    inputs: [stateIn()], ensuite: { texte: 'Call 911 when an order is violated.' },
     exemple: (v) => `Example for ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st);
@@ -168,14 +184,13 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['Crossing a state line to violate it', `Federal crime (${FED.interstate.cite})`],
           ['Guns after a final order against a partner', `Banned (${FED.guns.cite})`],
         ],
-        note: 'Call 911 when an order is violated.',
         sources: `${s.violationStatute}. ${read(s)}`,
       };
     },
   }),
   emergency: () => ({
     title: 'Police emergency order in your state', cta: 'Emergency orders explained',
-    inputs: [stateIn()],
+    inputs: [stateIn()], ensuite: FILE,
     exemple: (v) => `Example for ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st);
@@ -184,16 +199,16 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
         alert: s.emergencyDays === null ? `File for a temporary order at the court: in ${s.name} the police cannot ask a judge for one at night under the protective order statute.` : undefined,
         rows: [
           ['How it works', s.emergencyOrder ?? 'No police emergency order in the protective order law'],
-          ['Next step', `File for a ${s.dvOrder} before it ends`],
         ],
         note: danger,
         sources: read(s),
+        ensuite: { texte: `File for a ${s.dvOrder} with the court clerk in your county${s.emergencyDays === null ? '' : ' before the emergency order ends'}.`, lien: HOW },
       };
     },
   }),
   tro: () => ({
     title: 'Temporary order in your state', cta: 'Temporary orders explained',
-    inputs: [stateIn(), relIn()],
+    inputs: [stateIn(), relIn()], ensuite: FILE,
     exemple: (v) => `Example for ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const f = fitOf(s, v);
@@ -206,12 +221,14 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['After the hearing', `Final order: ${finalText(s).toLowerCase()}`],
         ],
         sources: `${read(s)}${hearingSrc(s)}`,
+        ensuite: fileNext(s, f),
       };
     },
   }),
   interstate: () => ({
     title: 'Does my order work in another state?', cta: 'Moving with a protective order',
     inputs: [stateIn('State that issued the order'), stateIn('State you are moving to or visiting', 'to', undefined)],
+    ensuite: { texte: 'Keep a copy of the order with you: police in the other state enforce it as it is.' },
     exemple: (v) => `Example for a ${byIdx(v.st).name} order taken to ${byIdx(v.to).name}`,
     run: (v) => {
       const a = byIdx(v.st); const b = byIdx(v.to);
@@ -223,26 +240,31 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['Is the other person told you registered it?', 'Not unless you ask'],
           [`Violation in ${b.name}`, violationShort(b)],
         ],
-        note: 'Keep a copy of the order with you.',
         sources: `${FED.ffc.cite}, read on ${day(RETRIEVED)}.`,
       };
     },
   }),
   harassment: () => ({
     title: 'Civil harassment order in your state', cta: 'Civil harassment orders by state',
-    inputs: [stateIn()],
+    inputs: [stateIn()], ensuite: FILE,
     exemple: (v) => `Example for ${byIdx(v.st).name}`,
     run: (v) => {
       const s = byIdx(v.st); const f = orderFor(s, 5);
       return {
         head: [`Harassment by a non-family member in ${s.name}`, plain(f)],
-        rows: [...(plain(f) !== f.name ? [['Name on the court form', f.name] as [string, string]] : []), ['Filing fee', feeText(f)], ['Final order lasts', termText(f.finalMaxYears)], ['If it involves stalking or sexual assault', `$0 (${FED.vawa.cite})`]],
+        // Tour 11 : « $0 » répété quand le prix est déjà $0 → la ligne n'apparaît que pour un ordre payant.
+        // Ohio : Ohio Rev. Code § 2903.214(C)(1), lu le 2026-11-27 (reports/sources-2026-11-27) : menacing by stalking
+        // (§ 2903.211) OU une infraction sexuelle suffit (testeurs du tour 11, 3/3, nom officiel trompeur).
+        alert: s.code === 'OH' && f.route === 'other' ? 'Despite its name, this order does not need a sexual offense: stalking alone (menacing by stalking) is enough.' : undefined,
+        rows: [...(plain(f) !== f.name ? [['Name on the court form', f.name] as [string, string]] : []), ['Filing fee', feeText(f)], ['Final order lasts', fitTerm(f)], ...(f.fee === 0 || f.route === 'none' ? [] : [['If it involves stalking or sexual assault', `$0 (${FED.vawa.cite})`] as [string, string]])],
         sources: `${f.statute || 'No statute read for this case'}. Law checked on ${day(RETRIEVED)}.`,
+        ensuite: fileNext(s, f),
       };
     },
   }),
   nocontact: () => ({
     title: 'No-contact order or protective order?', cta: 'No-contact orders explained',
+    ensuite: FILE,
     inputs: [stateIn(), relIn(), { id: 'crim', label: 'Has the person been arrested or charged?', def: 0, choisir: 'Choose one', options: [{ value: '1', label: 'Yes, there is a criminal case' }, { value: '2', label: 'No criminal case' }] }],
     exemple: (v) => `Example for ${byIdx(v.st).name}, ${v.crim === 1 ? 'with' : 'without'} a criminal case`,
     run: (v) => {
@@ -254,23 +276,24 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
           ['No-contact order', crim ? 'Set by the criminal judge, often at the first appearance' : 'Only once there is a criminal case'],
           ['Ends when', crim ? 'The criminal case or sentence ends' : '–'],
           ['Civil order you file yourself', f.route === 'none' ? 'None for this situation' : f.name],
-          ['Civil order lasts', termText(f.finalMaxYears)],
+          ['Civil order lasts', fitTerm(f)],
         ],
-        note: 'Ask the prosecutor or victim advocate about the no-contact order.',
         sources: read(s),
+        ensuite: crim ? { texte: 'Ask the prosecutor or victim advocate about the no-contact order.' } : fileNext(s, f),
       };
     },
   }),
   peace: () => ({
     title: 'Peace order or protective order in Maryland?', cta: 'Maryland peace orders',
-    inputs: [relIn(5)],
+    inputs: [relIn(5)], ensuite: FILE,
     exemple: (v) => `Example for ${RELATIONS[v.rel - 1].label.toLowerCase()} in Maryland`,
     run: (v) => {
       const s = byIdx(idx('MD')); const f = orderFor(s, v.rel as Relation);
       const p = otherOf(s, ['peace']);
       return {
         head: ['Order to ask for in Maryland', f.name],
-        rows: [['Filing fee', feeText(f)], ['Final order lasts', termText(f.finalMaxYears)]],
+        rows: [['Filing fee', feeText(f)], ['Final order lasts', fitTerm(f)]],
+        ensuite: fileNext(s, f),
         sources: `${f.statute}${p && p.statute !== f.statute ? `; ${p.statute}` : ''}. Law checked on ${day(RETRIEVED)}.`,
       };
     },
@@ -298,10 +321,19 @@ const nettoyer = (out: MiniOut): MiniOut => {
   return { ...out, rows, details, sources: [out.sources, extra.length ? `Also cited: ${extra.join('; ')}.` : ''].filter(Boolean).join(' ') || undefined };
 };
 
+
+/** Une spec par sujet et langue, toujours le même objet (2026-11-27, défauts 34, 37 : un objet neuf à chaque rendu
+ *  relançait l'effet de useMiniEtat). MiniSim la mémoïse aussi : un site qui garde son ancien getSpec reste couvert. */
+const DEJA = new Map<string, MiniSpec>();
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = SPECS[kind];
   if (!f) throw new Error(`mini-specs : aucun mini-simulateur « ${kind} » — à décrire dans src/lib/mini-specs.ts`);
-  const spec = f(lang);
-  return { ...spec, run: (v, t) => nettoyer(spec.run(v, t)) };
+  const k = `${kind}|${lang}`;
+  if (!DEJA.has(k)) {
+    const spec = f(lang);
+    DEJA.set(k, { ...spec, run: (v, t) => nettoyer(spec.run(v, t)) });
+  }
+  return DEJA.get(k)!;
 }
-export const KINDS = Object.keys(SPECS);
+/** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
+export const KINDS = () => Object.keys(SPECS);

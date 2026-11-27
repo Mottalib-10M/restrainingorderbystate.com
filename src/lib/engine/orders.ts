@@ -7,7 +7,9 @@ import DATA from '../../data/states.json';
 import PARAMS from '../../data/params-2026.json';
 
 export type OrderKind = 'harassment' | 'stalking' | 'sexual' | 'dating' | 'workplace' | 'elder' | 'peace' | 'other';
-export interface OtherOrder { name: string; statute: string; url: string; fee: number | null; feeNote: string; finalMaxYears: number | null; kind: OrderKind }
+export interface OtherOrder { name: string; statute: string; url: string; fee: number | null; feeNote: string; finalMaxYears: number | null; kind: OrderKind;
+  /** Length read in the law when it is not a cap in years (Tex. Code Crim. Proc. art. 7B.007(a)). */
+  term?: string }
 export interface StateRow {
   code: string; name: string; slug: string;
   dvOrder: string; dvStatute: string; dvStatuteUrl: string;
@@ -65,7 +67,7 @@ export interface Fit {
   /** Filing fee: 0 for the cases federal law covers; a figure for other orders where the state sets one; null = set by county. */
   fee: number | null; feeNote: string;
   /** Final order: longest first term in years (0 = no end date), null = left to the judge. */
-  finalMaxYears: number | null;
+  finalMaxYears: number | null; term?: string;
   /** True when federal law (34 U.S.C. § 10450) bars charging the victim. */
   vawaFree: boolean;
 }
@@ -74,7 +76,7 @@ const find = (s: StateRow, kinds: OrderKind[]) => s.otherOrders.find((o) => kind
 /** The order that fits a relation in a state. One rule for every page and calculator (MASTERFACTORY §17.9, rule 6). */
 export function orderFor(s: StateRow, rel: Relation): Fit {
   const dv = (): Fit => ({ name: s.dvOrder, statute: s.dvStatute, url: s.dvStatuteUrl, route: 'dv', fee: s.dvFee, feeNote: s.dvFeeSource, finalMaxYears: s.finalMaxYears, vawaFree: true });
-  const other = (o: OtherOrder, free: boolean): Fit => ({ name: o.name, statute: o.statute, url: o.url, route: 'other', fee: free ? 0 : o.fee, feeNote: free ? `No fee for stalking, sexual assault or dating violence (${FED.vawa.cite})` : o.feeNote, finalMaxYears: o.finalMaxYears, vawaFree: free });
+  const other = (o: OtherOrder, free: boolean): Fit => ({ name: o.name, statute: o.statute, url: o.url, route: 'other', fee: free ? 0 : o.fee, feeNote: free ? `No fee for stalking, sexual assault or dating violence (${FED.vawa.cite})` : o.feeNote, finalMaxYears: o.finalMaxYears, term: o.term, vawaFree: free });
   if (rel === 1 || rel === 3) return dv();
   if (rel === 2) { const o = find(s, ['dating']); return o ? other(o, true) : dv(); }
   if (rel === 4) { const o = find(s, ['stalking', 'sexual']) ?? find(s, ['harassment', 'peace']); return o ? other(o, true) : dv(); }
@@ -98,6 +100,8 @@ export function termText(years: number | null): string {
   if (!Number.isInteger(years)) return `Up to ${Math.round(years * 12)} months`;
   return years === 1 ? 'Up to 1 year' : `Up to ${years} years`;
 }
+/** Length of the order that fits: its own wording when the law gives one, else the cap in years. */
+export const fitTerm = (f: Pick<Fit, 'finalMaxYears' | 'term'>) => f.term ?? termText(f.finalMaxYears);
 export const NOT_READ = 'Not confirmed yet: ask the court clerk';
 /** Length of this state's final order: the statute's cap, or « not read » when it could not be read. */
 export const finalText = (s: StateRow) => termText(s.finalMaxYears);

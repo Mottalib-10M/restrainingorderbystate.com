@@ -2,7 +2,7 @@
 /** Method: what was read, how each rule is used, a worked example, the limits. Every figure from the engine. */
 import PageLayout from '../../layouts/PageLayout.astro';
 import { route } from '../../i18n/routes';
-import { STATES, N_STATES, RETRIEVED, st, orderFor, feeText, termText, hearingText, usualHearingSource, withHearing, harassmentFees, FED, HOTLINE } from '../../lib/engine/orders';
+import { STATES, N_STATES, RETRIEVED, st, orderFor, feeText, fitTerm, termText, hearingText, usualHearingSource, withHearing, harassmentFees, FED, HOTLINE } from '../../lib/engine/orders';
 import { day } from '../../lib/fmt';
 import { table } from '../../lib/helpers';
 import { VALUE } from '../../content/home';
@@ -32,7 +32,7 @@ const nFee = harassmentFees().filter((x) => x.o.fee !== null).length;
       <li><strong>Violation</strong>: the class of crime in the state’s criminal code, in short words, with a link to the text.</li>
     </ul>
     <h2>A worked example</h2>
-    <p>A reader in Washington picks “Neighbor, coworker or stranger (harassment)”. The finder looks for a harassment or peace order in the Washington data and finds the {ex.name} under {ex.statute}. It shows the fee ({feeText(ex)}), the length of a final order ({termText(ex.finalMaxYears).toLowerCase()}) and the hearing rule ({hearingText(WA).toLowerCase()}), each from the statute we read.</p>
+    <p>A reader in Washington picks “Neighbor, coworker or stranger (harassment)”. The finder looks for a harassment or peace order in the Washington data and finds the {ex.name} under {ex.statute}. It shows the fee ({feeText(ex)}), the length of a final order ({fitTerm(ex).toLowerCase()}) and the hearing rule ({hearingText(WA).toLowerCase()}), each from the statute we read.</p>
     <h2>All jurisdictions and their main statute</h2>
     <Fragment set:html={table(['State', 'Main order', 'Statute'], [...STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => [s.name, s.dvOrder, `<a href="${s.dvStatuteUrl}" rel="nofollow noopener" target="_blank">${s.dvStatute}</a>`]), 'Statutes read for each jurisdiction', ['l', 'l', 'l'])} />
     <h2>Limits</h2>
