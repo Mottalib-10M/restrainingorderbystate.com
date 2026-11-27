@@ -301,7 +301,7 @@ const SPECS: Record<string, (lang: string) => MiniSpec> = {
 };
 
 /** Same pattern as scripts/check-simulateurs.py (CITATION): a statute citation in a result line. */
-export const CITE = /§\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs\.\s*\d+\(\d|\b(?:Art\.|Article)\s*\d/;
+export const CITE = /§\s*\d|\bU\.S\.C\.|\b[A-Z][a-z]{1,4}\.\s*(?:Stat|Code|Fam\.\s*Code)\.?\s|\bs\.\s*\d+\(\d|\b(?:[Aa]rt\.|Article)\s*\d/;
 /** A line of state data without its citations in brackets (« … class 1 misdemeanor (A.R.S. § 13-2810) »): the words
  *  stay in the result, the citations go to « Sources » (trame 2026-11-25, §17.3; testeurs : lois sous chaque résultat). */
 export function sansCite(x: string): [string, string[]] {
