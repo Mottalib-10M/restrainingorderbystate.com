@@ -12,8 +12,12 @@ const title = 'Restraining Order By State: Who Reads These Laws and Why';
 const description = 'Who publishes Restraining Order By State in 2026, what it reads in each protective order statute, what it leaves out, and why it sells no legal service.';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">About Restraining Order By State</h1>
+    </div>
+  </section>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>About Restraining Order By State</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why this site exists</h2>
     <p>A person who looks up “restraining order” is often frightened, short of time and reading on a phone that someone else may check. The answers that come first are national articles that end with a lawyer directory, or court pages that only cover their own state. What that person needs first is short: which order fits, whether it costs anything, how fast a judge can sign it, and when it ends. That is what each page puts at the top.</p>

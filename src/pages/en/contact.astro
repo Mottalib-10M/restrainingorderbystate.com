@@ -9,8 +9,12 @@ const path = route('contact', lang);
 const description = 'Write to Restraining Order By State about a protective order rule that changed. E-mail only: no legal advice, and nothing you write is passed on to anyone.';
 ---
 <PageLayout title="Contact Restraining Order By State: report a rule that changed" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path, lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">Contact</h1>
+    </div>
+  </section>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>Contact</h1>
     <p><strong>If you need help now, do not write to us:</strong> call 911 in an emergency, or the {HOTLINE.name} at <a href={`tel:${HOTLINE.tel}`}>{HOTLINE.phone}</a> ({HOTLINE.text}), any time.</p>
     <p>By e-mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no form and no phone line, and nothing you write is passed on to a lawyer, a court or anyone else. Remember that a sent message stays in your mailbox.</p>
     <h2>What helps us most</h2>

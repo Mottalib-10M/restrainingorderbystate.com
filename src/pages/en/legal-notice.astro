@@ -12,8 +12,12 @@ const description = 'Publisher, editor in charge, host, no advice, intellectual 
      les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
      à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">Legal notice</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Information about the publisher and the conditions of use of {SITE_URL}.</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />

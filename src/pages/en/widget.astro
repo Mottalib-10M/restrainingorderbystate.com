@@ -7,10 +7,12 @@ const lang = 'en';
 const code = `<iframe src="${SITE_URL}/embed/protective-order-finder/" title="Protective order finder for the 50 states and DC" width="100%" height="760" style="border:0;max-width:900px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Embed the protective order finder for 50 states and DC" description="Shelters, legal aid offices and libraries can embed the protective order finder, with the order, fee, hearing and duration of 51 jurisdictions, in one iframe line." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed the finder', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed the finder' }]} showAuthor={false}>
-  <header class="mb-6">
-    <h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">Embed the protective order finder</h1>
-    <p class="mt-3 text-lg text-navy-700">One line of code. When we read a state’s law again, the embedded finder shows the new rule.</p>
-  </header>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">Embed the protective order finder</h1>
+      <p class="mt-2 text-base text-white sm:text-lg">One line of code. When we read a state’s law again, the embedded finder shows the new rule.</p>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <p>Terms: keep the credit line under the finder visible, do not alter the frame, and do not place it next to a lawyer referral or lead form. The frame sets no cookie, records nothing and sends us nothing about your visitors. Questions: <a href={route('contact', lang)}>contact page</a>.</p>
     <h2>Protective order finder</h2>

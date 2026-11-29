@@ -18,8 +18,12 @@ const nHarass = harassmentFees().length;
 const nFee = harassmentFees().filter((x) => x.o.fee !== null).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How we read the laws', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How we read the laws', path }])]} breadcrumbs={[{ label: 'How we read the laws' }]}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="font-serif text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">How we read the protective order laws</h1>
+    </div>
+  </section>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>How we read the protective order laws</h1>
     <p>{VALUE}</p>
     <h2>What was read</h2>
     <p>On {day(RETRIEVED)}, for each of the {N_STATES} jurisdictions: the statute that creates the main protective order, read on the legislature’s own site or the state’s official code publisher; the statute that punishes a violation; the self-help page of the state court system; and, where they exist, the statutes of the separate orders for harassment, stalking, sexual assault, dating violence, peace orders and workplace violence. Federal rules come from the United States Code on govinfo.gov: {FED.vawa.cite}, {FED.ffc.cite}, {FED.interstate.cite} and {FED.guns.cite}. The hotline details come from the {HOTLINE.name}’s own site.</p>
