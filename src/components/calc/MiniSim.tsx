@@ -107,7 +107,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               {retour(i.id) !== undefined && <button type="button" data-retour className={bouton} onClick={() => { set(i.id)(retour(i.id)!); debloquer(i.id); }}>{avecValeur(lib.retourA, valeurAffichee(i, retour(i.id)!, lang))}</button>}
             </p>
           ))}
-          {visibles.filter((i) => !dansRepli(i)).map(champ)}
+          {/* Champs de date consécutifs (mois, jour, année) sur une ligne : sinon trois listes empilées creusent la colonne résultat. */}
+          {visibles.filter((i) => !dansRepli(i)).reduce<MiniInput[][]>((g, i) => { const d = g.at(-1); if (i.dateExemple && d?.[0].dateExemple) d.push(i); else g.push([i]); return g; }, [])
+            .map((g) => g.length > 1 ? <div key={g[0].id} data-date-ligne className="grid grid-cols-3 items-end gap-2 [&>*]:min-w-0">{g.map(champ)}</div> : champ(g[0]))}
           {avances.length > 0 && (
             <details data-repli className="group rounded-lg border border-navy-200 px-3 py-2">
               <summary className="flex cursor-pointer list-none flex-col text-sm [&::-webkit-details-marker]:hidden">
