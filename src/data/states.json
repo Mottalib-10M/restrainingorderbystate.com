@@ -151,7 +151,7 @@
    "finalMaxYears": 2,
    "finalNote": "Order expires two years after service on the defendant (A.R.S. § 13-3602)",
    "permanentPossible": false,
-   "renewal": "No renewal procedure found in the text of § 13-3602 read; not confirmed",
+   "renewal": "No renewal or extension in A.R.S. § 13-3602: the order expires two years after service. To stay protected, ask the court about filing a new petition before it ends",
    "dvFee": 0,
    "dvFeeSource": "A.R.S. § 13-3602: no fee for filing a petition or for service of process",
    "emergencyOrder": "Emergency order of protection (may be oral) issued by a judge, justice of the peace, magistrate or commissioner on request of law enforcement; expires seven calendar days after issuance unless continued (A.R.S. § 13-3624)",
@@ -167,7 +167,7 @@
     {
      "title": "A.R.S. § 13-3602",
      "url": "https://www.azleg.gov/ars/13/03602.htm",
-     "retrieved": "2026-11-25"
+     "retrieved": "2026-12-23"
     },
     {
      "title": "A.R.S. § 13-3624",
